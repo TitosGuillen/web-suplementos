@@ -197,3 +197,4 @@ input:focus, select:focus, button:focus-visible { outline: 3px solid rgba(61,220
 .meters .bar { margin-top: .2rem; }
 .bar.q i { background: linear-gradient(90deg, var(--sun), var(--coral)); }
 @media (max-width: 820px) { .prod { grid-template-columns: 3.4rem 1fr; } .meters { grid-template-columns: 1fr; } }
+nav a.lang { border: 1px solid var(--line); font-size: .8rem; font-weight: 700; }

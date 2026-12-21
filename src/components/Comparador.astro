@@ -1,0 +1,134 @@
+---
+import Icono from './Icono.astro';
+import { eurosPorKgActivo, puntuar, type Producto } from '../data/productos';
+import { tComp, ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  items: Producto[];
+  moneda: string; // símbolo, p. ej. € o £
+  categorias: Record<string, { nombre: string; unidad: string; guia?: string }>;
+  metodo: string;
+}
+const { lang, items, moneda, categorias, metodo } = Astro.props;
+const t = tComp[lang];
+const locale = ui[lang].locale;
+const datos = items.map((p) => ({ ...p, eurKg: eurosPorKgActivo(p), ...puntuar(p, items) }));
+const tiendas = [...new Set(items.map((p) => p.tienda))].sort();
+const ultima = items.map((p) => p.fechaPrecio).sort().at(-1)!;
+const fmt = (n: number) => n.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+---
+<header class="page-head">
+  <div class="wrap">
+    <div style="flex:1">
+      <h1>{t.title}</h1>
+      <p set:html={t.lead} />
+      <div class="meta-row">
+        <span class="chip">{items.length} {t.productos}</span>
+        <span class="chip">{t.revision}: {new Date(ultima).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+      </div>
+    </div>
+    <Icono name="comparador" size={120} />
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="panel">
+    <div class="filters">
+      <div class="seg" role="group">
+        {Object.entries(categorias).map(([k, c], i) => <button type="button" data-cat={k} aria-pressed={i === 0 ? 'true' : 'false'}>{c.nombre}</button>)}
+      </div>
+      <input type="search" id="q" placeholder={t.buscar} aria-label={t.buscar} style="flex:1;min-width:200px" />
+      <select id="orden">
+        {Object.entries(t.orden).map(([k, v]) => <option value={k}>{v}</option>)}
+      </select>
+      <select id="tienda">
+        <option value="">{t.todas}</option>
+        {tiendas.map((x) => <option value={x}>{x}</option>)}
+      </select>
+      <label class="check" id="f-creapure"><input type="checkbox" id="creapure" /> {t.soloCreapure}</label>
+      <label class="check"><input type="checkbox" id="coa" /> {t.soloCoa}</label>
+    </div>
+  </section>
+
+  <p class="small" id="resumen" aria-live="polite" style="margin-top:1.2rem"></p>
+  <div class="results" id="lista"></div>
+
+  <noscript>
+    <table>
+      {datos.map((p) => <tr><td>{p.marca} {p.nombre}</td><td>{p.formatoG} g</td><td>{fmt(p.precio)} {moneda}</td><td>{fmt(p.eurKg)} {moneda}/kg</td></tr>)}
+    </table>
+  </noscript>
+
+  <slot />
+</div>
+
+<script type="application/json" id="datos" set:html={JSON.stringify({ datos, categorias, t, locale, moneda })}></script>
+<script>
+  type P = { id: string; nombre: string; marca: string; categoria: string; tipo: string; tienda: string; url?: string; formatoG: number; precio: number; pctActivo: number | null; creapure?: boolean; coa: boolean | null; terceros?: string; fechaPrecio: string; nota?: string; eurKg: number; calidad: number; total: number; pendientes: number };
+  const { datos, categorias, t, locale, moneda } = JSON.parse(document.getElementById('datos')!.textContent!) as { datos: P[]; categorias: Record<string, { nombre: string; unidad: string; guia?: string }>; t: any; locale: string; moneda: string };
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+  const fmt = (n: number) => n.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const money = (n: number) => moneda === '£' ? `£${fmt(n)}` : `${fmt(n)} ${moneda}`;
+  const fecha = (f: string) => new Date(f).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
+  let cat = Object.keys(categorias)[0];
+
+  function render() {
+    const q = $('q').value.trim().toLowerCase();
+    const orden = $('orden').value as 'total' | 'calidad' | 'eurKg' | 'precio' | 'formato';
+    const tienda = $('tienda').value;
+    document.getElementById('f-creapure')!.style.display = cat === 'creatina' ? '' : 'none';
+    const lista = datos.filter((p) => p.categoria === cat)
+      .filter((p) => !q || `${p.marca} ${p.nombre} ${p.tipo} ${p.tienda}`.toLowerCase().includes(q))
+      .filter((p) => !(cat === 'creatina' && $('creapure').checked) || p.creapure)
+      .filter((p) => !$('coa').checked || p.coa === true)
+      .filter((p) => !tienda || p.tienda === tienda);
+    lista.sort((a, b) => orden === 'formato' ? b.formatoG - a.formatoG : orden === 'total' ? b.total - a.total || a.eurKg - b.eurKg : orden === 'calidad' ? b.calidad - a.calidad || a.eurKg - b.eurKg : a[orden] - b[orden]);
+    const max = Math.max(...lista.map((p) => p.eurKg), 1);
+    const min = Math.min(...lista.map((p) => p.eurKg));
+    const c = categorias[cat];
+    document.getElementById('resumen')!.innerHTML = lista.length
+      ? `${lista.length} ${t.productos} · ${t.ordenados} ${esc(t.orden[orden].toLowerCase())}${c.guia ? ` · <a href="${c.guia}">${t.leerGuia} ${esc(c.nombre.toLowerCase())}</a>` : ''}`
+      : t.ninguno;
+    document.getElementById('lista')!.innerHTML = lista.map((p, i) => {
+      const dosis = cat === 'creatina' ? `${money(p.eurKg * 0.005 * 30)} ${t.alMes}` : `${money(p.eurKg * 0.025)} ${t.porBatido}`;
+      const badges = [
+        p.creapure ? '<span class="badge star">★ Creapure®</span>' : '',
+        p.coa === true ? `<span class="badge ok">${t.analisisOk}</span>` : p.coa === false ? `<span class="badge no">${t.analisisNo}</span>` : `<span class="badge">${t.analisisPend}</span>`,
+        p.pctActivo ? `<span class="badge">${p.pctActivo} % ${t.proteina}</span>` : '',
+        p.terceros ? `<span class="badge">${esc(p.terceros)}</span>` : '',
+      ].join('');
+      const best = orden !== 'precio' && orden !== 'formato' && i === 0 && lista.length > 1;
+      const formato = p.formatoG >= 1000 ? fmt(p.formatoG / 1000).replace(/[,.]00$/, '') + ' kg' : p.formatoG + ' g';
+      return `<article class="prod${best ? ' best' : ''}">
+        <div class="nota" style="--n:${p.total}"><b>${p.total}</b><small>${t.nota}</small></div>
+        <div>
+          <h3>${esc(p.marca)} · ${esc(p.nombre)}</h3>
+          <div class="sub">${esc(p.tipo)} · ${formato} · ${money(p.precio)} ${t.en} ${esc(p.tienda)} · ${t.precioDel} ${fecha(p.fechaPrecio)}${best ? ` · <strong style="color:var(--accent)">${t.best[orden]}</strong>` : ''}</div>
+          <div class="badges">${badges}</div>
+          <div class="meters">
+            <div><span>${t.calidad} ${p.calidad}/100${p.pendientes ? ` · ${p.pendientes} ${p.pendientes > 1 ? t.datos : t.dato} ${t.porVerificar}` : ''}</span><div class="bar q"><i style="width:${Math.max(3, p.calidad)}%"></i></div></div>
+            <div><span>${t.precioRel}</span><div class="bar"><i style="width:${Math.max(6, (p.eurKg / max) * 100)}%"></i></div></div>
+          </div>
+          ${p.nota ? `<div class="sub" style="margin-top:.35rem">${esc(p.nota)}</div>` : ''}
+        </div>
+        <div class="price">
+          <strong>${money(p.eurKg)}</strong>
+          <span>${esc(c.unidad)}</span>
+          <span>${dosis}${p.eurKg > min * 1.05 ? ` · +${Math.round((p.eurKg / min - 1) * 100)} %` : ''}</span>
+          ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="nofollow sponsored noopener">${t.ver} ${esc(p.tienda)} →</a>` : ''}
+        </div>
+      </article>`;
+    }).join('');
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.seg button').forEach((b) => b.addEventListener('click', () => {
+    cat = b.dataset.cat!;
+    document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  }));
+  ['q', 'orden', 'tienda', 'creapure', 'coa'].forEach((id) => $(id).addEventListener('input', render));
+  const inicial = new URLSearchParams(location.search).get('cat');
+  if (inicial && categorias[inicial]) document.querySelector<HTMLButtonElement>(`.seg button[data-cat="${inicial}"]`)?.click(); else render();
+</script>

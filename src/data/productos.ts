@@ -98,7 +98,7 @@ const PESOS = {
   proteina: { precio: 30, criterios: (p: Producto) => [[25, p.coa], [15, p.sinAminoAnadidos], [15, p.contaminantes], [10, !!p.terceros], [5, p.etiquetaClara]] as const },
 };
 
-export interface Puntuacion { calidad: number; precio: number; total: number; pendientes: number }
+export interface Puntuacion { calidad: number; ptsPrecio: number; total: number; pendientes: number }
 
 /** Calidad (0-100, sin precio), puntos de precio (0-100) y nota total (0-100, con los pesos de la metodología). */
 export function puntuar(p: Producto, todos: Producto[] = productos): Puntuacion {
@@ -111,7 +111,7 @@ export function puntuar(p: Producto, todos: Producto[] = productos): Puntuacion 
   const precio = min / eurosPorKgActivo(p); // 1 = el más barato
   return {
     calidad: Math.round((cal / maxCal) * 100),
-    precio: Math.round(precio * 100),
+    ptsPrecio: Math.round(precio * 100),
     total: Math.round(cal + precio * w.precio),
     pendientes,
   };

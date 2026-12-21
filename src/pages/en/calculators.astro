@@ -1,0 +1,126 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icono from '../../components/Icono.astro';
+import { eurosPorKgActivo } from '../../data/productos';
+import { productosUK as productos } from '../../data/productos-uk';
+const mejorWhey = Math.min(...productos.filter((p) => p.categoria === 'proteina').map(eurosPorKgActivo));
+---
+<Base lang="en" alt="/calculadoras/" title="Supplement calculators: real protein price, creatine dose and daily protein" description="Work out the price per kilo of real protein in your whey, how long a tub of creatine lasts and how much protein you need a day.">
+  <header class="page-head">
+    <div class="wrap">
+      <div style="flex:1">
+        <h1>Calculators</h1>
+        <p>The maths brands leave off the label. Everything is calculated in your browser: we store nothing.</p>
+      </div>
+      <Icono name="calculadora" size={120} />
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="calc-grid" style="margin-top:2rem">
+
+      <section class="panel calc" id="proteina-real" style="margin-top:0">
+        <h2><Icono name="proteina" size={44} /> Price of real protein</h2>
+        <p class="small">Check the protein % in the nutrition table (grams per 100 g).</p>
+        <div class="inputs">
+          <label class="field">Price (£)<input type="number" id="pr-precio" value="38.99" min="0" step="0.01" /></label>
+          <label class="field">Tub size (g)<input type="number" id="pr-peso" value="1000" min="1" /></label>
+          <label class="field">Protein per 100 g<input type="number" id="pr-pct" value="75" min="1" max="100" /></label>
+          <label class="field">Protein per shake (g)<input type="number" id="pr-batido" value="25" min="1" /></label>
+        </div>
+        <div class="result" aria-live="polite">
+          <strong id="pr-out">–</strong>
+          <p id="pr-sub"></p>
+        </div>
+      </section>
+
+      <section class="panel calc" id="creatina" style="margin-top:0">
+        <h2><Icono name="creatina" size={44} /> Creatine: dose and cost</h2>
+        <p class="small">Recommended doses: 3–5 g a day or 0.1 g per kg of body weight a day (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7871530" target="_blank" rel="noopener">Antonio et al., ISSN 2021</a>). Loading is optional.</p>
+        <div class="inputs">
+          <label class="field">Your weight (kg)<input type="number" id="cr-peso" value="75" min="30" max="200" /></label>
+          <label class="field">Protocol
+            <select id="cr-modo">
+              <option value="peso" selected>By weight: 0.1 g/kg a day</option>
+              <option value="fija">Standard: 5 g a day</option>
+              <option value="manual">Other dose (type it)</option>
+            </select>
+          </label>
+          <label class="field">Daily dose (g)<input type="number" id="cr-dosis" value="7.5" min="1" max="15" step="0.5" /></label>
+          <label class="field">Tub price (£)<input type="number" id="cr-precio" value="15.98" min="0" step="0.01" /></label>
+          <label class="field">Tub size (g)<input type="number" id="cr-bote" value="1000" min="1" /></label>
+        </div>
+        <div class="result" aria-live="polite">
+          <strong id="cr-out">–</strong>
+          <p id="cr-sub"></p>
+        </div>
+      </section>
+
+      <section class="panel calc" id="proteina-diaria" style="margin-top:0">
+        <h2><Icono name="matraz" size={44} /> Daily protein</h2>
+        <p class="small">Guide ranges for healthy people who train (ISSN position stand, 2017).</p>
+        <div class="inputs">
+          <label class="field">Your weight (kg)<input type="number" id="pd-peso" value="75" min="30" max="200" /></label>
+          <label class="field">Goal
+            <select id="pd-obj">
+              <option value="1.2-1.6">Maintain / health</option>
+              <option value="1.6-2.2" selected>Build muscle</option>
+              <option value="1.8-2.7">Lose fat, keep muscle</option>
+            </select>
+          </label>
+          <label class="field">Meals a day<input type="number" id="pd-comidas" value="4" min="1" max="8" /></label>
+        </div>
+        <div class="result" aria-live="polite">
+          <strong id="pd-out">–</strong>
+          <p id="pd-sub"></p>
+        </div>
+        <p class="small">If you have kidney disease or another medical condition, talk to a health professional.</p>
+      </section>
+    </div>
+
+    <aside class="cta-box narrow" style="margin-top:2.5rem">
+      <Icono name="comparador" size={64} />
+      <div><h3>Want to see every price already worked out?</h3><p>The comparison tool ranks every product by £ per real kg.</p></div>
+      <a class="btn btn-primary" href="/en/compare/">Open comparison</a>
+    </aside>
+  </div>
+
+  <script define:vars={{ mejorWhey }}>
+    const v = (id) => parseFloat(document.getElementById(id).value) || 0;
+    const set = (id, t) => { document.getElementById(id).textContent = t; };
+    const f = (n, d = 2) => n.toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+    function proteinaReal() {
+      const precio = v('pr-precio'), kg = v('pr-peso') / 1000, pct = v('pr-pct') / 100, batido = v('pr-batido');
+      if (!precio || !kg || !pct) return set('pr-out', '–');
+      const eurKg = precio / kg / pct;
+      set('pr-out', `£${f(eurKg)} per kg of protein`);
+      const dif = Math.round((eurKg / mejorWhey - 1) * 100);
+      set('pr-sub', `£${f(eurKg * batido / 1000)} per shake of ${batido} g protein · ${Math.floor(kg * 1000 * pct / batido)} shakes per tub. ` +
+        (dif > 2 ? `${dif}% dearer than the best whey in our comparison.` : dif < -2 ? `Cheaper than everything in our comparison. Check it publishes its amino acid profile.` : 'On a par with the best whey in our comparison.'));
+    }
+    function creatina() {
+      const peso = v('cr-peso'), modo = document.getElementById('cr-modo').value, precio = v('cr-precio'), bote = v('cr-bote');
+      const input = document.getElementById('cr-dosis');
+      if (modo === 'peso') input.value = String(Math.round(peso * 0.1 * 2) / 2);
+      if (modo === 'fija') input.value = '5';
+      input.readOnly = modo !== 'manual';
+      const dosis = v('cr-dosis');
+      if (!dosis || !bote) return set('cr-out', '–');
+      const dias = Math.floor(bote / dosis);
+      set('cr-out', `${f(dosis, 1)} g/day · ${dias} days · £${f(precio / bote * dosis * 30)} a month`);
+      const carga = Math.round(peso * 0.3);
+      set('cr-sub', `£${f(precio / (bote / 1000))} per kg. Optional loading: ~${carga} g/day split into 4 doses for 5–7 days (0.3 g/kg), then the daily dose. Without loading, muscles still saturate in about 4 weeks.`);
+    }
+    function proteinaDiaria() {
+      const peso = v('pd-peso'), comidas = v('pd-comidas') || 1;
+      const [a, b] = document.getElementById('pd-obj').value.split('-').map(Number);
+      if (!peso) return set('pd-out', '–');
+      set('pd-out', `${Math.round(peso * a)}–${Math.round(peso * b)} g a day`);
+      set('pd-sub', `About ${Math.round(peso * a / comidas)}–${Math.round(peso * b / comidas)} g per meal over ${comidas} meals (${f(a, 1)}–${f(b, 1)} g per kg). A whey shake usually gives 20–25 g.`);
+    }
+    const run = () => { proteinaReal(); creatina(); proteinaDiaria(); };
+    document.querySelectorAll('.calc input, .calc select').forEach((el) => el.addEventListener('input', run));
+    run();
+  </script>
+</Base>

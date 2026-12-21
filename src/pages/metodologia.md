@@ -3,6 +3,7 @@ layout: ../layouts/Article.astro
 title: "Metodología: cómo puntuamos los suplementos"
 description: "El método público de Etiqueta Clara para puntuar suplementos: análisis de laboratorio, origen, certificaciones, precio por gramo real y transparencia."
 estado: publicado
+alt: /en/methodology/
 ---
 
 # Cómo puntuamos los suplementos
