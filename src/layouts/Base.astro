@@ -8,7 +8,7 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title, description = 'Comparativas de suplementos con criterio de químico analítico: precio por gramo real, certificados de análisis y método publicado.', noindex = false } = Astro.props;
+const { title, description = 'Comparativas de suplementos con datos comprobables: precio por gramo real, certificados de análisis y método publicado.', noindex = false } = Astro.props;
 const fullTitle = title.includes('Etiqueta Clara') ? title : `${title} | Etiqueta Clara`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
