@@ -14,6 +14,7 @@ const { lang, items, moneda, categorias, metodo } = Astro.props;
 const t = tComp[lang];
 const locale = ui[lang].locale;
 const datos = items.map((p) => ({ ...p, eurKg: eurosPorKgActivo(p), ...puntuar(p, items) }));
+const fuentes = [...new Set(items.map((p) => p.fuente).filter(Boolean))] as string[];
 const tiendas = [...new Set(items.map((p) => p.tienda))].sort();
 const ultima = items.map((p) => p.fechaPrecio).sort().at(-1)!;
 const fmt = (n: number) => n.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -42,6 +43,10 @@ const fmt = (n: number) => n.toLocaleString(locale, { minimumFractionDigits: 2, 
       <select id="orden">
         {Object.entries(t.orden).map(([k, v]) => <option value={k}>{v}</option>)}
       </select>
+      <select id="fuente" aria-label={t.tipoProt}>
+        <option value="">{t.tipoProt}</option>
+        {Object.entries(t.fuentes).filter(([k]) => fuentes.includes(k)).map(([k, v]) => <option value={k}>{v as string}</option>)}
+      </select>
       <select id="tienda">
         <option value="">{t.todas}</option>
         {tiendas.map((x) => <option value={x}>{x}</option>)}
@@ -65,7 +70,7 @@ const fmt = (n: number) => n.toLocaleString(locale, { minimumFractionDigits: 2, 
 
 <script type="application/json" id="datos" set:html={JSON.stringify({ datos, categorias, t, locale, moneda })}></script>
 <script>
-  type P = { id: string; nombre: string; marca: string; categoria: string; tipo: string; tienda: string; url?: string; formatoG: number; precio: number; pctActivo: number | null; creapure?: boolean; coa: boolean | null; terceros?: string; fechaPrecio: string; nota?: string; eurKg: number; calidad: number; total: number; pendientes: number; edulcorantes?: string[] | null; azucaresG?: number; aditivos?: string; ingredientes?: string; sinAminoAnadidos?: boolean | null };
+  type P = { id: string; nombre: string; marca: string; categoria: string; tipo: string; tienda: string; url?: string; formatoG: number; precio: number; pctActivo: number | null; creapure?: boolean; coa: boolean | null; terceros?: string; fechaPrecio: string; nota?: string; eurKg: number; calidad: number; total: number; pendientes: number; edulcorantes?: string[] | null; azucaresG?: number; aditivos?: string; ingredientes?: string; sinAminoAnadidos?: boolean | null; fuente?: string };
   const { datos, categorias, t, locale, moneda } = JSON.parse(document.getElementById('datos')!.textContent!) as { datos: P[]; categorias: Record<string, { nombre: string; unidad: string; guia?: string }>; t: any; locale: string; moneda: string };
   const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
   const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
@@ -79,10 +84,13 @@ const fmt = (n: number) => n.toLocaleString(locale, { minimumFractionDigits: 2, 
     const orden = $('orden').value as 'total' | 'calidad' | 'eurKg' | 'precio' | 'formato';
     const tienda = $('tienda').value;
     document.getElementById('f-creapure')!.style.display = cat === 'creatina' ? '' : 'none';
+    $('fuente').style.display = cat === 'proteina' ? '' : 'none';
+    const fuente = cat === 'proteina' ? $('fuente').value : '';
     const lista = datos.filter((p) => p.categoria === cat)
       .filter((p) => !q || `${p.marca} ${p.nombre} ${p.tipo} ${p.tienda}`.toLowerCase().includes(q))
       .filter((p) => !(cat === 'creatina' && $('creapure').checked) || p.creapure)
       .filter((p) => !$('coa').checked || p.coa === true)
+      .filter((p) => !fuente || p.fuente === fuente)
       .filter((p) => !tienda || p.tienda === tienda);
     lista.sort((a, b) => orden === 'formato' ? b.formatoG - a.formatoG : orden === 'total' ? b.total - a.total || a.eurKg - b.eurKg : orden === 'calidad' ? b.calidad - a.calidad || a.eurKg - b.eurKg : a[orden] - b[orden]);
     const max = Math.max(...lista.map((p) => p.eurKg), 1);
@@ -96,6 +104,7 @@ const fmt = (n: number) => n.toLocaleString(locale, { minimumFractionDigits: 2, 
       const badges = [
         p.creapure ? '<span class="badge star">★ Creapure®</span>' : '',
         p.coa === true ? `<span class="badge ok">${t.analisisOk}</span>` : p.coa === false ? `<span class="badge no">${t.analisisNo}</span>` : `<span class="badge">${t.analisisPend}</span>`,
+        p.fuente ? `<span class="badge star">${esc(t.fuentes[p.fuente] ?? p.fuente)}</span>` : '',
         p.pctActivo ? `<span class="badge">${p.pctActivo} % ${t.proteina}</span>` : '',
         p.terceros ? `<span class="badge">${esc(p.terceros)}</span>` : '',
         p.edulcorantes && p.edulcorantes.length === 0 ? `<span class="badge ok">${cat === 'creatina' ? t.soloMono : t.sinEdulc}</span>` : '',
@@ -134,7 +143,10 @@ const fmt = (n: number) => n.toLocaleString(locale, { minimumFractionDigits: 2, 
     document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     render();
   }));
-  ['q', 'orden', 'tienda', 'creapure', 'coa'].forEach((id) => $(id).addEventListener('input', render));
-  const inicial = new URLSearchParams(location.search).get('cat');
+  ['q', 'orden', 'tienda', 'fuente', 'creapure', 'coa'].forEach((id) => $(id).addEventListener('input', render));
+  const params = new URLSearchParams(location.search);
+  const inicial = params.get('cat');
+  const tipo = params.get('tipo');
+  if (tipo && [...$('fuente').querySelectorAll('option')].some((o) => (o as HTMLOptionElement).value === tipo)) $('fuente').value = tipo;
   if (inicial && categorias[inicial]) document.querySelector<HTMLButtonElement>(`.seg button[data-cat="${inicial}"]`)?.click(); else render();
 </script>

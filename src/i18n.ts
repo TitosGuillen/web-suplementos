@@ -36,7 +36,7 @@ export const tComp = {
     ordenados: 'ordenados por', leerGuia: 'Leer la guía de', ninguno: 'Ningún producto cumple esos filtros todavía.',
     nota: 'nota', calidad: 'Calidad', porVerificar: 'por verificar', dato: 'dato', datos: 'datos', precioRel: 'Precio relativo (más corta = más barato)',
     en: 'en', precioDel: 'precio del', ver: 'Ver en', alMes: 'al mes (5 g/día)', porBatido: 'por 25 g de proteína',
-    analisisOk: 'Análisis publicados', analisisNo: 'Sin análisis externo', analisisPend: 'Análisis: sin publicar', proteina: 'proteína', sinEdulc: 'Sin edulcorantes', soloMono: 'Solo monohidrato', azucares: 'g azúcares/100 g', muchosAditivos: 'Muchos aditivos', aminoAnadidos: 'Aminoácidos añadidos', ingredientes: 'Ingredientes',
+    analisisOk: 'Análisis publicados', analisisNo: 'Sin análisis externo', analisisPend: 'Análisis: sin publicar', proteina: 'proteína', sinEdulc: 'Sin edulcorantes', tipoProt: 'Todos los tipos de proteína', fuentes: { concentrado: 'Concentrado de suero', aislado: 'Aislado de suero', hidrolizado: 'Hidrolizado / clear', caseina: 'Caseína', mezcla: 'Mezcla', vegetal: 'Vegetal' }, soloMono: 'Solo monohidrato', azucares: 'g azúcares/100 g', muchosAditivos: 'Muchos aditivos', aminoAnadidos: 'Aminoácidos añadidos', ingredientes: 'Ingredientes',
     best: { total: 'Mejor calidad/precio', calidad: 'Mejor calidad', eurKg: 'El más barato' },
   },
   en: {
@@ -47,7 +47,7 @@ export const tComp = {
     ordenados: 'sorted by', leerGuia: 'Read the guide to', ninguno: 'No product matches these filters yet.',
     nota: 'score', calidad: 'Quality', porVerificar: 'to verify', dato: 'item', datos: 'items', precioRel: 'Relative price (shorter = cheaper)',
     en: 'at', precioDel: 'price on', ver: 'View at', alMes: 'per month (5 g/day)', porBatido: 'per 25 g of protein',
-    analisisOk: 'Lab tests published', analisisNo: 'No external lab test', analisisPend: 'Lab tests: not published', proteina: 'protein', sinEdulc: 'No sweeteners', soloMono: 'Monohydrate only', azucares: 'g sugar/100 g', muchosAditivos: 'Many additives', aminoAnadidos: 'Added amino acids', ingredientes: 'Ingredients',
+    analisisOk: 'Lab tests published', analisisNo: 'No external lab test', analisisPend: 'Lab tests: not published', proteina: 'protein', sinEdulc: 'No sweeteners', tipoProt: 'All protein types', fuentes: { concentrado: 'Whey concentrate', aislado: 'Whey isolate', hidrolizado: 'Hydrolysed / clear', caseina: 'Casein', mezcla: 'Blend', vegetal: 'Plant-based' }, soloMono: 'Monohydrate only', azucares: 'g sugar/100 g', muchosAditivos: 'Many additives', aminoAnadidos: 'Added amino acids', ingredientes: 'Ingredients',
     best: { total: 'Best value', calidad: 'Best quality', eurKg: 'Cheapest' },
   },
 };
