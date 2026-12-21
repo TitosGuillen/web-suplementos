@@ -9,7 +9,7 @@ estado: publicado
 
 # How we score supplements
 
-Every product gets a score out of 100. We calculate it only from **data anyone can check**: certificates of analysis, third-party certifications, the label and the price. If a piece of data is not available, that criterion scores zero. What a brand does not show cannot count in its favour.
+Every product gets a score out of 100: **75 % quality and 25 % price**. Quality comes from the **label** (how much active ingredient it contains, and what else: sugars, sweeteners, additives) and from **checkable data**: lab tests, raw-material origin and certifications. If a piece of data is not published or we have not verified it yet, it gets partial credit and is flagged "to verify": it does not count like confirmed data, but it does not sink a product whose label is sound either.
 
 ## Principles
 
@@ -22,26 +22,35 @@ Every product gets a score out of 100. We calculate it only from **data anyone c
 
 ### Creatine monohydrate
 
-| Criterion | Points |
-|---|---|
-| Certificate of analysis per batch, from an external lab | 30 |
-| Price per kg of creatine | 25 |
-| Known raw-material origin (e.g. Creapure®) | 20 |
-| Third-party certification (Informed Sport or similar) | 15 |
-| Transparent label (pure monohydrate, no flavourings or blends) | 10 |
+Quality out of 100:
+
+| Criterion | Points | If unknown |
+|---|---|---|
+| Composition: monohydrate as the only ingredient (flavoured or sweetened: 18) | 35 | — |
+| Clear label and dose per serving | 15 | — |
+| Known raw-material origin, e.g. Creapure® (generic monohydrate: 8) | 20 | — |
+| Published per-batch tests from an external lab | 20 | 6 |
+| Third-party anti-doping certification (Informed Sport or similar) | 10 | 0 |
 
 ### Whey protein
 
-| Criterion | Points |
-|---|---|
-| Price per kg of real protein | 30 |
-| Amino acid profile from an external lab | 25 |
-| No added free amino acids | 15 |
-| Published contaminant tests (heavy metals, microbiology) | 15 |
-| Third-party certification | 10 |
-| Clear label | 5 |
+Quality out of 100:
 
-The price points go in full to the cheapest product per kg of active ingredient and fall in proportion for the rest. The quality score shown in the comparison tool uses only the non-price criteria, scaled to 100.
+| Criterion | Points | If unknown |
+|---|---|---|
+| Real protein per 100 g: ≥80 g → 30; 75–79 → 24; 70–74 → 18; less → 10 | 30 | — |
+| Sweeteners, sugars and additives: none → 15; one sweetener → 10; two sweeteners → 7; many additives or over 10 g sugar → 3 | 15 | 8 |
+| Whey type and raw-material origin declared | 10 | 5 |
+| Amino acid profile: external lab → 15; declared only → 8 | 15 | 5 |
+| Published contaminant tests (heavy metals, microbiology) | 15 | 4 |
+| No added free amino acids (they inflate label protein) | 10 | 5 |
+| Third-party certification (Informed Choice/Sport) | 5 | 0 |
+
+Approved sweeteners (sucralose, acesulfame K…) are safe at normal intakes; we score them lower only because many buyers want the simplest possible product.
+
+### Price
+
+The price points (25 % of the score) go in full to the cheapest product per kg of active ingredient and fall in proportion for the rest.
 
 ## Corrections
 

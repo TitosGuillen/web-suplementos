@@ -8,7 +8,7 @@ alt: /en/methodology/
 
 # Cómo puntuamos los suplementos
 
-Cada producto recibe una nota sobre 100. La calculamos solo con **datos que cualquiera puede comprobar**: certificados de análisis, certificaciones de terceros, etiqueta y precio. Si un dato no está disponible, ese criterio puntúa cero. Lo que una marca no enseña no puede contar a su favor.
+Cada producto recibe una nota sobre 100: **75 % calidad y 25 % precio**. La calidad sale de la **ficha técnica** (cuánto principio activo lleva, qué más lleva: azúcares, edulcorantes, aditivos) y de **datos comprobables**: análisis de laboratorio, origen de la materia prima y certificaciones. Si un dato no está publicado o aún no lo hemos verificado, recibe una puntuación parcial y se marca como "por verificar": no suma como un dato confirmado, pero tampoco hunde un producto que por etiqueta es correcto.
 
 ## Principios
 
@@ -21,24 +21,37 @@ Cada producto recibe una nota sobre 100. La calculamos solo con **datos que cual
 
 ### Creatina monohidrato
 
-| Criterio | Puntos |
-|---|---|
-| Certificado de análisis por lote, de laboratorio externo | 30 |
-| Precio por kg de creatina | 25 |
-| Origen de la materia prima conocido (p. ej. Creapure®) | 20 |
-| Certificación de terceros (Informed Sport o similar) | 15 |
-| Etiqueta transparente | 10 |
+Calidad sobre 100:
+
+| Criterio | Puntos | Si no lo sabemos |
+|---|---|---|
+| Composición: monohidrato como único ingrediente (con sabor o edulcorantes: 18) | 35 | — |
+| Etiqueta y dosis por toma claras | 15 | — |
+| Materia prima de origen conocido, p. ej. Creapure® (monohidrato genérico: 8) | 20 | — |
+| Análisis de laboratorio externo por lote publicados | 20 | 6 |
+| Certificación antidopaje de terceros (Informed Sport o similar) | 10 | 0 |
+
+Un monohidrato puro sin análisis publicados ronda 64/100 de calidad; si es Creapure®, 76; si además publica análisis por lote o tiene sello antidopaje, pasa de 85.
 
 ### Proteína whey
 
-| Criterio | Puntos |
-|---|---|
-| Precio por kg de proteína real | 30 |
-| Aminograma publicado por laboratorio externo | 25 |
-| Sin aminoácidos libres añadidos | 15 |
-| Análisis de contaminantes publicados | 15 |
-| Certificación de terceros | 10 |
-| Etiqueta clara | 5 |
+Calidad sobre 100:
+
+| Criterio | Puntos | Si no lo sabemos |
+|---|---|---|
+| Proteína real por 100 g: ≥80 g → 30; 75–79 → 24; 70–74 → 18; menos → 10 | 30 | — |
+| Edulcorantes, azúcares y aditivos: ninguno → 15; un edulcorante → 10; dos edulcorantes → 7; muchos aditivos o más de 10 g de azúcar → 3 | 15 | 8 |
+| Tipo de suero y origen de la materia prima declarados | 10 | 5 |
+| Aminograma: de laboratorio externo → 15; solo declarado → 8 | 15 | 5 |
+| Análisis de contaminantes publicados (metales pesados, microbiología) | 15 | 4 |
+| Sin aminoácidos libres añadidos (inflan la proteína de la etiqueta) | 10 | 5 |
+| Certificación de terceros (Informed Choice/Sport) | 5 | 0 |
+
+Los edulcorantes autorizados (sucralosa, acesulfamo K…) son seguros en las dosis de uso; puntuamos menos su presencia porque quien busca un producto lo más simple posible lo valora, no porque sean un riesgo.
+
+### Precio
+
+Los puntos de precio (25 % de la nota) van completos al producto más barato por kg de principio activo y bajan en proporción para el resto.
 
 ## Correcciones
 
