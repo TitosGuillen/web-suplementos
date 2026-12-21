@@ -31,7 +31,7 @@ Every creatine gets a score out of 100, using our [public methodology](/en/metho
 | Price per kg of creatine | 25 | Same compound: paying more has to be justified |
 | Transparent label (pure monohydrate, no blends) | 10 | Flavours and "matrices" dilute the real dose |
 
-## What a chemist looks at in a creatine
+## What to look at in a creatine
 
 **Purity and synthesis impurities.** Industrial creatine is made by chemical synthesis. Depending on how it is made and purified, it can carry by-products such as **creatinine**, **dicyandiamide (DCD)** or **dihydrotriazine (DHT)**. The useful data point is not "100% pure" on the label but an **HPLC analysis** that quantifies the creatine *and* those impurities.
 
