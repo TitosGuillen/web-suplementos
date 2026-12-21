@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import { productos, eurosPorKgActivo, categorias } from '../data/productos';
+
+const datos = productos.map((p) => ({ ...p, eurKg: eurosPorKgActivo(p) }));
+const ultima = productos.map((p) => p.fechaPrecio).sort().at(-1)!;
+const fmt = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+---
+<Base title="Comparador de precios de suplementos: € por kg real" description="Compara creatina y proteína whey por lo que de verdad pagas: euros por kilo de principio activo. Base de datos con fecha de cada precio y método público.">
+  <header class="page-head">
+    <div class="wrap">
+      <div style="flex:1">
+        <h1>Comparador de precios</h1>
+        <p>Ordenamos cada producto por <strong>€ por kg de principio activo</strong>: de creatina en la creatina y de proteína real en la whey. Así se ve quién cobra de más por la misma molécula.</p>
+        <div class="meta-row">
+          <span class="chip">{productos.length} productos</span>
+          <span class="chip">Última revisión de precios: {new Date(ultima).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+        </div>
+      </div>
+      <Icono name="comparador" size={120} />
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="panel" aria-label="Filtros">
+      <div class="filters">
+        <div class="seg" role="group" aria-label="Categoría">
+          {Object.entries(categorias).map(([k, c], i) => <button type="button" data-cat={k} aria-pressed={i === 0 ? 'true' : 'false'}>{c.nombre}</button>)}
+        </div>
+        <input type="search" id="q" placeholder="Buscar marca o producto…" aria-label="Buscar" style="flex:1;min-width:200px" />
+        <select id="orden" aria-label="Ordenar">
+          <option value="eurKg">Más barato por kg real</option>
+          <option value="precio">Precio del envase</option>
+          <option value="formato">Envase más grande</option>
+        </select>
+        <label class="check" id="f-creapure"><input type="checkbox" id="creapure" /> Solo Creapure®</label>
+        <label class="check"><input type="checkbox" id="coa" /> Solo con análisis publicados</label>
+      </div>
+    </section>
+
+    <p class="small" id="resumen" aria-live="polite" style="margin-top:1.2rem"></p>
+    <div class="results" id="lista"></div>
+
+    <noscript>
+      <table>
+        <tr><th>Producto</th><th>Formato</th><th>Precio</th><th>€/kg real</th></tr>
+        {datos.map((p) => <tr><td>{p.marca} {p.nombre}</td><td>{p.formatoG} g</td><td>{fmt(p.precio)} €</td><td>{fmt(p.eurKg)}</td></tr>)}
+      </table>
+    </noscript>
+
+    <div class="panel narrow" style="margin-top:2.5rem">
+      <h2 style="margin-top:0">Cómo funciona este comparador</h2>
+      <ul>
+        <li><strong>Creatina:</strong> € por kg de producto. Es una única molécula, así que el precio por kilo es directamente comparable. La calidad (pureza, impurezas) se mira en el certificado de análisis, no en el precio.</li>
+        <li><strong>Proteína:</strong> € por kg de <em>proteína real</em> = precio ÷ kg del bote ÷ (% de proteína ÷ 100). Un bote más barato por kilo puede salir más caro si lleva menos proteína.</li>
+        <li><strong>Precios con fecha.</strong> Cambian a diario: revisa siempre el precio final en la tienda. Algunos enlaces pueden ser de afiliado y nunca cambian el orden.</li>
+        <li>¿Falta un producto? La base de datos crece cada semana. <a href="/metodologia/">Ver metodología</a>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script type="application/json" id="datos" set:html={JSON.stringify({ datos, categorias })}></script>
+  <script>
+    type P = { id: string; nombre: string; marca: string; categoria: string; tipo: string; tienda: string; url?: string; formatoG: number; precio: number; pctActivo: number | null; creapure?: boolean; coa: boolean | null; terceros?: string; fechaPrecio: string; nota?: string; eurKg: number };
+    const { datos, categorias } = JSON.parse(document.getElementById('datos')!.textContent!) as { datos: P[]; categorias: Record<string, { nombre: string; unidad: string; guia: string }> };
+    const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+    const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+    const fmt = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fecha = (f: string) => new Date(f).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
+    let cat = 'creatina';
+
+    function render() {
+      const q = $('q').value.trim().toLowerCase();
+      const orden = $('orden').value as 'eurKg' | 'precio' | 'formato';
+      document.getElementById('f-creapure')!.style.display = cat === 'creatina' ? '' : 'none';
+      let lista = datos.filter((p) => p.categoria === cat)
+        .filter((p) => !q || `${p.marca} ${p.nombre} ${p.tipo} ${p.tienda}`.toLowerCase().includes(q))
+        .filter((p) => !(cat === 'creatina' && $('creapure').checked) || p.creapure)
+        .filter((p) => !$('coa').checked || p.coa === true);
+      lista.sort((a, b) => orden === 'formato' ? b.formatoG - a.formatoG : a[orden] - b[orden]);
+      const max = Math.max(...lista.map((p) => p.eurKg), 1);
+      const min = Math.min(...lista.map((p) => p.eurKg));
+      const c = categorias[cat];
+      document.getElementById('resumen')!.innerHTML = lista.length
+        ? `${lista.length} productos · ordenados por ${esc(($('orden').selectedOptions?.[0]?.textContent ?? '').toLowerCase())} · <a href="${c.guia}">Leer la guía de ${esc(c.nombre.toLowerCase())}</a>`
+        : 'Ningún producto cumple esos filtros todavía.';
+      document.getElementById('lista')!.innerHTML = lista.map((p, i) => {
+        const dosis = cat === 'creatina'
+          ? `${fmt(p.eurKg * 0.005 * 30)} € al mes (5 g/día)`
+          : `${fmt(p.eurKg * 0.025)} € por 25 g de proteína`;
+        const badges = [
+          p.creapure ? '<span class="badge star">★ Creapure®</span>' : '',
+          p.coa === true ? '<span class="badge ok">Análisis publicados</span>' : p.coa === false ? '<span class="badge no">Sin análisis externo</span>' : '<span class="badge">Análisis: pendiente de revisar</span>',
+          p.pctActivo ? `<span class="badge">${p.pctActivo} % proteína</span>` : '',
+          p.terceros ? `<span class="badge">${esc(p.terceros)}</span>` : '',
+        ].join('');
+        const best = orden === 'eurKg' && i === 0 && lista.length > 1;
+        return `<article class="prod${best ? ' best' : ''}">
+          <div class="rank">${i + 1}</div>
+          <div>
+            <h3>${esc(p.marca)} · ${esc(p.nombre)}</h3>
+            <div class="sub">${esc(p.tipo)} · ${p.formatoG >= 1000 ? fmt(p.formatoG / 1000).replace(',00', '') + ' kg' : p.formatoG + ' g'} · ${fmt(p.precio)} € en ${esc(p.tienda)} · precio del ${fecha(p.fechaPrecio)}${best ? ' · <strong style="color:var(--accent)">El más barato</strong>' : ''}</div>
+            <div class="badges">${badges}</div>
+            <div class="bar" title="Precio relativo: cuanto más corta, más barato"><i style="width:${Math.max(6, (p.eurKg / max) * 100)}%"></i></div>
+            ${p.nota ? `<div class="sub" style="margin-top:.35rem">${esc(p.nota)}</div>` : ''}
+          </div>
+          <div class="price">
+            <strong>${fmt(p.eurKg)} €</strong>
+            <span>${esc(c.unidad)}</span>
+            <span>${dosis}${p.eurKg > min * 1.05 ? ` · +${Math.round((p.eurKg / min - 1) * 100)} %` : ''}</span>
+            ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="nofollow sponsored noopener">Ver en ${esc(p.tienda)} →</a>` : ''}
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('.seg button').forEach((b) => b.addEventListener('click', () => {
+      cat = b.dataset.cat!;
+      document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      render();
+    }));
+    ['q', 'orden', 'creapure', 'coa'].forEach((id) => $(id).addEventListener('input', render));
+    const inicial = new URLSearchParams(location.search).get('cat');
+    if (inicial && categorias[inicial]) document.querySelector<HTMLButtonElement>(`.seg button[data-cat="${inicial}"]`)?.click(); else render();
+  </script>
+</Base>

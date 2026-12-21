@@ -2,6 +2,7 @@
   "name": "web-suplementos",
   "compatibility_date": "2026-12-17",
   "workers_dev": true,
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"

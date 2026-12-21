@@ -1,27 +1,64 @@
 ---
 import Base from '../layouts/Base.astro';
+import HeroArt from '../components/HeroArt.astro';
+import Icono from '../components/Icono.astro';
+import GuiaCard from '../components/GuiaCard.astro';
+import { productos, eurosPorKgActivo } from '../data/productos';
+
 const guias = Object.values(import.meta.glob('./guias/*.md', { eager: true }));
+const creatinas = productos.filter((p) => p.categoria === 'creatina').map(eurosPorKgActivo);
+const veces = Math.round(Math.max(...creatinas) / Math.min(...creatinas));
 ---
 <Base title="Etiqueta Clara: suplementos analizados con criterio de químico">
   <section class="hero">
-    <h1>Lo que de verdad hay dentro de tu suplemento</h1>
-    <p>Comparamos creatina, proteína y otros suplementos por <strong>precio por gramo real</strong>, <strong>certificados de análisis</strong> y <strong>certificaciones</strong>. Con un método público, escrito por un químico analítico, y sin que las comisiones cambien la nota.</p>
+    <div class="wrap">
+      <div>
+        <span class="pill">Analizado por un químico analítico</span>
+        <h1>Lo que de verdad hay <em>dentro</em> de tu suplemento</h1>
+        <p class="lead">Comparamos creatina, proteína y más por <strong>precio por gramo real</strong>, <strong>certificados de análisis</strong> y <strong>certificaciones</strong>. Con un método público y sin que las comisiones cambien la nota.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="/comparador/">Comparar precios →</a>
+          <a class="btn btn-ghost" href="/calculadoras/">Usar calculadoras</a>
+        </div>
+      </div>
+      <HeroArt />
+    </div>
   </section>
 
-  <h2>Guías y comparativas</h2>
-  <div class="cards">
-    {guias.map((g: any) => (
-      <a class="card" href={g.url + '/'}>
-        <h3>{g.frontmatter.title.split(':')[0]}</h3>
-        <p>{g.frontmatter.description}</p>
-      </a>
-    ))}
-  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><strong>{productos.length}</strong><span>productos en nuestra base de datos de precios</span></div>
+      <div class="stat"><strong>×{veces}</strong><span>diferencia de precio entre creatinas con la misma molécula</span></div>
+      <div class="stat"><strong>100 %</strong><span>de los criterios de puntuación, publicados</span></div>
+    </div>
 
-  <h2>Por qué Etiqueta Clara</h2>
-  <ul>
-    <li><strong>Método publicado.</strong> Cada nota se puede comprobar. <a href="/metodologia/">Así puntuamos</a>.</li>
-    <li><strong>Precio por gramo real.</strong> No por kilo de polvo, sino por gramo de principio activo.</li>
-    <li><strong>Lectura experta de los análisis.</strong> Pureza, metales pesados, aminogramas: te explicamos qué significan.</li>
-  </ul>
+    <div class="section-head">
+      <div><h2>Herramientas gratuitas</h2><p>Haz las cuentas que las marcas no te hacen.</p></div>
+    </div>
+    <div class="tools">
+      <a class="tool c-creatina" href="/comparador/">
+        <Icono name="comparador" size={72} />
+        <div><h3>Comparador de precios</h3><p>Todos los productos ordenados por € por kg de principio activo.</p></div>
+      </a>
+      <a class="tool c-herramienta" href="/calculadoras/">
+        <Icono name="calculadora" size={72} />
+        <div><h3>Calculadoras</h3><p>Proteína real por euro, dosis de creatina y proteína diaria.</p></div>
+      </a>
+    </div>
+
+    <div class="section-head">
+      <div><h2>Guías y comparativas</h2><p>Explicadas con datos, no con promesas de marketing.</p></div>
+      <a href="/guias/">Ver todas →</a>
+    </div>
+    <div class="cards">
+      {guias.map((g: any) => <GuiaCard guia={g} />)}
+    </div>
+
+    <div class="section-head"><div><h2>Por qué Etiqueta Clara</h2></div></div>
+    <div class="features">
+      <div class="feature"><Icono name="matraz" size={48} /><h3>Método publicado</h3><p>Cada nota se puede comprobar. <a href="/metodologia/">Así puntuamos</a>.</p></div>
+      <div class="feature"><Icono name="comparador" size={48} /><h3>Precio por gramo real</h3><p>No por kilo de polvo, sino por gramo de principio activo.</p></div>
+      <div class="feature"><Icono name="analisis" size={48} /><h3>Lectura experta de análisis</h3><p>Pureza, metales pesados, aminogramas: te explicamos qué significan.</p></div>
+    </div>
+  </div>
 </Base>

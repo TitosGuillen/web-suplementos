@@ -1,14 +1,43 @@
 ---
 import Base from './Base.astro';
+import Icono from '../components/Icono.astro';
+import { categoriaDe } from '../lib/categoria';
 
 const { frontmatter } = Astro.props;
 const borrador = frontmatter.estado && frontmatter.estado !== 'publicado';
 const fecha = frontmatter.fecha_datos ?? frontmatter.fecha;
+const esGuia = Astro.url.pathname.startsWith('/guias/');
+const cat = categoriaDe(Astro.url.pathname);
+const titulo = frontmatter.title.split(':')[0];
 ---
 <Base title={frontmatter.title} description={frontmatter.description} noindex={borrador}>
-  <article class="article">
+  <header class="page-head">
+    <div class="wrap">
+      <div style="flex:1">
+        {esGuia && <div class="crumbs"><a href="/">Inicio</a> / <a href="/guias/">Guías</a></div>}
+        <h1>{titulo}</h1>
+        {frontmatter.description && <p>{frontmatter.description}</p>}
+        <div class="meta-row">
+          {esGuia && <span class="chip">{cat.etiqueta}</span>}
+          {fecha && <span class="chip">Datos revisados: {new Date(fecha).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}</span>}
+          <span class="chip">Método público</span>
+        </div>
+      </div>
+      <Icono name={esGuia ? cat.icono : 'matraz'} size={120} />
+    </div>
+  </header>
+  <article class="article wrap narrow">
     {borrador && <p class="draft">Borrador en revisión: no publicado.</p>}
-    {fecha && <p class="meta">Datos revisados: {new Date(fecha).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}</p>}
     <slot />
+    {esGuia && (
+      <aside class="cta-box">
+        <Icono name="comparador" size={64} />
+        <div>
+          <h3>Compara precios reales en un clic</h3>
+          <p>Nuestro comparador ordena cada producto por lo que de verdad pagas: € por kg de principio activo.</p>
+        </div>
+        <a class="btn btn-primary" href="/comparador/">Abrir comparador</a>
+      </aside>
+    )}
   </article>
 </Base>
