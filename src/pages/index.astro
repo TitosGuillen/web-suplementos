@@ -9,11 +9,11 @@ const guias = Object.values(import.meta.glob('./guias/*.md', { eager: true }));
 const creatinas = productos.filter((p) => p.categoria === 'creatina').map(eurosPorKgActivo);
 const veces = Math.round(Math.max(...creatinas) / Math.min(...creatinas));
 ---
-<Base title="Etiqueta Clara: suplementos analizados con criterio de químico">
+<Base title="Etiqueta Clara: comparador de precios y calidad de suplementos">
   <section class="hero">
     <div class="wrap">
       <div>
-        <span class="pill">Analizado por un químico analítico</span>
+        <span class="pill">Precios y calidad, con método público</span>
         <h1>Lo que de verdad hay <em>dentro</em> de tu suplemento</h1>
         <p class="lead">Comparamos creatina, proteína y más por <strong>precio por gramo real</strong>, <strong>certificados de análisis</strong> y <strong>certificaciones</strong>. Con un método público y sin que las comisiones cambien la nota.</p>
         <div class="btns">

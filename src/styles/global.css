@@ -186,3 +186,14 @@ input:focus, select:focus, button:focus-visible { outline: 3px solid rgba(61,220
 }
 .field { min-width: 0; }
 .field input, .field select { width: 100%; }
+.nota { width: 3.4rem; height: 3.4rem; border-radius: 50%; display: grid; place-items: center; align-content: center; background: conic-gradient(var(--mint) calc(var(--n) * 1%), var(--bg) 0); position: relative; }
+.nota::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: #fff; }
+.nota b, .nota small { position: relative; line-height: 1; }
+.nota b { font-family: var(--font-head); font-size: 1.15rem; color: var(--forest); }
+.nota small { font-size: .6rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.prod { grid-template-columns: 3.4rem 1fr auto; }
+.meters { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: .55rem; }
+.meters span { font-size: .74rem; color: var(--muted); }
+.meters .bar { margin-top: .2rem; }
+.bar.q i { background: linear-gradient(90deg, var(--sun), var(--coral)); }
+@media (max-width: 820px) { .prod { grid-template-columns: 3.4rem 1fr; } .meters { grid-template-columns: 1fr; } }
