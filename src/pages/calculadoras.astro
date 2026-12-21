@@ -4,7 +4,7 @@ import Icono from '../components/Icono.astro';
 import { productos, eurosPorKgActivo } from '../data/productos';
 const mejorWhey = Math.min(...productos.filter((p) => p.categoria === 'proteina').map(eurosPorKgActivo));
 ---
-<Base title="Calculadoras de suplementos: proteína real, creatina y proteína diaria" description="Calcula el precio por kilo de proteína real de tu whey, cuánto te dura un bote de creatina y cuánta proteína necesitas al día.">
+<Base alt="/en/calculators/" title="Calculadoras de suplementos: proteína real, creatina y proteína diaria" description="Calcula el precio por kilo de proteína real de tu whey, cuánto te dura un bote de creatina y cuánta proteína necesitas al día.">
   <header class="page-head">
     <div class="wrap">
       <div style="flex:1">
@@ -35,10 +35,17 @@ const mejorWhey = Math.min(...productos.filter((p) => p.categoria === 'proteina'
 
       <section class="panel calc" id="creatina" style="margin-top:0">
         <h2><Icono name="creatina" size={44} /> Creatina: dosis y coste</h2>
-        <p class="small">Dosis habitual de mantenimiento: 3–5 g al día. La fase de carga es opcional.</p>
+        <p class="small">Dosis recomendadas: 3–5 g al día o 0,1 g por kg de peso al día (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7871530" target="_blank" rel="noopener">Antonio et al., ISSN 2021</a>). La fase de carga es opcional.</p>
         <div class="inputs">
           <label class="field">Tu peso (kg)<input type="number" id="cr-peso" value="75" min="30" max="200" /></label>
-          <label class="field">Dosis diaria (g)<input type="number" id="cr-dosis" value="5" min="1" max="10" step="0.5" /></label>
+          <label class="field">Pauta
+            <select id="cr-modo">
+              <option value="peso" selected>Por peso: 0,1 g/kg al día</option>
+              <option value="fija">Estándar: 5 g al día</option>
+              <option value="manual">Otra dosis (escríbela)</option>
+            </select>
+          </label>
+          <label class="field">Dosis diaria (g)<input type="number" id="cr-dosis" value="7.5" min="1" max="15" step="0.5" /></label>
           <label class="field">Precio del bote (€)<input type="number" id="cr-precio" value="15.90" min="0" step="0.01" /></label>
           <label class="field">Peso del bote (g)<input type="number" id="cr-bote" value="1000" min="1" /></label>
         </div>
@@ -92,12 +99,17 @@ const mejorWhey = Math.min(...productos.filter((p) => p.categoria === 'proteina'
         (dif > 2 ? `Un ${dif} % más caro que la mejor whey de nuestro comparador.` : dif < -2 ? `Más barato que todo nuestro comparador. Revisa que publique su aminograma.` : 'Al nivel de la mejor whey de nuestro comparador.'));
     }
     function creatina() {
-      const peso = v('cr-peso'), dosis = v('cr-dosis'), precio = v('cr-precio'), bote = v('cr-bote');
+      const peso = v('cr-peso'), modo = document.getElementById('cr-modo').value, precio = v('cr-precio'), bote = v('cr-bote');
+      const input = document.getElementById('cr-dosis');
+      if (modo === 'peso') input.value = String(Math.round(peso * 0.1 * 2) / 2);
+      if (modo === 'fija') input.value = '5';
+      input.readOnly = modo !== 'manual';
+      const dosis = v('cr-dosis');
       if (!dosis || !bote) return set('cr-out', '–');
       const dias = Math.floor(bote / dosis);
-      set('cr-out', `${dias} días · ${f(precio / bote * dosis * 30)} € al mes`);
+      set('cr-out', `${f(dosis, 1)} g/día · ${dias} días · ${f(precio / bote * dosis * 30)} € al mes`);
       const carga = Math.round(peso * 0.3);
-      set('cr-sub', `${f(precio / (bote / 1000))} € por kg. Carga opcional: ~${carga} g/día repartidos en 4 tomas durante 5–7 días (0,3 g/kg); después, ${f(dosis, 1)} g/día. Sin carga, los depósitos se llenan igual en 3–4 semanas.`);
+      set('cr-sub', `${f(precio / (bote / 1000))} € por kg. Carga opcional: ~${carga} g/día repartidos en 4 tomas durante 5–7 días (0,3 g/kg); después, la dosis diaria. Sin carga, los músculos se saturan igual en unas 4 semanas.`);
     }
     function proteinaDiaria() {
       const peso = v('pd-peso'), comidas = v('pd-comidas') || 1;

@@ -39,8 +39,8 @@ const whey = (p: Omit<Producto, 'categoria'>): Producto => ({ categoria: 'protei
 
 export const productos: Producto[] = [
   // ── Creatina monohidrato
-  crea({ id: 'hsn-creatina-200mesh-1kg', nombre: 'Creatina monohidrato en polvo 200 mesh', marca: 'HSN', tipo: 'Monohidrato 200 mesh', tienda: 'HSN', url: 'https://www.hsnstore.com/marcas/raw-series/creatina-monohidrato-en-polvo-200-mesh-1kg', formatoG: 1000, precio: 13.9, fechaPrecio: '2026-10-23', fuentePrecio: 'https://www.globerada.com/precios/hsn-creatina-monohidrato-en-polvo-1kg.html', creapure: false, coa: null, etiquetaClara: true }),
-  crea({ id: 'hsn-creatina-200mesh-500g', nombre: 'Creatina monohidrato en polvo 200 mesh', marca: 'HSN', tipo: 'Monohidrato 200 mesh', tienda: 'HSN', url: 'https://www.hsnstore.com/marcas/raw-series/creatina-monohidrato-en-polvo-200-mesh-500g', formatoG: 500, precio: 7.4, fechaPrecio: '2026-10-23', fuentePrecio: 'https://www.globerada.com/precios/hsn-creatina-monohidrato-en-polvo-1kg.html', creapure: false, coa: null, etiquetaClara: true }),
+  crea({ id: 'hsn-creatina-200mesh-1kg', nombre: 'Creatina monohidrato en polvo 200 mesh', marca: 'HSN', tipo: 'Monohidrato 200 mesh', tienda: 'HSN', url: 'https://www.hsnstore.com/marcas/raw-series/creatina-monohidrato-en-polvo-200-mesh-1kg', formatoG: 1000, precio: 13.9, fechaPrecio: '2026-10-23', fuentePrecio: 'https://www.globerada.com/precios/hsn-creatina-monohidrato-en-polvo-1kg.html', creapure: false, coa: true, etiquetaClara: true, nota: 'Publica análisis de metales pesados por lote (Eurofins, ISO 17025). No publica pureza por HPLC.' }),
+  crea({ id: 'hsn-creatina-200mesh-500g', nombre: 'Creatina monohidrato en polvo 200 mesh', marca: 'HSN', tipo: 'Monohidrato 200 mesh', tienda: 'HSN', url: 'https://www.hsnstore.com/marcas/raw-series/creatina-monohidrato-en-polvo-200-mesh-500g', formatoG: 500, precio: 7.4, fechaPrecio: '2026-10-23', fuentePrecio: 'https://www.globerada.com/precios/hsn-creatina-monohidrato-en-polvo-1kg.html', creapure: false, coa: true, etiquetaClara: true, nota: 'Publica análisis de metales pesados por lote (Eurofins, ISO 17025). No publica pureza por HPLC.' }),
   crea({ id: 'masmusculo-200mesh-1kg', nombre: 'Creatina Monohidrato 200 Mesh', marca: 'Masmusculo', tipo: 'Monohidrato 200 mesh', tienda: 'Decathlon', url: DEC_CREA, formatoG: 1000, precio: 15.9, fechaPrecio: '2026-12-21', creapure: false, coa: null, etiquetaClara: true }),
   crea({ id: 'ostrovit-1kg', nombre: 'Creatine Monohydrate', marca: 'OstroVit', tipo: 'Monohidrato', tienda: 'Decathlon', url: DEC_CREA, formatoG: 1000, precio: 22.9, fechaPrecio: '2026-12-21', creapure: false, coa: null, etiquetaClara: true }),
   crea({ id: 'myprotein-creatina-1kg', nombre: 'Creatine Monohydrate', marca: 'Myprotein', tipo: 'Monohidrato', tienda: 'Myprotein', url: 'https://www.myprotein.es/', formatoG: 1000, precio: 26.49, fechaPrecio: '2026-12-21', fuentePrecio: 'https://www.globerada.com/precios/myprotein-creatine-monohydrate.html', creapure: false, coa: null, etiquetaClara: true }),
@@ -98,7 +98,7 @@ const PESOS = {
   proteina: { precio: 30, criterios: (p: Producto) => [[25, p.coa], [15, p.sinAminoAnadidos], [15, p.contaminantes], [10, !!p.terceros], [5, p.etiquetaClara]] as const },
 };
 
-export interface Puntuacion { calidad: number; precio: number; total: number; pendientes: number }
+export interface Puntuacion { calidad: number; ptsPrecio: number; total: number; pendientes: number }
 
 /** Calidad (0-100, sin precio), puntos de precio (0-100) y nota total (0-100, con los pesos de la metodología). */
 export function puntuar(p: Producto, todos: Producto[] = productos): Puntuacion {
@@ -111,7 +111,7 @@ export function puntuar(p: Producto, todos: Producto[] = productos): Puntuacion 
   const precio = min / eurosPorKgActivo(p); // 1 = el más barato
   return {
     calidad: Math.round((cal / maxCal) * 100),
-    precio: Math.round(precio * 100),
+    ptsPrecio: Math.round(precio * 100),
     total: Math.round(cal + precio * w.precio),
     pendientes,
   };

@@ -1,20 +1,25 @@
 ---
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
+import { ui, type Lang } from '../i18n';
 
 interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
+  lang?: Lang;
+  alt?: string; // URL de la misma página en el otro idioma
 }
 
-const { title, description = 'Comparativas de suplementos con datos comprobables: precio por gramo real, certificados de análisis y método publicado.', noindex = false } = Astro.props;
+const { title, lang = 'es', alt, noindex = false } = Astro.props;
+const t = ui[lang];
+const description = Astro.props.description ?? t.defaultDesc;
 const fullTitle = title.includes('Etiqueta Clara') ? title : `${title} | Etiqueta Clara`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
 ---
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -27,18 +32,20 @@ const path = Astro.url.pathname;
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'es_ES'} />
+    {alt && <link rel="alternate" hreflang={lang === 'en' ? 'es' : 'en'} href={new URL(alt, Astro.site)} />}
     <meta property="og:image" content={new URL('/og.png', Astro.site)} />
   </head>
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/" aria-label="Etiqueta Clara, portada"><Logo /></a>
+        <a class="brand" href={t.home} aria-label="Etiqueta Clara"><Logo /></a>
         <nav>
-          <a href="/guias/">Guías</a>
-          <a href="/calculadoras/">Calculadoras</a>
-          <a href="/metodologia/">Metodología</a>
-          <a class="cta" href="/comparador/" aria-current={path.startsWith('/comparador') ? 'page' : undefined}>Comparador de precios</a>
+          <a href={t.nav.guias[0]}>{t.nav.guias[1]}</a>
+          <a href={t.nav.calc[0]}>{t.nav.calc[1]}</a>
+          <a href={t.nav.metodo[0]}>{t.nav.metodo[1]}</a>
+          <a class="cta" href={t.nav.comp[0]} aria-current={path.startsWith(t.nav.comp[0]) ? 'page' : undefined}>{t.nav.comp[1]}</a>
+          <a class="lang" href={alt ?? t.otherLang[0]} hreflang={lang === 'en' ? 'es' : 'en'}>{lang === 'en' ? 'ES' : 'EN'}</a>
         </nav>
       </div>
     </header>
@@ -50,23 +57,21 @@ const path = Astro.url.pathname;
         <div class="cols">
           <div>
             <Logo light size={32} />
-            <p>Analizamos suplementos con datos que cualquiera puede comprobar: precio por gramo real, certificados de análisis y método publicado. La puntuación nunca depende de comisiones.</p>
+            <p>{t.footerAbout}</p>
           </div>
           <div>
-            <h4>Herramientas</h4>
-            <a href="/comparador/">Comparador de precios</a>
-            <a href="/calculadoras/">Calculadoras</a>
-            <a href="/guias/">Guías</a>
+            <h4>{t.footerTools}</h4>
+            <a href={t.nav.comp[0]}>{t.nav.comp[1]}</a>
+            <a href={t.nav.calc[0]}>{t.nav.calc[1]}</a>
+            <a href={t.nav.guias[0]}>{t.nav.guias[1]}</a>
           </div>
           <div>
-            <h4>Transparencia</h4>
-            <a href="/metodologia/">Metodología</a>
-            <a href="/afiliados/">Afiliados</a>
-            <a href="/sobre/">Quiénes somos</a>
-            <a href="/aviso-legal/">Aviso legal</a>
+            <h4>{t.footerTransp}</h4>
+            {t.footerLinks.map(([href, label]) => <a href={href}>{label}</a>)}
+            <a href={t.otherLang[0]}>{t.otherLang[1]}</a>
           </div>
         </div>
-        <p class="legal">Contenido informativo. No sustituye el consejo de un profesional sanitario. Algunos enlaces pueden ser de afiliado y no cambian la puntuación.</p>
+        <p class="legal">{t.legal}</p>
       </div>
     </footer>
   </body>

@@ -6,37 +6,40 @@ import { categoriaDe } from '../lib/categoria';
 const { frontmatter } = Astro.props;
 const borrador = frontmatter.estado && frontmatter.estado !== 'publicado';
 const fecha = frontmatter.fecha_datos ?? frontmatter.fecha;
-const esGuia = Astro.url.pathname.startsWith('/guias/');
+const lang = frontmatter.lang ?? 'es';
+const en = lang === 'en';
+const esGuia = Astro.url.pathname.startsWith('/guias/') || Astro.url.pathname.startsWith('/en/guides/');
+const locale = en ? 'en-GB' : 'es-ES';
 const cat = categoriaDe(Astro.url.pathname);
 const titulo = frontmatter.title.split(':')[0];
 ---
-<Base title={frontmatter.title} description={frontmatter.description} noindex={borrador}>
+<Base title={frontmatter.title} description={frontmatter.description} noindex={borrador} lang={lang} alt={frontmatter.alt}>
   <header class="page-head">
     <div class="wrap">
       <div style="flex:1">
-        {esGuia && <div class="crumbs"><a href="/">Inicio</a> / <a href="/guias/">Guías</a></div>}
+        {esGuia && (en ? <div class="crumbs"><a href="/en/">Home</a> / <a href="/en/guides/">Guides</a></div> : <div class="crumbs"><a href="/">Inicio</a> / <a href="/guias/">Guías</a></div>)}
         <h1>{titulo}</h1>
         {frontmatter.description && <p>{frontmatter.description}</p>}
         <div class="meta-row">
           {esGuia && <span class="chip">{cat.etiqueta}</span>}
-          {fecha && <span class="chip">Datos revisados: {new Date(fecha).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}</span>}
-          <span class="chip">Método público</span>
+          {fecha && <span class="chip">{en ? 'Data checked' : 'Datos revisados'}: {new Date(fecha).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })}</span>}
+          <span class="chip">{en ? 'Published method' : 'Método público'}</span>
         </div>
       </div>
       <Icono name={esGuia ? cat.icono : 'matraz'} size={120} />
     </div>
   </header>
   <article class="article wrap narrow">
-    {borrador && <p class="draft">Borrador en revisión: no publicado.</p>}
+    {borrador && <p class="draft">{en ? 'Draft under review: not published yet.' : 'Borrador en revisión: no publicado.'}</p>}
     <slot />
     {esGuia && (
       <aside class="cta-box">
         <Icono name="comparador" size={64} />
         <div>
-          <h3>Compara precios reales en un clic</h3>
-          <p>Nuestro comparador ordena cada producto por lo que de verdad pagas: € por kg de principio activo.</p>
+          <h3>{en ? 'Compare real prices in one click' : 'Compara precios reales en un clic'}</h3>
+          <p>{en ? 'Our comparison tool ranks every product by quality and by what you really pay per kg of active ingredient.' : 'Nuestro comparador ordena cada producto por calidad y por lo que de verdad pagas: € por kg de principio activo.'}</p>
         </div>
-        <a class="btn btn-primary" href="/comparador/">Abrir comparador</a>
+        <a class="btn btn-primary" href={en ? '/en/compare/' : '/comparador/'}>{en ? 'Open comparison' : 'Abrir comparador'}</a>
       </aside>
     )}
   </article>

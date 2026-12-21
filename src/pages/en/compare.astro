@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import Comparador from '../../components/Comparador.astro';
+import { productosUK } from '../../data/productos-uk';
+
+const categorias = {
+  creatina: { nombre: 'Creatine', unidad: '£/kg of creatine', guia: '/en/guides/best-creatine-monohydrate-uk/' },
+  proteina: { nombre: 'Whey protein', unidad: '£/kg of real protein' },
+};
+---
+<Base lang="en" alt="/comparador/" title="Supplement price comparison UK: real £ per kg" description="Compare creatine and whey protein sold in the UK by quality and by what you really pay: pounds per kilo of active ingredient. Every price dated, method published.">
+  <Comparador lang="en" items={productosUK} moneda="£" categorias={categorias} metodo="/en/methodology/">
+    <div class="panel narrow" style="margin-top:2.5rem">
+      <h2 style="margin-top:0">How this comparison works</h2>
+      <ul>
+        <li><strong>Creatine:</strong> £ per kg of product. It is a single molecule, so price per kilo compares directly. Quality (purity, impurities) shows in the certificate of analysis, not in the price.</li>
+        <li><strong>Protein:</strong> £ per kg of <em>real protein</em> = price ÷ kg in the tub ÷ (% protein ÷ 100). A tub that is cheaper per kilo can cost more if it has less protein.</li>
+        <li><strong>Score out of 100:</strong> adds quality (published lab tests, raw-material origin, certifications, label) and price, weighted as in our <a href="/en/methodology/">methodology</a>. Anything we could not verify scores 0 and is flagged "to verify".</li>
+        <li><strong>Dated prices.</strong> They change daily: always check the final price in the shop. Some links may be affiliate links; they never change the ranking.</li>
+        <li>Missing a product? The database grows every week.</li>
+      </ul>
+    </div>
+  </Comparador>
+</Base>

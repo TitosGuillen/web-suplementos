@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import HeroArt from '../../components/HeroArt.astro';
+import Icono from '../../components/Icono.astro';
+import GuiaCard from '../../components/GuiaCard.astro';
+import { productosUK } from '../../data/productos-uk';
+import { eurosPorKgActivo } from '../../data/productos';
+
+const guias = Object.values(import.meta.glob('./guides/*.md', { eager: true }));
+const creatinas = productosUK.filter((p) => p.categoria === 'creatina').map(eurosPorKgActivo);
+const veces = Math.round(Math.max(...creatinas) / Math.min(...creatinas));
+---
+<Base lang="en" alt="/" title="Etiqueta Clara: supplement price and quality comparison UK">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="pill">Prices and quality, with a published method</span>
+        <h1>What's really <em>inside</em> your supplement</h1>
+        <p class="lead">We compare creatine, protein and more by <strong>real price per gram</strong>, <strong>certificates of analysis</strong> and <strong>certifications</strong>. Public method, and commissions never change the score.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="/en/compare/">Compare prices →</a>
+          <a class="btn btn-ghost" href="/en/calculators/">Use the calculators</a>
+        </div>
+      </div>
+      <HeroArt />
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><strong>{productosUK.length}</strong><span>UK products in our price database</span></div>
+      <div class="stat"><strong>×{veces}</strong><span>price gap between creatines with the same molecule</span></div>
+      <div class="stat"><strong>100%</strong><span>of our scoring criteria, published</span></div>
+    </div>
+
+    <div class="section-head"><div><h2>Free tools</h2><p>The maths brands don't do for you.</p></div></div>
+    <div class="tools">
+      <a class="tool c-creatina" href="/en/compare/">
+        <Icono name="comparador" size={72} />
+        <div><h3>Price comparison</h3><p>Every product ranked by quality and £ per kg of active ingredient.</p></div>
+      </a>
+      <a class="tool c-herramienta" href="/en/calculators/">
+        <Icono name="calculadora" size={72} />
+        <div><h3>Calculators</h3><p>Real protein per pound, creatine dose and daily protein.</p></div>
+      </a>
+    </div>
+
+    <div class="section-head">
+      <div><h2>Guides</h2><p>Explained with data, not marketing promises.</p></div>
+      <a href="/en/guides/">See all →</a>
+    </div>
+    <div class="cards">{guias.map((g: any) => <GuiaCard guia={g} />)}</div>
+
+    <div class="section-head"><div><h2>Why Etiqueta Clara</h2></div></div>
+    <div class="features">
+      <div class="feature"><Icono name="matraz" size={48} /><h3>Published method</h3><p>Every score can be checked. <a href="/en/methodology/">How we score</a>.</p></div>
+      <div class="feature"><Icono name="comparador" size={48} /><h3>Real price per gram</h3><p>Not per kilo of powder, but per gram of active ingredient.</p></div>
+      <div class="feature"><Icono name="analisis" size={48} /><h3>Lab tests, explained</h3><p>Purity, heavy metals, amino acid profiles: what they mean.</p></div>
+    </div>
+  </div>
+</Base>
