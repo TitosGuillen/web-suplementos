@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import { suplementos, niveles, type Grupo } from '../data/suplementos';
+
+const grupos = [...new Set(suplementos.map((s) => s.grupo))] as Grupo[];
+---
+<Base title="Qué es cada suplemento y para qué sirve (con nivel de evidencia)" description="Creatina, cafeína, omega-3, BCAA, quemagrasas, colágeno, vitamina D… Qué es cada suplemento, para qué sirve según los estudios, la dosis y lo que hay que vigilar." noindex>
+  <header class="page-head">
+    <div class="wrap">
+      <div style="flex:1">
+        <h1>Qué es cada suplemento</h1>
+        <p>Para qué sirve cada uno según los estudios, qué dosis se usa y qué vigilar. Ordenados por lo que la ciencia respalda, no por lo que vende.</p>
+        <div class="meta-row">
+          <span class="chip">{suplementos.length} suplementos</span>
+          <span class="chip">Fuentes: AIS, ISSN, EFSA</span>
+        </div>
+      </div>
+      <Icono name="matraz" size={120} />
+    </div>
+  </header>
+
+  <div class="wrap">
+    <p class="draft" style="margin-top:1.5rem">Borrador en revisión: no publicado.</p>
+
+    <section class="panel">
+      <div class="filters">
+        <input type="search" id="q-sup" placeholder="Buscar: omega-3, BCAA, cafeína…" aria-label="Buscar suplemento" style="flex:1;min-width:200px" />
+        <select id="ev-sup" aria-label="Nivel de evidencia">
+          <option value="">Toda la evidencia</option>
+          {Object.entries(niveles).map(([k, n]) => <option value={k}>{n.nombre}</option>)}
+        </select>
+      </div>
+      <div class="badges" style="margin-top:.8rem">
+        {Object.entries(niveles).map(([, n]) => <span class:list={['badge', n.clase]} title={n.texto}>{n.nombre}</span>)}
+      </div>
+    </section>
+
+    {grupos.map((g) => (
+      <section class="sup-grupo" data-grupo={g}>
+        <h2>{g}</h2>
+        <div class="sup-lista">
+          {suplementos.filter((s) => s.grupo === g).map((s) => (
+            <article class="sup" id={s.id} data-ev={s.evidencia} data-txt={`${s.nombre} ${s.alias ?? ''} ${s.queEs} ${s.paraQue}`.toLowerCase()}>
+              <div class="sup-head">
+                <h3>{s.nombre}</h3>
+                <span class:list={['badge', niveles[s.evidencia].clase]}>{niveles[s.evidencia].nombre}</span>
+              </div>
+              {s.alias && <div class="sub">También: {s.alias}</div>}
+              <p><strong>Qué es:</strong> {s.queEs}</p>
+              <p><strong>Para qué sirve:</strong> {s.paraQue}</p>
+              {s.dosis && <p><strong>Dosis:</strong> {s.dosis}</p>}
+              {s.ojo && <p><strong>Ojo:</strong> {s.ojo}</p>}
+              {s.guia && <a href={s.guia}>Leer la guía →</a>}
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <div class="panel narrow" style="margin:2.5rem auto">
+      <h2 style="margin-top:0">Cómo clasificamos la evidencia</h2>
+      <ul>
+        {Object.entries(niveles).map(([, n]) => <li><strong>{n.nombre}:</strong> {n.texto}</li>)}
+      </ul>
+      <p>Nos basamos sobre todo en el <a href="https://www.ais.gov.au/nutrition/supplements" rel="noopener" target="_blank">marco de suplementos del Instituto Australiano del Deporte</a> (grupos A–D), las posturas oficiales de la <a href="https://jissn.biomedcentral.com/" rel="noopener" target="_blank">International Society of Sports Nutrition</a> y las opiniones científicas y alegaciones autorizadas de la <a href="https://www.efsa.europa.eu/es" rel="noopener" target="_blank">EFSA</a>. Las dosis son las usadas en los estudios, no una recomendación personal.</p>
+      <p class="small">Contenido informativo. No sustituye el consejo de un profesional sanitario, sobre todo si estás embarazada, tomas medicación o tienes alguna enfermedad.</p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .sup-grupo h2 { margin: 2.2rem 0 1rem; }
+  .sup-lista { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .sup { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.1rem 1.2rem; scroll-margin-top: 90px; }
+  .sup-head { display: flex; gap: .6rem; align-items: flex-start; justify-content: space-between; }
+  .sup h3 { margin: 0 0 .3rem; font-size: 1.1rem; }
+  .sup p { margin: .45rem 0; font-size: .93rem; }
+  .sup .badge { white-space: nowrap; }
+  .sup:target { outline: 3px solid var(--accent); }
+</style>
+
+<script>
+  const q = document.getElementById('q-sup') as HTMLInputElement;
+  const ev = document.getElementById('ev-sup') as HTMLSelectElement;
+  function filtrar() {
+    const t = q.value.trim().toLowerCase();
+    document.querySelectorAll<HTMLElement>('.sup').forEach((el) => {
+      el.hidden = (!!t && !el.dataset.txt!.includes(t)) || (!!ev.value && el.dataset.ev !== ev.value);
+    });
+    document.querySelectorAll<HTMLElement>('.sup-grupo').forEach((g) => {
+      g.hidden = !g.querySelector('.sup:not([hidden])');
+    });
+  }
+  q.addEventListener('input', filtrar);
+  ev.addEventListener('input', filtrar);
+</script>

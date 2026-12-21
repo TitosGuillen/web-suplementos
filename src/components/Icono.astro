@@ -1,6 +1,6 @@
 ---
 // Iconos ilustrados de la marca (SVG propios, sin licencias de terceros).
-interface Props { name: 'creatina' | 'proteina' | 'analisis' | 'calculadora' | 'comparador' | 'matraz'; size?: number }
+interface Props { name: 'creatina' | 'proteina' | 'analisis' | 'calculadora' | 'comparador' | 'matraz' | 'omega' | 'llama' | 'aminoacidos'; size?: number }
 const { name, size = 56 } = Astro.props;
 ---
 <svg class="icono" width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
@@ -47,5 +47,26 @@ const { name, size = 56 } = Astro.props;
     <path d="M26 12h12M28 12v14L16 46a4 4 0 0 0 3.5 6h25a4 4 0 0 0 3.5-6L36 26V12" fill="#fff" stroke="#0b3b33" stroke-width="2.5" stroke-linejoin="round"/>
     <path d="M21 40h22l4.5 7.5a2 2 0 0 1-1.7 3H18.2a2 2 0 0 1-1.7-3z" fill="#3ddc97"/>
     <circle cx="29" cy="44" r="2" fill="#fff"/><circle cx="35" cy="46" r="1.5" fill="#fff"/><circle cx="40" cy="20" r="2.5" fill="#ffc857"/>
+  </>)}
+  {name === 'omega' && (<>
+    <circle cx="32" cy="32" r="30" fill="#e6f1fb"/>
+    <ellipse cx="32" cy="34" rx="13" ry="17" transform="rotate(-35 32 34)" fill="#ffc857" stroke="#0b3b33" stroke-width="2.5"/>
+    <path d="M26 26c3-4 8-5 11-3" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M14 50c4-3 8 3 12 0s8 3 12 0 8 3 12 0" stroke="#1d6fb8" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <circle cx="50" cy="14" r="3" fill="#ff7a59"/>
+  </>)}
+  {name === 'llama' && (<>
+    <circle cx="32" cy="32" r="30" fill="#fff1e8"/>
+    <path d="M32 10c2 8 12 13 12 25a12 12 0 0 1-24 0c0-6 3-9 5-12 1 4 3 6 5 6-2-6 0-13 2-19z" fill="#ff7a59" stroke="#0b3b33" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M32 33c1 3 5 5 5 9a5 5 0 0 1-10 0c0-3 3-5 5-9z" fill="#ffc857"/>
+    <text x="50" y="54" font-size="12" font-weight="800" fill="#0b3b33" font-family="sans-serif">?</text>
+  </>)}
+  {name === 'aminoacidos' && (<>
+    <circle cx="32" cy="32" r="30" fill="#efeafd"/>
+    <path d="M18 24l12 8M30 32l12-8M30 32v12" stroke="#0b3b33" stroke-width="2.5"/>
+    <circle cx="18" cy="24" r="6" fill="#3ddc97" stroke="#0b3b33" stroke-width="2.5"/>
+    <circle cx="42" cy="24" r="6" fill="#ff7a59" stroke="#0b3b33" stroke-width="2.5"/>
+    <circle cx="30" cy="32" r="6" fill="#ffc857" stroke="#0b3b33" stroke-width="2.5"/>
+    <circle cx="30" cy="46" r="6" fill="#7c5cff" stroke="#0b3b33" stroke-width="2.5"/>
   </>)}
 </svg>
