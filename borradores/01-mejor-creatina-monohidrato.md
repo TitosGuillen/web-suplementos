@@ -10,7 +10,7 @@ fecha_datos: 2026-12-21
 
 La creatina monohidrato es probablemente el suplemento con más evidencia científica detrás. También es **una única molécula**: no hay "fórmulas secretas". Así que las diferencias entre marcas se reducen a tres cosas: **qué pureza tiene, de dónde viene y cuánto pagas por gramo**.
 
-Revisando los precios de un mismo día en una sola tienda española, encontramos creatina monohidrato desde **15,90 €/kg** hasta **más de 105 €/kg**. Es decir, **hasta casi 7 veces más por la misma molécula**.
+Revisando los precios de un mismo día en una sola tienda española, encontramos creatina monohidrato desde **15,90 €/kg** hasta **106,67 €/kg**. Es decir, **casi 7 veces más por la misma molécula**.
 
 > **Resumen rápido** *(datos del 21/12/2026, revisa el precio actual)*
 > - **Mejor relación calidad/precio con Creapure®:** formato de 1 kg Creapure, en torno a 50 €/kg.
@@ -60,15 +60,15 @@ Precios tomados de [Decathlon España](https://www.decathlon.es/es/salud-y-biene
 | Masmusculo Creatina Monohidrato Creapure | 1 kg | 51,57 € | **51,57** | Sí |
 | Masmusculo Creatina Monohidrato Creapure | 500 g | 27,01 € | 54,02 | Sí |
 | Dymatize Creatina Monohidrato Creapure | 500 g | 34,99 € | 69,98 | Sí |
+| Amix Creatina Monohidratada | 500 g + 250 g | 53,90 € | 71,87 | No indicado |
 | Decathlon Creatina Monohidrato Creapure | 300 g | 21,99 € | 73,30 | Sí |
 | Optimum Nutrition Creatina en polvo | 317 g | 24,99 € | 78,84 | No indicado |
 | Weider Creatinas Premium 100% Creapure | 375 g | 34,90 € | 94,33 | Sí |
 | Life Pro Creatine Creapure micronizada | 250 g | 26,50 € | 106,00 | Sí |
 | 226ERS Creatine Creapure | 300 g | 32,00 € | 106,67 | Sí |
-| Amix Creatina Monohidratada | 750 g | 53,90 € | 107,80 | No indicado |
 | HSN Creatina Excell (100% Creapure) | 150 g / 500 g / 1 kg | desde 22,13 € | *pendiente* | Sí (sin stock al consultar) |
 
-**Lectura rápida:** con Creapure, el formato de 1 kg cuesta la mitad por gramo que muchos botes pequeños. Sin Creapure, la diferencia entre el más barato y el más caro es de casi 7 veces.
+**Lectura rápida:** con Creapure, el formato de 1 kg cuesta la mitad por gramo que muchos botes pequeños. Entre la más barata y la más cara de toda la tabla hay casi 7 veces de diferencia.
 
 <!-- PENDIENTE ANTES DE PUBLICAR:
 - Pedir/descargar el CoA por lote de cada marca y puntuar (30 pts). HSN dice que publica análisis de laboratorios externos en la ficha.
