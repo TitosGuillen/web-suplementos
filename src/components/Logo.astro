@@ -1,0 +1,12 @@
+---
+interface Props { size?: number; withText?: boolean; light?: boolean }
+const { size = 36, withText = true, light = false } = Astro.props;
+---
+<span class:list={['logo-lockup', { light }]}>
+  <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M6 10a4 4 0 0 1 4-4h17.3a4 4 0 0 1 2.83 1.17l12.7 12.7a4 4 0 0 1 0 5.66L25.53 42.83a4 4 0 0 1-5.66 0L7.17 30.13A4 4 0 0 1 6 27.3z" fill="#0f766e"/>
+    <circle cx="14.5" cy="14.5" r="3.2" fill="#f6faf8"/>
+    <path d="M16.5 26.5l5.5 5.5 11-11" fill="none" stroke="#3ddc97" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  {withText && <span class="logo-text">etiqueta <b>clara</b></span>}
+</span>

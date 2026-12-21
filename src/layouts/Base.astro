@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Logo from '../components/Logo.astro';
 
 interface Props {
   title: string;
@@ -10,6 +11,7 @@ interface Props {
 const { title, description = 'Comparativas de suplementos con criterio de químico analítico: precio por gramo real, certificados de análisis y método publicado.', noindex = false } = Astro.props;
 const fullTitle = title.includes('Etiqueta Clara') ? title : `${title} | Etiqueta Clara`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
 ---
 <!doctype html>
 <html lang="es">
@@ -20,31 +22,51 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0b3b33" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
+    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
   </head>
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/"><span class="logo">EC</span> Etiqueta Clara</a>
+        <a class="brand" href="/" aria-label="Etiqueta Clara, portada"><Logo /></a>
         <nav>
           <a href="/guias/">Guías</a>
+          <a href="/calculadoras/">Calculadoras</a>
           <a href="/metodologia/">Metodología</a>
-          <a href="/sobre/">Quiénes somos</a>
+          <a class="cta" href="/comparador/" aria-current={path.startsWith('/comparador') ? 'page' : undefined}>Comparador de precios</a>
         </nav>
       </div>
     </header>
-    <main class="wrap">
+    <main>
       <slot />
     </main>
     <footer class="site-footer">
       <div class="wrap">
-        <p>Etiqueta Clara analiza suplementos con datos que cualquiera puede comprobar. La puntuación nunca depende de comisiones.</p>
-        <p><a href="/metodologia/">Metodología</a> · <a href="/afiliados/">Transparencia y afiliados</a> · <a href="/aviso-legal/">Aviso legal</a></p>
-        <p class="small">Contenido informativo. No sustituye el consejo de un profesional sanitario.</p>
+        <div class="cols">
+          <div>
+            <Logo light size={32} />
+            <p>Analizamos suplementos con datos que cualquiera puede comprobar: precio por gramo real, certificados de análisis y método publicado. La puntuación nunca depende de comisiones.</p>
+          </div>
+          <div>
+            <h4>Herramientas</h4>
+            <a href="/comparador/">Comparador de precios</a>
+            <a href="/calculadoras/">Calculadoras</a>
+            <a href="/guias/">Guías</a>
+          </div>
+          <div>
+            <h4>Transparencia</h4>
+            <a href="/metodologia/">Metodología</a>
+            <a href="/afiliados/">Afiliados</a>
+            <a href="/sobre/">Quiénes somos</a>
+            <a href="/aviso-legal/">Aviso legal</a>
+          </div>
+        </div>
+        <p class="legal">Contenido informativo. No sustituye el consejo de un profesional sanitario. Algunos enlaces pueden ser de afiliado y no cambian la puntuación.</p>
       </div>
     </footer>
   </body>

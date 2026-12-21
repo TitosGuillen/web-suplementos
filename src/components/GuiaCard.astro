@@ -1,0 +1,14 @@
+---
+import Icono from './Icono.astro';
+import { categoriaDe } from '../lib/categoria';
+const { guia } = Astro.props as { guia: any };
+const cat = categoriaDe(guia.url);
+---
+<a class="card" href={guia.url + '/'}>
+  <div class:list={['card-cover', cat.clase]}><Icono name={cat.icono} size={88} /></div>
+  <div class="card-body">
+    <span class:list={['tag', cat.clase]}>{cat.etiqueta}</span>
+    <h3>{guia.frontmatter.title.split(':')[0]}</h3>
+    <p>{guia.frontmatter.description}</p>
+  </div>
+</a>
