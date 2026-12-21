@@ -3,13 +3,14 @@ import Base from '../layouts/Base.astro';
 import Comparador from '../components/Comparador.astro';
 import { productos, categorias } from '../data/productos';
 ---
-<Base alt="/en/compare/" title="Comparador de precios de suplementos: € por kg real" description="Compara creatina y proteína whey por calidad y por lo que de verdad pagas: euros por kilo de principio activo. Base de datos con fecha de cada precio y método público.">
+<Base alt="/en/compare/" title="Comparador de precios de suplementos: € por kg real" description="Compara creatina, proteína y omega-3 por calidad y por lo que de verdad pagas: euros por kilo de principio activo. Base de datos con fecha de cada precio y método público.">
   <Comparador lang="es" items={productos} moneda="€" categorias={categorias} metodo="/metodologia/">
     <div class="panel narrow" style="margin-top:2.5rem">
         <h2 style="margin-top:0">Cómo funciona este comparador</h2>
         <ul>
           <li><strong>Creatina:</strong> € por kg de producto. Es una única molécula, así que el precio por kilo es directamente comparable. La calidad (pureza, impurezas) se mira en el certificado de análisis, no en el precio.</li>
           <li><strong>Proteína:</strong> € por kg de <em>proteína real</em> = precio ÷ kg del bote ÷ (% de proteína ÷ 100). Un bote más barato por kilo puede salir más caro si lleva menos proteína.</li>
+          <li><strong>Omega-3:</strong> € por gramo de EPA+DHA = precio ÷ (cápsulas × mg de EPA+DHA por cápsula ÷ 1.000). Los "mg de aceite de pescado" no cuentan: solo el EPA y el DHA. <a href="/guias/omega-3-como-elegir/">Cómo elegir un omega-3</a>.</li>
           <li><strong>Nota sobre 100:</strong> 75 % calidad (ficha técnica: principio activo, edulcorantes, azúcares y aditivos; análisis publicados, origen de la materia prima y certificaciones) y 25 % precio, según nuestra <a href="/metodologia/">metodología</a>. Lo que no hemos podido verificar recibe una puntuación parcial y se marca como "por verificar".</li>
           <li><strong>Precios con fecha.</strong> Cambian a diario: revisa siempre el precio final en la tienda. Algunos enlaces pueden ser de afiliado y nunca cambian el orden.</li>
           <li>¿Falta un producto? La base de datos crece cada semana. <a href="/metodologia/">Ver metodología</a>.</li>

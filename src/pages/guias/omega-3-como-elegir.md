@@ -81,7 +81,7 @@ La fórmula es la misma que usamos con la proteína:
 
 Ejemplo: un bote de 120 perlas a 12 € con 300 mg de EPA+DHA por perla contiene 36 g de omega-3 útil → **0,33 €/g**. Uno de 60 perlas a 18 € con 700 mg por perla contiene 42 g → **0,43 €/g**. El primero sale más barato por gramo, pero necesitas más del doble de perlas para la misma dosis. Decide por € por gramo y por cuántas perlas estás dispuesto a tomar.
 
-*Pronto añadiremos los omega-3 al [comparador](/comparador/) con esta métrica.*
+Ya tienes los omega-3 en nuestro [comparador](/comparador/?cat=omega3), ordenados por € por gramo de EPA+DHA y por calidad (oxidación, contaminantes, forma, origen y certificación).
 
 ## ¿Quién debería tomarlo?
 

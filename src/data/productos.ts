@@ -2,10 +2,11 @@
 // Para añadir un producto: copia una entrada, rellena los datos y pon la fecha del precio.
 // - formatoG: gramos de producto del envase.
 // - pctActivo: % de principio activo (proteína por 100 g en whey). En creatina monohidrato comparamos por kg de producto (null).
+// - Omega-3: se rellenan capsulas, epaMg y dhaMg (por cápsula) y formatoG se calcula solo = gramos de EPA+DHA del bote.
 // - Campos de calidad: true = verificado que sí, false = verificado que no, null/ausente = pendiente de revisar.
 //   Lo que aún no hemos podido verificar recibe una puntuación parcial neutra (ver /metodologia/).
 
-export type Categoria = 'creatina' | 'proteina';
+export type Categoria = 'creatina' | 'proteina' | 'omega3';
 /** Tipo de proteína: concentrado de suero, aislado, hidrolizado (incl. "clear"), caseína, mezcla de suero/leche o vegetal. */
 export type Fuente = 'concentrado' | 'aislado' | 'hidrolizado' | 'caseina' | 'mezcla' | 'vegetal';
 
@@ -38,6 +39,12 @@ export interface Producto {
   aditivos?: 'pocos' | 'muchos';     // emulsionantes, espesantes, colorantes…
   origenDeclarado?: boolean;         // whey: tipo de suero y origen/fabricante de la materia prima
   aminograma?: 'laboratorio' | 'declarado' | 'no'; // whey
+  // Omega-3 (en omega-3, coa = oxidación publicada por lote; contaminantes = metales, dioxinas y PCB publicados;
+  // origenDeclarado = especie o proveedor del aceite declarados, p. ej. Epax®)
+  capsulas?: number;
+  epaMg?: number;                    // mg de EPA por cápsula
+  dhaMg?: number;                    // mg de DHA por cápsula
+  forma?: 'TG' | 'rTG' | 'EE';       // triglicérido, triglicérido reesterificado o éster etílico
 }
 
 const DEC_CREA = 'https://www.decathlon.es/es/salud-y-bienestar/creatina';
@@ -46,6 +53,9 @@ const DEC_PROT = 'https://www.decathlon.es/es/salud-y-bienestar/proteinas';
 const FIT = 'https://www.fitadium.com/es/516-los-mas-vendidos';
 const crea = (p: Omit<Producto, 'categoria' | 'pctActivo'>): Producto => ({ categoria: 'creatina', pctActivo: null, ...p });
 const whey = (p: Omit<Producto, 'categoria'>): Producto => ({ categoria: 'proteina', ...p });
+const omega = (p: Omit<Producto, 'categoria' | 'pctActivo' | 'formatoG'> & { capsulas: number; epaMg: number; dhaMg: number }): Producto =>
+  ({ categoria: 'omega3', pctActivo: null, formatoG: (p.capsulas * (p.epaMg + p.dhaMg)) / 1000, ...p });
+const DEC_OMEGA = 'https://www.decathlon.es/es/salud-y-bienestar/suplemento-omega-3-y-acidos-grasos';
 
 export const productos: Producto[] = [
   // ── Creatina monohidrato
@@ -110,9 +120,20 @@ export const productos: Producto[] = [
   whey({ id: 'bulk-vegana-500g', fuente: 'vegetal', nombre: 'Mezcla Vegana Completa', marca: 'Bulk', tipo: 'Guisante + soja + haba + quinoa', tienda: 'Bulk', url: 'https://www.bulk.com/es/mezcla-vegana-completa.html', formatoG: 500, precio: 12.99, pctActivo: 76, fechaPrecio: '2026-12-21', coa: null, origenDeclarado: false, sinAminoAnadidos: null, contaminantes: null, etiquetaClara: true, edulcorantes: ['glucósidos de esteviol', 'sucralosa'], azucaresG: 0.1, aditivos: 'pocos', ingredientes: 'Aislados de guisante, soja y haba, harina de quinoa, linaza desgrasada, aromas, estevia, sucralosa', nota: 'Precio "desde" de su web (formato más pequeño).' }),
   whey({ id: 'weider-vegana-750g', fuente: 'vegetal', nombre: 'Proteína Vegana', marca: 'Weider', tipo: 'Guisante (Pisane®) + arroz', tienda: 'Decathlon', url: 'https://www.decathlon.es/es/p/proteina-vegetal-vegana-chocolate-750-g/X8845929/g122m8845929', formatoG: 750, precio: 29.99, pctActivo: 71, fechaPrecio: '2026-12-21', coa: null, origenDeclarado: true, sinAminoAnadidos: null, contaminantes: null, etiquetaClara: true, edulcorantes: ['glucósidos de esteviol'], azucaresG: 0, aditivos: 'pocos', ingredientes: 'Aislado de guisante Pisane® (81 %), concentrado de arroz, cacao, mezcla de cereales y semillas, aroma, fibra de acacia, maltodextrina, estevia, vitamina B12' }),
   whey({ id: 'myprotein-vegan-blend-1kg', fuente: 'vegetal', nombre: 'Vegan Protein Blend', marca: 'Myprotein', tipo: 'Guisante + haba', tienda: 'Fitadium', url: 'https://www.fitadium.com/es/5782-mezcla-de-proteinas-veganas-1-kg.html', formatoG: 1000, precio: 29.99, pctActivo: 71, fechaPrecio: '2026-11-15', coa: null, origenDeclarado: false, sinAminoAnadidos: null, contaminantes: null, etiquetaClara: true, edulcorantes: ['sucralosa'], azucaresG: 0, aditivos: 'pocos', ingredientes: 'Aislados de guisante y haba, aromas, crema de girasol, goma xantana, cacao, sucralosa (chocolate)', nota: 'Entre 70 y 73 g de proteína por 100 g según sabor.' }),
+
+  // ── Omega-3 (formatoG = gramos de EPA+DHA del bote, calculado)
+  omega({ id: 'hsn-ultra-omega3-tg-120', nombre: 'Ultra Omega-3 TG (IFOS) 1000 mg', marca: 'HSN', tipo: 'Aceite de pescado concentrado, triglicérido', tienda: 'HSN', url: 'https://www.hsnstore.com/marcas/essential-series/ultra-omega-3-tg-ifos-1000mg-120-perlas', capsulas: 120, epaMg: 350, dhaMg: 250, forma: 'TG', precio: 16.19, fechaPrecio: '2026-12-21', coa: true, contaminantes: true, terceros: 'IFOS', origenDeclarado: false, nota: 'Precio de oferta (PVP 29,99 €). Certificación IFOS con resultados por lote en la web del certificador. No indica la especie de pescado.' }),
+  omega({ id: 'lifepro-omega3-pro-ifos-90', nombre: 'Omega 3 Pro IFOS TG 36/24', marca: 'Life Pro', tipo: 'Aceite de pescado concentrado, triglicérido', tienda: 'Decathlon', url: 'https://www.decathlon.es/es/p/mp/life-pro-omega-3-pro-ifos-tg-36-24-90-caps-epa-dha-alta-pureza/d9cfeb40-10ab-4e0e-919b-f8241e18dde9/g78', capsulas: 90, epaMg: 360, dhaMg: 240, forma: 'TG', precio: 27.9, fechaPrecio: '2026-12-21', coa: true, contaminantes: true, terceros: 'IFOS', origenDeclarado: null }),
+  omega({ id: 'nutrielement-epax-60', nombre: 'Omega 3 Epax®', marca: 'Nutrielement', tipo: 'Aceite de pescado salvaje Epax®', tienda: 'Fitadium', url: 'https://www.fitadium.com/es/5372-omega-3-epax-60-caps.html', capsulas: 60, epaMg: 270, dhaMg: 180, precio: 18.9, fechaPrecio: '2026-12-21', coa: null, contaminantes: null, origenDeclarado: true, nota: 'Declara TOTOX < 3, sin certificado publicado. La ficha da dos cifras distintas de EPA+DHA (450 o 570 mg por cápsula): usamos la más baja.' }),
+  omega({ id: 'nutrielement-epax-120', nombre: 'Omega 3 Epax®', marca: 'Nutrielement', tipo: 'Aceite de pescado salvaje Epax®', tienda: 'Fitadium', url: 'https://www.fitadium.com/es/5281-omega-3-epax-120-capsulas.html', capsulas: 120, epaMg: 270, dhaMg: 180, precio: 29.95, fechaPrecio: '2026-12-21', coa: null, contaminantes: null, origenDeclarado: true, nota: 'La ficha da dos cifras distintas de EPA+DHA (450 o 570 mg por cápsula): usamos la más baja.' }),
+  omega({ id: 'biotech-omega3-tg-60', nombre: 'Triglicéridos Omega 3', marca: 'BioTechUSA', tipo: 'Aceite de pescado, triglicérido', tienda: 'Fitadium', url: 'https://www.fitadium.com/es/6204-trigliceridos-omega-3-60-capsulas.html', capsulas: 60, epaMg: 200, dhaMg: 150, forma: 'TG', precio: 24.9, fechaPrecio: '2026-12-21', coa: null, contaminantes: null, origenDeclarado: null }),
+  omega({ id: 'myprotein-omega3-90', nombre: 'Omega-3 esencial', marca: 'Myprotein', tipo: 'Aceite de pescado 1000 mg (18/12)', tienda: 'Fitadium', url: 'https://www.fitadium.com/es/5789-omega-3-esencial-90-capsulas.html', capsulas: 90, epaMg: 180, dhaMg: 120, precio: 9.75, fechaPrecio: '2026-12-21', coa: null, contaminantes: null, origenDeclarado: null }),
+  omega({ id: 'myprotein-omega3-250', nombre: 'Omega-3', marca: 'Myprotein', tipo: 'Aceite de pescado 1000 mg (18/12)', tienda: 'Fitadium', url: 'https://www.fitadium.com/es/5479-omega-3-250-caps.html', capsulas: 250, epaMg: 180, dhaMg: 120, precio: 31.99, fechaPrecio: '2026-12-21', coa: null, contaminantes: null, origenDeclarado: null }),
+  omega({ id: 'masmusculo-omega3-120', nombre: 'Omega 3 (3000 mg)', marca: 'Masmusculo', tipo: 'Aceite de pescado 1000 mg (18/12)', tienda: 'Decathlon', url: DEC_OMEGA, capsulas: 120, epaMg: 180, dhaMg: 120, precio: 9.9, fechaPrecio: '2026-12-21', coa: null, contaminantes: null, origenDeclarado: null, nota: 'EPA y DHA deducidos de su ficha: 18 % EPA y 12 % DHA, 3.000 mg en 3 perlas.' }),
+  omega({ id: 'masmusculo-omega3-200', nombre: 'Omega 3 (3000 mg)', marca: 'Masmusculo', tipo: 'Aceite de pescado 1000 mg (18/12)', tienda: 'Decathlon', url: DEC_OMEGA, capsulas: 200, epaMg: 180, dhaMg: 120, precio: 12.65, fechaPrecio: '2026-12-21', coa: null, contaminantes: null, origenDeclarado: null, nota: 'EPA y DHA deducidos de su ficha: 18 % EPA y 12 % DHA, 3.000 mg en 3 perlas.' }),
 ];
 
-/** € por kg de lo que de verdad importa: proteína real en whey, producto en creatina. */
+/** € por kg de lo que de verdad importa: proteína real en whey, producto en creatina, EPA+DHA en omega-3. */
 export function eurosPorKgActivo(p: Producto): number {
   const kg = p.formatoG / 1000;
   const factor = p.pctActivo ? p.pctActivo / 100 : 1;
@@ -170,6 +191,24 @@ function criteriosWhey(p: Producto): Criterio[] {
   ];
 }
 
+function criteriosOmega3(p: Producto): Criterio[] {
+  const mg = (p.epaMg ?? 0) + (p.dhaMg ?? 0);
+  return [
+    // EPA+DHA por cápsula (concentración: menos cápsulas para la misma dosis)
+    [mg >= 600 ? 25 : mg >= 500 ? 21 : mg >= 400 ? 17 : mg >= 300 ? 13 : 8, 25, false],
+    // Oxidación (peróxidos, anisidina, TOTOX) publicada por lote o certificada
+    bool(p.coa, 25, 10),
+    // Contaminantes (metales pesados, dioxinas, PCB) publicados
+    bool(p.contaminantes, 15, 6),
+    // Forma química declarada: triglicérido (TG/rTG) mejor absorbida en ayunas que éster etílico
+    p.forma === 'TG' || p.forma === 'rTG' ? [10, 10, false] : p.forma === 'EE' ? [6, 10, false] : [5, 10, true],
+    // Origen del aceite declarado (especie, proveedor como Epax®…)
+    bool(p.origenDeclarado, 10, 5),
+    // Certificación de terceros (IFOS…)
+    [p.terceros ? 15 : 0, 15, false],
+  ];
+}
+
 /** Peso del precio en la nota total; el resto (75 %) es calidad. */
 const PESO_PRECIO = 0.25;
 
@@ -177,7 +216,7 @@ export interface Puntuacion { calidad: number; ptsPrecio: number; total: number;
 
 /** Calidad (0-100, sin precio), puntos de precio (0-100) y nota total (0-100: 75 % calidad + 25 % precio). */
 export function puntuar(p: Producto, todos: Producto[] = productos): Puntuacion {
-  const crit = p.categoria === 'creatina' ? criteriosCreatina(p) : criteriosWhey(p);
+  const crit = p.categoria === 'creatina' ? criteriosCreatina(p) : p.categoria === 'omega3' ? criteriosOmega3(p) : criteriosWhey(p);
   const max = crit.reduce((s, [, m]) => s + m, 0);
   const calidad = (crit.reduce((s, [pts]) => s + pts, 0) / max) * 100;
   const pendientes = crit.filter(([, , pend]) => pend).length;
@@ -191,7 +230,18 @@ export function puntuar(p: Producto, todos: Producto[] = productos): Puntuacion 
   };
 }
 
-export const categorias: Record<Categoria, { nombre: string; unidad: string; guia: string }> = {
+export interface InfoCategoria {
+  nombre: string;
+  unidad: string;
+  guia?: string;
+  /** Divide el € por kg para mostrarlo en otra unidad (1000 = € por gramo). */
+  escala?: number;
+  /** Coste de una dosis de referencia: kg de principio activo y texto. Si falta, el comparador usa su valor por defecto. */
+  dosis?: { kg: number; texto: string };
+}
+
+export const categorias: Record<Categoria, InfoCategoria> = {
   creatina: { nombre: 'Creatina', unidad: '€/kg de creatina', guia: '/guias/mejor-creatina-monohidrato/' },
   proteina: { nombre: 'Proteína', unidad: '€/kg de proteína real', guia: '/guias/mejor-proteina-whey-calidad-precio/' },
+  omega3: { nombre: 'Omega-3', unidad: '€/g de EPA+DHA', guia: '/guias/omega-3-como-elegir/', escala: 1000, dosis: { kg: 0.001 * 30, texto: 'al mes (1 g de EPA+DHA al día)' } },
 };

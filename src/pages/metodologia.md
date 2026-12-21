@@ -49,6 +49,21 @@ Calidad sobre 100:
 
 Los edulcorantes autorizados (sucralosa, acesulfamo K…) son seguros en las dosis de uso; puntuamos menos su presencia porque quien busca un producto lo más simple posible lo valora, no porque sean un riesgo.
 
+### Omega-3
+
+Calidad sobre 100:
+
+| Criterio | Puntos | Si no lo sabemos |
+|---|---|---|
+| EPA+DHA por cápsula: ≥600 mg → 25; 500–599 → 21; 400–499 → 17; 300–399 → 13; menos → 8 | 25 | — |
+| Oxidación (peróxidos, anisidina, TOTOX) publicada por lote o certificada | 25 | 10 |
+| Contaminantes publicados (metales pesados, dioxinas, PCB) | 15 | 6 |
+| Forma química declarada: triglicérido (TG/rTG) → 10; éster etílico → 6 | 10 | 5 |
+| Origen del aceite declarado (especie de pescado o proveedor, p. ej. Epax®) | 10 | 5 |
+| Certificación de terceros (IFOS o similar) | 15 | 0 |
+
+El precio se calcula por **gramo de EPA+DHA**, no por cápsula ni por gramo de aceite. [Cómo elegir un omega-3](/guias/omega-3-como-elegir/).
+
 ### Precio
 
 Los puntos de precio (25 % de la nota) van completos al producto más barato por kg de principio activo y bajan en proporción para el resto.
