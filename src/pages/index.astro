@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+const guias = Object.values(import.meta.glob('./guias/*.md', { eager: true }));
+---
+<Base title="Etiqueta Clara: suplementos analizados con criterio de químico">
+  <section class="hero">
+    <h1>Lo que de verdad hay dentro de tu suplemento</h1>
+    <p>Comparamos creatina, proteína y otros suplementos por <strong>precio por gramo real</strong>, <strong>certificados de análisis</strong> y <strong>certificaciones</strong>. Con un método público, escrito por un químico analítico, y sin que las comisiones cambien la nota.</p>
+  </section>
+
+  <h2>Guías y comparativas</h2>
+  <div class="cards">
+    {guias.map((g: any) => (
+      <a class="card" href={g.url + '/'}>
+        <h3>{g.frontmatter.title.split(':')[0]}</h3>
+        <p>{g.frontmatter.description}</p>
+      </a>
+    ))}
+  </div>
+
+  <h2>Por qué Etiqueta Clara</h2>
+  <ul>
+    <li><strong>Método publicado.</strong> Cada nota se puede comprobar. <a href="/metodologia/">Así puntuamos</a>.</li>
+    <li><strong>Precio por gramo real.</strong> No por kilo de polvo, sino por gramo de principio activo.</li>
+    <li><strong>Lectura experta de los análisis.</strong> Pureza, metales pesados, aminogramas: te explicamos qué significan.</li>
+  </ul>
+</Base>

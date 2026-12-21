@@ -1,0 +1,14 @@
+---
+import Base from './Base.astro';
+
+const { frontmatter } = Astro.props;
+const borrador = frontmatter.estado && frontmatter.estado !== 'publicado';
+const fecha = frontmatter.fecha_datos ?? frontmatter.fecha;
+---
+<Base title={frontmatter.title} description={frontmatter.description} noindex={borrador}>
+  <article class="article">
+    {borrador && <p class="draft">Borrador en revisión: no publicado.</p>}
+    {fecha && <p class="meta">Datos revisados: {new Date(fecha).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}</p>}
+    <slot />
+  </article>
+</Base>

@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+const guias = Object.values(import.meta.glob('./*.md', { eager: true }));
+---
+<Base title="Guías y comparativas de suplementos">
+  <h1>Guías y comparativas</h1>
+  <div class="cards">
+    {guias.map((g: any) => (
+      <a class="card" href={g.url + '/'}>
+        <h3>{g.frontmatter.title.split(':')[0]}</h3>
+        <p>{g.frontmatter.description}</p>
+      </a>
+    ))}
+  </div>
+</Base>
