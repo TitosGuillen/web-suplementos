@@ -46,7 +46,7 @@ En gramos de aminoácidos esenciales, un EAA en polvo barato puede salir incluso
 
 ## Aminoácidos "añadidos" en la proteína: cuidado
 
-Algunas proteínas en polvo llevan **glutamina, glicina, taurina o BCAA añadidos**. En la etiqueta, esos aminoácidos libres cuentan como "proteína", aunque no sean proteína completa. Es una forma de inflar el porcentaje de proteína a bajo coste (*amino spiking*). Por eso en nuestro comparador la whey sin aminoácidos añadidos puntúa más. [Cómo elegir una whey](/guias/mejor-proteina-whey-calidad-precio/).
+Algunas proteínas en polvo llevan **glutamina, glicina, taurina o BCAA añadidos**. En la etiqueta, esos aminoácidos libres cuentan como "proteína", aunque no sean proteína completa. Es una forma de inflar el porcentaje de proteína a bajo coste (*amino spiking*). Por eso en nuestro comparador la whey sin aminoácidos añadidos puntúa más. [Cómo saber si una proteína es buena](/guias/como-saber-si-una-proteina-es-buena/).
 
 ## Otros aminoácidos y derivados: qué dice la evidencia
 

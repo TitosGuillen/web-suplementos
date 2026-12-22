@@ -1,93 +1,76 @@
 ---
 layout: ../../layouts/Article.astro
-title: "Mejor creatina monohidrato 2026: comparativa con método publicado"
-description: "Comparamos creatinas monohidrato vendidas en España por precio real por kilo, origen de la materia prima, certificados de análisis y certificaciones."
+title: "Mejor creatina monohidrato 2026: cuál comprar y cuánto pagar"
+description: "Qué creatina monohidrato comprar en España según su precio por kilo, el origen y los análisis publicados, cuándo compensa Creapure® y qué botes evitar."
 slug: mejor-creatina-monohidrato
 alt: /en/guides/best-creatine-monohydrate-uk/
 estado: borrador para revisión
-fecha_datos: 2026-12-21
+fecha_datos: 2026-12-22
 ---
 
-La creatina monohidrato es probablemente el suplemento con más evidencia científica detrás. También es **una única molécula**: no hay "fórmulas secretas". Así que las diferencias entre marcas se reducen a tres cosas: **qué pureza tiene, de dónde viene y cuánto pagas por gramo**.
+La mejor creatina para casi todo el mundo es un **monohidrato sin sabor, en bote de 500 g o 1 kg y de una marca que publique análisis**. La molécula es la misma en todas. Lo que cambia es el precio, el origen y lo que la marca te deja comprobar.
 
-Revisando los precios de un mismo día en una sola tienda española, encontramos creatina monohidrato desde **15,90 €/kg** hasta **106,67 €/kg**. Es decir, **casi 7 veces más por la misma molécula**.
+> **En resumen** *(precios de octubre a diciembre de 2026; mira la fecha de cada uno en la [comparativa](/comparador/creatina/))*
+> - **Mejor nota calidad/precio:** HSN monohidrato 200 mesh de 1 kg (84/100), a 13,90 €/kg el 23 de octubre. Publica un análisis de metales pesados.
+> - **Creapure® más barata:** Masmusculo Creapure de 1 kg (64/100), a 51,57 €/kg.
+> - **Lo que evitaríamos:** botes de 150–300 g a más de 100 €/kg y mezclas con poca creatina.
 
-> **Resumen rápido** *(datos del 21/12/2026, revisa el precio actual)*
-> - **Mejor relación calidad/precio con Creapure®:** formato de 1 kg Creapure, en torno a 50 €/kg.
-> - **Opción más barata:** monohidrato genérico 200 mesh de 1 kg, desde ~16 €/kg, **solo si la marca publica su certificado de análisis por lote**.
-> - **Lo que no tiene sentido pagar:** botes pequeños de 250–300 g a más de 100 €/kg.
+## Cuánto deberías pagar
 
-## Cómo puntuamos (método)
+Entre las creatinas puras de nuestra comparativa hay desde **13,90 hasta 123 €/kg**: casi nueve veces más por la misma molécula. Con 5 g al día, esto es lo que cuesta cada una:
 
-Cada creatina recibe una nota sobre 100. Publicamos el método para que puedas comprobarlo:
+| Tipo | Ejemplo | €/kg | Al mes (5 g/día) |
+|---|---|---|---|
+| Genérica de 1 kg | HSN 200 mesh | 13,90 | 2,09 € |
+| Creapure® de 1 kg | Masmusculo Creapure | 51,57 | 7,74 € |
+| Genérica en bote pequeño | Scitec 300 g | 99,67 | 14,95 € |
+| Creapure® en bote pequeño | 226ERS Creapure 300 g | 106,67 | 16,00 € |
 
-| Criterio | Puntos | Por qué importa |
-|---|---|---|
-| Certificado de análisis (CoA) por lote, de laboratorio externo | 30 | Es la única prueba objetiva de pureza y contaminantes. [Cómo leer un CoA](/guias/como-leer-certificado-analisis-suplemento/) |
-| Origen de la materia prima conocido (p. ej. Creapure®) | 20 | La síntesis y la purificación determinan las impurezas |
-| Certificación antidopaje de terceros (Informed Sport o similar) | 15 | Imprescindible si compites |
-| Precio por kg de creatina | 25 | Mismo compuesto: pagar más tiene que estar justificado |
-| Etiqueta transparente (dosis, sin mezclas ocultas) | 10 | Sabores y "matrices" diluyen la dosis real |
-
-**La puntuación no depende de si ganamos comisión con la marca.**
+El tamaño del bote y la marca pesan más en el precio que el origen de la creatina. La lista completa, con tienda y fecha, está en [creatina: precio por kilo y calidad](/comparador/creatina/).
 
 ## Qué mirar en una creatina
 
-### Pureza e impurezas de síntesis
+### 1. Que el único ingrediente sea creatina monohidrato
 
-La creatina industrial se fabrica por síntesis química. Según cómo se haga y se purifique, el producto final puede llevar restos de subproductos como **creatinina**, **diciandiamida (DCD)** o **dihidrotriazina (DHT)**. Por eso el dato útil no es un "100 % puro" en la etiqueta, sino un **análisis por HPLC** que cuantifique la creatina *y* esas impurezas.
+Con sabor, una parte del bote son aromas, acidulantes y edulcorantes. Una de las que comparamos lleva 3 g de creatina en cada toma de 4,25 g, es decir, un 71 %.
 
-**Creapure®** es una creatina fabricada en Alemania por AlzChem. No es mágica, pero tiene una ventaja verificable: un **origen y unas especificaciones de impurezas conocidas**, y un sello con código de autenticidad. Con una creatina genérica, el origen suele no indicarse y solo el CoA te permite saber qué estás tomando.
+En las mezclas tipo "cell" o "celular" la diferencia es mayor. Hay un bote en el que solo el 20 % es creatina: por kilo de creatina sale a **217,60 €**.
 
-### "Micronizada", "200 mesh", "500 mesh"
+### 2. Que haya análisis de pureza y de contaminantes
 
-Son tamaños de partícula. Una partícula más fina **se disuelve y se mezcla mejor**, pero **no cambia la molécula ni su eficacia**. No pagues el doble por esto.
+La creatina se fabrica por síntesis química y puede arrastrar restos como **creatinina**, **diciandiamida (DCD)** o **dihidrotriazina (DHT)**. En un [estudio de 2011 con 33 creatinas del mercado](https://brinkzone.com/?p=7965), el 44 % tenía más de 100 mg/kg de creatinina y cerca del 15 % tenía DHT detectable.
 
-### Humedad
+Lo ideal es que la marca publique dos cosas:
 
-Una humedad alta favorece que la creatina se degrade a creatinina. Es otro dato que debería venir en el CoA.
+- **Pureza por HPLC**, con la cantidad de creatina y de esas impurezas.
+- **Metales pesados**, con laboratorio, lote y fecha.
 
-## Comparativa de precios (21/12/2026)
+De momento no hemos encontrado ninguna que publique las dos en nuestra comparativa. La genérica de HSN, por ejemplo, enseña un [análisis de metales de Eurofins de abril de 2026](https://www.hsnstore.com/media/wysiwyg/analysis/contam-metals-mono-creatine-200mesh-hsn_1.pdf), con plomo, cadmio y mercurio por debajo del límite de cuantificación. No hemos encontrado su análisis de pureza. Aquí tienes [cómo leer uno de estos informes](/guias/como-leer-certificado-analisis-suplemento/).
 
-Precios tomados de [Decathlon España](https://www.decathlon.es/es/salud-y-bienestar/creatina) (incluye vendedores externos) y de [HSN](https://www.hsnstore.com/nutricion-deportiva/creatina/monohidrato). Pueden variar a diario.
+### 3. El origen: cuándo compensa Creapure®
 
-| Producto | Formato | Precio | €/kg | Creapure® |
-|---|---|---|---|---|
-| Masmusculo Creatina Monohidrato 200 Mesh | 1 kg | 15,90 € | **15,90** | No indicado |
-| OstroVit Creatine Monohydrate | 1 kg | 22,90 € | **22,90** | No indicado |
-| Masmusculo 200 Mesh (sabores) | 500 g | 12,90 € | 25,80 | No indicado |
-| Life Pro Creatine Monohydrate 200 Mesh | 500 g | 19,90 € | 39,80 | No indicado |
-| Masmusculo Creatina Monohidrato Creapure | 1 kg | 51,57 € | **51,57** | Sí |
-| Masmusculo Creatina Monohidrato Creapure | 500 g | 27,01 € | 54,02 | Sí |
-| Dymatize Creatina Monohidrato Creapure | 500 g | 34,99 € | 69,98 | Sí |
-| Amix Creatina Monohidratada | 500 g + 250 g | 53,90 € | 71,87 | No indicado |
-| Decathlon Creatina Monohidrato Creapure | 300 g | 21,99 € | 73,30 | Sí |
-| Optimum Nutrition Creatina en polvo | 317 g | 24,99 € | 78,84 | No indicado |
-| Weider Creatinas Premium 100% Creapure | 375 g | 34,90 € | 94,33 | Sí |
-| Life Pro Creatine Creapure micronizada | 250 g | 26,50 € | 106,00 | Sí |
-| 226ERS Creatine Creapure | 300 g | 32,00 € | 106,67 | Sí |
-| HSN Creatina Excell (100% Creapure) | 150 g / 500 g / 1 kg | desde 22,13 € | *pendiente* | Sí (sin stock al consultar) |
+[Creapure®](https://www.alzchem.com/en/brands/creapure/) es creatina monohidrato fabricada en Alemania por Alzchem. Te da un fabricante conocido, no una molécula distinta ni más eficaz.
 
-**Lectura rápida:** con Creapure, el formato de 1 kg cuesta la mitad por gramo que muchos botes pequeños. Entre la más barata y la más cara de toda la tabla hay casi 7 veces de diferencia.
+Compensa si la marca genérica que miras no publica ningún análisis, o si prefieres pagar unos 6 € más al mes por saber de dónde viene. Si la eliges, compara el precio: entre las [creatinas Creapure®](/comparador/creatina-creapure/) hay más del doble de diferencia por kilo.
 
+### 4. Un sello antidopaje, solo si compites
 
-## Nuestras recomendaciones
+Si pasas controles, busca una certificación como **Informed Sport** para el lote que compras. Todavía no hemos podido verificar ese sello en ninguna de las creatinas de nuestra comparativa. Si lo necesitas, comprueba el producto y el lote en la web del certificador.
 
-*Se completarán con la nota final cuando tengamos los CoA de cada marca.*
+## Lo que no merece pagar más
 
-- **Para la mayoría:** una creatina **Creapure en formato de 1 kg**. Pagas un origen verificable a un precio razonable (~50 €/kg ≈ 0,15–0,25 € por día con 3–5 g).
-- **Presupuesto mínimo:** un monohidrato genérico de 1 kg **con CoA por lote publicado**. Si la marca no lo da, no hay forma de saber qué impurezas lleva.
-- **Si compites con control antidopaje:** solo productos con **certificación de terceros vigente** para el lote que compras.
+- **"Micronizada", "200 mesh" o "500 mesh".** Es el tamaño del grano. Se mezcla mejor, pero una [revisión de 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8912867) no encontró pruebas de que se absorba más.
+- **HCl, éster etílico y otras formas "avanzadas".** Según esa misma revisión, el monohidrato es la única forma con pruebas sólidas de eficacia y seguridad, y ya se absorbe casi al 100 %. El éster etílico se convierte en creatinina.
+- **Cápsulas.** Son cómodas, pero más caras: la Creapure® de Decathlon cuesta unos 104 €/kg en cápsulas y 73 €/kg en polvo.
 
 ## Preguntas frecuentes
 
-**¿Cuánta creatina tomar?** La pauta habitual en la literatura es de 3–5 g al día, sin necesidad de fase de carga. *(Enlazar a artículo de dosis.)*
+**¿Cuánta creatina tomo al día?** De 3 a 5 g, o 0,1 g por kg de peso ([ISSN, 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC7871530)). La fase de carga es opcional. Puedes calcular tu dosis y lo que te dura el bote en la [calculadora de creatina](/calculadoras/creatina/).
 
-**¿Creatina en cápsulas o en polvo?** Es la misma molécula. Las cápsulas son más cómodas pero salen bastante más caras por gramo: la creatina Creapure en cápsulas de Decathlon sale a ~104 €/kg.
+**¿Es mala la creatina barata?** No por ser barata. El problema es no poder comprobar qué lleva. Una genérica con análisis publicados nos da más confianza que un bote caro sin ninguno.
 
-**¿Las creatinas "avanzadas" (HCl, alcalina, etc.) son mejores?** La evidencia a favor del monohidrato es muy superior. *(Enlazar a artículo específico.)*
+**¿Por qué la más barata tiene mejor nota que una Creapure®?** Porque publica análisis de un laboratorio externo y cuesta casi cuatro veces menos. La nota es un 75 % calidad y un 25 % precio, y no depende de si ganamos comisión. Puedes ver cada criterio en la [metodología](/metodologia/).
 
 ---
 
 *Este artículo es informativo y no sustituye el consejo de un profesional sanitario. Algunos enlaces pueden ser de afiliado: si compras a través de ellos, recibimos una pequeña comisión sin coste para ti. Eso no cambia la puntuación.*
-
