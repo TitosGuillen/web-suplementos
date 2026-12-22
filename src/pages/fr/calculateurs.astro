@@ -1,0 +1,126 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icono from '../../components/Icono.astro';
+import { eurosPorKgActivo } from '../../data/productos';
+import { productosFR as productos } from '../../data/productos-fr';
+const mejorWhey = Math.min(...productos.filter((p) => p.categoria === 'proteina').map(eurosPorKgActivo));
+---
+<Base lang="fr" title="Calculateurs : prix réel des protéines, dose de créatine et protéines par jour" description="Calculez le prix au kilo de protéines réelles de votre whey, combien de temps dure un pot de créatine et combien de protéines il vous faut par jour." noindex>
+  <header class="page-head">
+    <div class="wrap">
+      <div style="flex:1">
+        <h1>Calculateurs</h1>
+        <p>Les calculs que les marques ne mettent pas sur l’étiquette. Tout est calculé dans votre navigateur : nous n’enregistrons rien.</p>
+      </div>
+      <Icono name="calculadora" size={120} />
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="calc-grid" style="margin-top:2rem">
+
+      <section class="panel calc" id="proteina-real" style="margin-top:0">
+        <h2><Icono name="proteina" size={44} /> Prix des protéines réelles</h2>
+        <p class="small">Regardez le % de protéines dans le tableau nutritionnel (grammes pour 100 g).</p>
+        <div class="inputs">
+          <label class="field">Prix (€)<input type="number" id="pr-precio" value="29.90" min="0" step="0.01" /></label>
+          <label class="field">Poids du pot (g)<input type="number" id="pr-peso" value="1000" min="1" /></label>
+          <label class="field">Protéines pour 100 g<input type="number" id="pr-pct" value="75" min="1" max="100" /></label>
+          <label class="field">Protéines par shaker (g)<input type="number" id="pr-batido" value="25" min="1" /></label>
+        </div>
+        <div class="result" aria-live="polite">
+          <strong id="pr-out">–</strong>
+          <p id="pr-sub"></p>
+        </div>
+      </section>
+
+      <section class="panel calc" id="creatina" style="margin-top:0">
+        <h2><Icono name="creatina" size={44} /> Créatine : dose et coût</h2>
+        <p class="small">Doses recommandées : 3 à 5 g par jour ou 0,1 g par kg de poids corporel par jour (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7871530" target="_blank" rel="noopener">Antonio et al., ISSN 2021</a>). La phase de charge est facultative.</p>
+        <div class="inputs">
+          <label class="field">Votre poids (kg)<input type="number" id="cr-peso" value="75" min="30" max="200" /></label>
+          <label class="field">Protocole
+            <select id="cr-modo">
+              <option value="peso" selected>Selon le poids : 0,1 g/kg par jour</option>
+              <option value="fija">Standard : 5 g par jour</option>
+              <option value="manual">Autre dose (à saisir)</option>
+            </select>
+          </label>
+          <label class="field">Dose par jour (g)<input type="number" id="cr-dosis" value="7.5" min="1" max="15" step="0.5" /></label>
+          <label class="field">Prix du pot (€)<input type="number" id="cr-precio" value="24.99" min="0" step="0.01" /></label>
+          <label class="field">Poids du pot (g)<input type="number" id="cr-bote" value="500" min="1" /></label>
+        </div>
+        <div class="result" aria-live="polite">
+          <strong id="cr-out">–</strong>
+          <p id="cr-sub"></p>
+        </div>
+      </section>
+
+      <section class="panel calc" id="proteina-diaria" style="margin-top:0">
+        <h2><Icono name="matraz" size={44} /> Protéines par jour</h2>
+        <p class="small">Fourchettes indicatives pour des personnes en bonne santé qui s’entraînent (position de l’ISSN, 2017).</p>
+        <div class="inputs">
+          <label class="field">Votre poids (kg)<input type="number" id="pd-peso" value="75" min="30" max="200" /></label>
+          <label class="field">Objectif
+            <select id="pd-obj">
+              <option value="1.2-1.6">Maintien / santé</option>
+              <option value="1.6-2.2" selected>Prendre du muscle</option>
+              <option value="1.8-2.7">Perdre du gras sans perdre de muscle</option>
+            </select>
+          </label>
+          <label class="field">Repas par jour<input type="number" id="pd-comidas" value="4" min="1" max="8" /></label>
+        </div>
+        <div class="result" aria-live="polite">
+          <strong id="pd-out">–</strong>
+          <p id="pd-sub"></p>
+        </div>
+        <p class="small">En cas de maladie rénale ou d’autre problème de santé, parlez-en à un professionnel de santé.</p>
+      </section>
+    </div>
+
+    <aside class="cta-box narrow" style="margin-top:2.5rem">
+      <Icono name="comparador" size={64} />
+      <div><h3>Vous voulez voir tous les prix déjà calculés ?</h3><p>Le comparateur classe chaque produit par € au kg réel.</p></div>
+      <a class="btn btn-primary" href="/fr/comparateur/">Ouvrir le comparateur</a>
+    </aside>
+  </div>
+
+  <script define:vars={{ mejorWhey }}>
+    const v = (id) => parseFloat(document.getElementById(id).value) || 0;
+    const set = (id, t) => { document.getElementById(id).textContent = t; };
+    const f = (n, d = 2) => n.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+    function proteinaReal() {
+      const precio = v('pr-precio'), kg = v('pr-peso') / 1000, pct = v('pr-pct') / 100, batido = v('pr-batido');
+      if (!precio || !kg || !pct) return set('pr-out', '–');
+      const eurKg = precio / kg / pct;
+      set('pr-out', `${f(eurKg)} € par kg de protéines`);
+      const dif = Math.round((eurKg / mejorWhey - 1) * 100);
+      set('pr-sub', `${f(eurKg * batido / 1000)} € par shaker de ${batido} g de protéines · ${Math.floor(kg * 1000 * pct / batido)} shakers par pot. ` +
+        (dif > 2 ? `${dif} % plus cher que la meilleure whey de notre comparateur.` : dif < -2 ? `Moins cher que tout notre comparateur. Vérifiez qu’il publie son aminogramme.` : 'Au niveau de la meilleure whey de notre comparateur.'));
+    }
+    function creatina() {
+      const peso = v('cr-peso'), modo = document.getElementById('cr-modo').value, precio = v('cr-precio'), bote = v('cr-bote');
+      const input = document.getElementById('cr-dosis');
+      if (modo === 'peso') input.value = String(Math.round(peso * 0.1 * 2) / 2);
+      if (modo === 'fija') input.value = '5';
+      input.readOnly = modo !== 'manual';
+      const dosis = v('cr-dosis');
+      if (!dosis || !bote) return set('cr-out', '–');
+      const dias = Math.floor(bote / dosis);
+      set('cr-out', `${f(dosis, 1)} g/jour · ${dias} jours · ${f(precio / bote * dosis * 30)} € par mois`);
+      const carga = Math.round(peso * 0.3);
+      set('cr-sub', `${f(precio / (bote / 1000))} € le kg. Charge facultative : ~${carga} g/jour en 4 prises pendant 5 à 7 jours (0,3 g/kg), puis la dose quotidienne. Sans charge, les muscles se saturent quand même en 4 semaines environ.`);
+    }
+    function proteinaDiaria() {
+      const peso = v('pd-peso'), comidas = v('pd-comidas') || 1;
+      const [a, b] = document.getElementById('pd-obj').value.split('-').map(Number);
+      if (!peso) return set('pd-out', '–');
+      set('pd-out', `${Math.round(peso * a)}–${Math.round(peso * b)} g par jour`);
+      set('pd-sub', `Environ ${Math.round(peso * a / comidas)}–${Math.round(peso * b / comidas)} g par repas sur ${comidas} repas (${f(a, 1)}–${f(b, 1)} g par kg). Un shaker de whey apporte généralement 20 à 25 g.`);
+    }
+    const run = () => { proteinaReal(); creatina(); proteinaDiaria(); };
+    document.querySelectorAll('.calc input, .calc select').forEach((el) => el.addEventListener('input', run));
+    run();
+  </script>
+</Base>

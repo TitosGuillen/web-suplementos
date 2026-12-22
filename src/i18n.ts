@@ -1,5 +1,6 @@
 // Textos de la interfaz por idioma. El contenido largo (guías) va en sus propias páginas.
-export type Lang = 'es' | 'en';
+export type Lang = 'es' | 'en' | 'fr';
+export const langs: Lang[] = ['es', 'en', 'fr'];
 
 export const ui = {
   es: {
@@ -22,6 +23,17 @@ export const ui = {
     footerLinks: [['/en/methodology/', 'Methodology']],
     legal: 'For information only. Not a substitute for advice from a health professional. Some links may be affiliate links; they never change the scores.',
     defaultDesc: 'Supplement comparisons with checkable data: real price per gram, certificates of analysis and a published method.',
+    otherLang: ['/', 'Español'],
+  },
+  fr: {
+    locale: 'fr-FR',
+    home: '/fr/',
+    nav: { guias: ['/fr/guides/', 'Guides'], calc: ['/fr/calculateurs/', 'Calculateurs'], metodo: ['/fr/methodologie/', 'Méthodologie'], comp: ['/fr/comparateur/', 'Comparateur de prix'] },
+    footerAbout: 'Nous analysons les compléments avec des données que chacun peut vérifier : prix au gramme réel, certificats d’analyse et méthode publiée. La note ne dépend jamais des commissions.',
+    footerTools: 'Outils', footerTransp: 'Transparence',
+    footerLinks: [['/fr/methodologie/', 'Méthodologie']],
+    legal: 'Contenu informatif. Ne remplace pas l’avis d’un professionnel de santé. Certains liens peuvent être affiliés ; ils ne changent jamais la note.',
+    defaultDesc: 'Comparatifs de compléments avec des données vérifiables : prix au gramme réel, certificats d’analyse et méthode publiée.',
     otherLang: ['/', 'Español'],
   },
 } as const;
@@ -49,5 +61,16 @@ export const tComp = {
     en: 'at', precioDel: 'price on', ver: 'View at', alMes: 'per month (5 g/day)', porBatido: 'per 25 g of protein', capsula: 'capsule', capsulas: 'capsules',
     analisisOk: 'Lab tests published', analisisNo: 'No external lab test', analisisPend: 'Lab tests: not published', proteina: 'protein', sinEdulc: 'No sweeteners', tipoProt: 'All protein types', fuentes: { concentrado: 'Whey concentrate', aislado: 'Whey isolate', hidrolizado: 'Hydrolysed / clear', caseina: 'Casein', mezcla: 'Blend', vegetal: 'Plant-based', huevo: 'Egg' }, soloMono: 'Monohydrate only', azucares: 'g sugar/100 g', muchosAditivos: 'Many additives', aminoAnadidos: 'Added amino acids', ingredientes: 'Ingredients',
     best: { total: 'Best value', calidad: 'Best quality', eurKg: 'Cheapest' },
+  },
+  fr: {
+    title: 'Comparateur de prix', lead: 'Nous classons chaque produit par <strong>prix au kg de principe actif</strong> et par <strong>qualité</strong> : fiche technique (pureté, édulcorants, sucres et additifs), analyses publiées, origine de la matière première et certifications.',
+    productos: 'produits', revision: 'Dernière vérification des prix', buscar: 'Chercher une marque ou un produit…',
+    orden: { total: 'Meilleur rapport qualité/prix', calidad: 'Meilleure qualité', eurKg: 'Le moins cher au kg réel', precio: 'Pot le moins cher', formato: 'Plus grand format' },
+    todas: 'Toutes les boutiques', soloCreapure: 'Creapure® uniquement', soloCoa: 'Avec analyses publiées',
+    ordenados: 'triés par', leerGuia: 'Lire le guide :', ninguno: 'Aucun produit ne correspond encore à ces filtres.',
+    nota: 'note', calidad: 'Qualité', porVerificar: 'à vérifier', dato: 'donnée', datos: 'données', precioRel: 'Prix relatif (plus court = moins cher)',
+    en: 'chez', precioDel: 'prix du', ver: 'Voir chez', alMes: 'par mois (5 g/jour)', porBatido: 'pour 25 g de protéines', capsula: 'gélule', capsulas: 'gélules',
+    analisisOk: 'Analyses publiées', analisisNo: 'Pas d’analyse externe', analisisPend: 'Analyses : non publiées', proteina: 'protéines', sinEdulc: 'Sans édulcorant', tipoProt: 'Tous les types de protéines', fuentes: { concentrado: 'Whey concentrée', aislado: 'Whey isolat', hidrolizado: 'Hydrolysée / clear', caseina: 'Caséine', mezcla: 'Mélange', vegetal: 'Végétale', huevo: 'Œuf' }, soloMono: 'Monohydrate uniquement', azucares: 'g de sucres/100 g', muchosAditivos: 'Beaucoup d’additifs', aminoAnadidos: 'Acides aminés ajoutés', ingredientes: 'Ingrédients',
+    best: { total: 'Meilleur rapport qualité/prix', calidad: 'Meilleure qualité', eurKg: 'Le moins cher' },
   },
 };

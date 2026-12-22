@@ -1,0 +1,18 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icono from '../../../components/Icono.astro';
+import GuiaCard from '../../../components/GuiaCard.astro';
+const guias = Object.values(import.meta.glob('./*.md', { eager: true }));
+---
+<Base lang="fr" title="Guides et comparatifs de compléments" noindex>
+  <header class="page-head">
+    <div class="wrap">
+      <div style="flex:1">
+        <h1>Guides et comparatifs</h1>
+        <p>Ce qu’il faut regarder pour chaque complément, ce que vous payez vraiment et comment lire ses analyses.</p>
+      </div>
+      <Icono name="matraz" size={110} />
+    </div>
+  </header>
+  <div class="wrap"><div class="cards" style="margin-top:2rem">{guias.map((g: any) => <GuiaCard guia={g} />)}</div></div>
+</Base>
