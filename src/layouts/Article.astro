@@ -4,6 +4,7 @@ import Icono from '../components/Icono.astro';
 import TierList from '../components/TierList.astro';
 import type { Categoria } from '../data/productos';
 import { categoriaDe } from '../lib/categoria';
+import { ui, type Lang } from '../i18n';
 
 const { frontmatter } = Astro.props;
 const borrador = frontmatter.estado && frontmatter.estado !== 'publicado';
@@ -15,44 +16,46 @@ const alt = !borrador && estadoTraduccion && estadoTraduccion !== 'publicado' ? 
 // <div data-tierlist="creatina"></div> en una guía se sustituye por la tier list de esa categoría.
 const [antes, tier, despues] = (await Astro.slots.render('default')).split(/<div data-tierlist="(\w+)"><\/div>/);
 const fecha = frontmatter.fecha_datos ?? frontmatter.fecha;
-const lang = frontmatter.lang ?? 'es';
-const en = lang === 'en';
-const esGuia = Astro.url.pathname.startsWith('/guias/') || Astro.url.pathname.startsWith('/en/guides/');
-const locale = en ? 'en-GB' : 'es-ES';
+const lang: Lang = frontmatter.lang ?? 'es';
+const tx = {
+  es: { inicio: 'Inicio', guias: 'Guías', revisados: 'Datos revisados', metodo: 'Método público', borrador: 'Borrador en revisión: no publicado.', ctaT: 'Compara precios reales en un clic', ctaP: 'Nuestro comparador ordena cada producto por calidad y por lo que de verdad pagas: € por kg de principio activo.', ctaB: 'Abrir comparador' },
+  en: { inicio: 'Home', guias: 'Guides', revisados: 'Data checked', metodo: 'Published method', borrador: 'Draft under review: not published yet.', ctaT: 'Compare real prices in one click', ctaP: 'Our comparison tool ranks every product by quality and by what you really pay per kg of active ingredient.', ctaB: 'Open comparison' },
+  fr: { inicio: 'Accueil', guias: 'Guides', revisados: 'Données vérifiées', metodo: 'Méthode publique', borrador: 'Brouillon en relecture : pas encore publié.', ctaT: 'Comparez les vrais prix en un clic', ctaP: 'Notre comparateur classe chaque produit par qualité et par ce que vous payez vraiment : € par kg de principe actif.', ctaB: 'Ouvrir le comparateur' },
+}[lang];
+const u = ui[lang];
+const esGuia = Astro.url.pathname.startsWith(u.nav.guias[0]);
 const cat = categoriaDe(Astro.url.pathname);
 const titulo = frontmatter.title.split(':')[0];
-const migas: [string, string][] | undefined = !esGuia ? undefined
-  : en ? [['Home', '/en/'], ['Guides', '/en/guides/'], [titulo, Astro.url.pathname]]
-  : [['Inicio', '/'], ['Guías', '/guias/'], [titulo, Astro.url.pathname]];
+const migas: [string, string][] | undefined = esGuia ? [[tx.inicio, u.home], [tx.guias, u.nav.guias[0]], [titulo, Astro.url.pathname]] : undefined;
 ---
 <Base title={frontmatter.title} description={frontmatter.description} noindex={borrador} lang={lang} alt={alt} migas={migas} articulo={esGuia ? { titulo: frontmatter.title, fecha } : undefined}>
   <header class="page-head">
     <div class="wrap">
       <div style="flex:1">
-        {esGuia && (en ? <div class="crumbs"><a href="/en/">Home</a> / <a href="/en/guides/">Guides</a></div> : <div class="crumbs"><a href="/">Inicio</a> / <a href="/guias/">Guías</a></div>)}
+        {esGuia && <div class="crumbs"><a href={u.home}>{tx.inicio}</a> / <a href={u.nav.guias[0]}>{tx.guias}</a></div>}
         <h1>{titulo}</h1>
         {frontmatter.description && <p>{frontmatter.description}</p>}
         <div class="meta-row">
           {esGuia && <span class="chip">{cat.etiqueta}</span>}
-          {fecha && <span class="chip">{en ? 'Data checked' : 'Datos revisados'}: {new Date(fecha).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })}</span>}
-          <span class="chip">{en ? 'Published method' : 'Método público'}</span>
+          {fecha && <span class="chip">{tx.revisados}: {new Date(fecha).toLocaleDateString(u.locale, { day: 'numeric', month: 'long', year: 'numeric' })}</span>}
+          <span class="chip">{tx.metodo}</span>
         </div>
       </div>
       <Icono name={esGuia ? cat.icono : 'matraz'} size={120} />
     </div>
   </header>
   <article class="article wrap narrow">
-    {borrador && <p class="draft">{en ? 'Draft under review: not published yet.' : 'Borrador en revisión: no publicado.'}</p>}
+    {borrador && <p class="draft">{tx.borrador}</p>}
     <Fragment set:html={antes} />
     {tier && <><TierList categoria={tier as Categoria} /><Fragment set:html={despues} /></>}
     {esGuia && (
       <aside class="cta-box">
         <Icono name="comparador" size={64} />
         <div>
-          <h3>{en ? 'Compare real prices in one click' : 'Compara precios reales en un clic'}</h3>
-          <p>{en ? 'Our comparison tool ranks every product by quality and by what you really pay per kg of active ingredient.' : 'Nuestro comparador ordena cada producto por calidad y por lo que de verdad pagas: € por kg de principio activo.'}</p>
+          <h3>{tx.ctaT}</h3>
+          <p>{tx.ctaP}</p>
         </div>
-        <a class="btn btn-primary" href={en ? '/en/compare/' : '/comparador/'}>{en ? 'Open comparison' : 'Abrir comparador'}</a>
+        <a class="btn btn-primary" href={u.nav.comp[0]}>{tx.ctaB}</a>
       </aside>
     )}
   </article>

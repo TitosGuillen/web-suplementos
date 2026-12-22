@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import Comparador from '../../components/Comparador.astro';
+import { productosFR } from '../../data/productos-fr';
+
+const categorias = {
+  creatina: { nombre: 'Créatine', unidad: '€/kg de créatine' },
+  proteina: { nombre: 'Protéines', unidad: '€/kg de protéines réelles', guia: '/fr/guides/quelle-proteine-choisir/' },
+};
+---
+<Base lang="fr" title="Comparateur de prix des compléments : le vrai prix au kg" description="Comparez la créatine et la whey vendues en France selon la qualité et ce que vous payez vraiment : euros par kilo de principe actif. Prix datés, méthode publiée." noindex>
+  <Comparador lang="fr" items={productosFR} moneda="€" categorias={categorias} metodo="/fr/methodologie/">
+    <div class="panel narrow" style="margin-top:2.5rem">
+      <h2 style="margin-top:0">Comment fonctionne ce comparateur</h2>
+      <ul>
+        <li><strong>Créatine :</strong> € par kg de produit. C’est une seule molécule, donc le prix au kilo se compare directement. La qualité (pureté, impuretés) se voit dans le certificat d’analyse, pas dans le prix.</li>
+        <li><strong>Protéines :</strong> € par kg de <em>protéines réelles</em> = prix ÷ kg du pot ÷ (% de protéines ÷ 100). Un pot moins cher au kilo peut revenir plus cher s’il contient moins de protéines.</li>
+        <li><strong>Note sur 100 :</strong> 75 % qualité (fiche technique : principe actif, édulcorants, sucres et additifs ; analyses publiées, origine de la matière première et certifications) et 25 % prix, selon notre <a href="/fr/methodologie/">méthodologie</a>. Ce que nous n’avons pas pu vérifier reçoit un crédit partiel et apparaît « à vérifier ».</li>
+        <li><strong>Prix datés.</strong> Ils changent tous les jours : vérifiez toujours le prix final dans la boutique. Certains liens peuvent être affiliés ; ils ne changent jamais le classement.</li>
+        <li>Première version de la base française : elle s’agrandit chaque semaine.</li>
+      </ul>
+    </div>
+  </Comparador>
+</Base>
