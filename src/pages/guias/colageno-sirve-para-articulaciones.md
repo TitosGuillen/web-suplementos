@@ -1,5 +1,6 @@
 ---
 layout: ../../layouts/Article.astro
+alt: /en/guides/collagen-for-joints/
 title: "Colágeno: ¿sirve para las articulaciones y los tendones?"
 description: "Qué dicen los estudios sobre el colágeno hidrolizado y la gelatina para articulaciones, tendones y músculo, cuánto tomar, cuándo, y por qué no sustituye a la proteína whey."
 estado: borrador para revisión

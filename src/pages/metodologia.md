@@ -45,6 +45,8 @@ Calidad sobre 100:
 | Sin aminoácidos libres añadidos (inflan la proteína de la etiqueta) | 10 | 5 |
 | Certificación de terceros (Informed Choice/Sport) | 5 | 0 |
 
+La proteína se cuenta sobre el **producto tal cual**, como en la mayoría de etiquetas. Si una marca la declara sobre materia seca (sin contar la humedad), le restamos un 5 % de humedad, o usamos su análisis de laboratorio si lo publica. Un aminograma de laboratorio cuenta como "de laboratorio" solo si es reciente; si es de un lote de hace años, lo contamos como declarado.
+
 Los edulcorantes autorizados (sucralosa, acesulfamo K…) son seguros en las dosis de uso; puntuamos menos su presencia porque quien busca un producto lo más simple posible lo valora, no porque sean un riesgo.
 
 ### Omega-3

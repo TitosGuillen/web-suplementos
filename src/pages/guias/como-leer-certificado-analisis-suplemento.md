@@ -1,5 +1,6 @@
 ---
 layout: ../../layouts/Article.astro
+alt: /en/guides/how-to-read-certificate-of-analysis/
 title: "Cómo leer el certificado de análisis (CoA) de un suplemento: guía paso a paso"
 description: "Qué es un CoA, cómo saber si es fiable y qué mirar en pureza, metales pesados y microbiología antes de comprar creatina, proteína u otro suplemento."
 slug: como-leer-certificado-analisis-suplemento

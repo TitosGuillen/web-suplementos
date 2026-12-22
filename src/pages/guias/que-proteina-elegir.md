@@ -1,5 +1,6 @@
 ---
 layout: ../../layouts/Article.astro
+alt: /en/guides/which-protein-powder/
 title: "Qué proteína en polvo elegir: concentrado, aislado, hidrolizado, caseína o vegetal"
 description: "Buscas proteína en una tienda y salen cien opciones. Te explicamos qué cambia entre cada tipo, cuándo merece la pena pagar más y qué mirar en la etiqueta."
 slug: que-proteina-elegir

@@ -1,5 +1,6 @@
 ---
 layout: ../../layouts/Article.astro
+alt: /en/guides/bcaa-eaa-do-they-work/
 title: "BCAA, EAA y otros aminoácidos: ¿sirven si ya tomas proteína?"
 description: "Qué son los BCAA y los EAA, qué dicen los estudios sobre la síntesis de músculo, cuánto cuestan frente a la proteína whey y qué aminoácidos sí tienen evidencia (beta-alanina, citrulina, glutamina…)."
 estado: borrador para revisión
