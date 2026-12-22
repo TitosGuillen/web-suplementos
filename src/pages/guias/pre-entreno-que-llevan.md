@@ -19,12 +19,12 @@ Un pre-entreno es una **mezcla**: casi siempre cafeína, beta-alanina y citrulin
 
 | Ingrediente | ¿Funciona? | Dosis eficaz en los estudios | Lo que suelen llevar |
 |---|---|---|---|
-| **Cafeína** | **Sí**, mejora rendimiento en casi todo tipo de ejercicio | 3–6 mg/kg (210–420 mg para 70 kg) | ~250 mg de media |
+| **Cafeína** | **Sí**, ayuda en casi todo tipo de ejercicio | 3–6 mg/kg (210–420 mg para 70 kg) | ~250 mg de media |
 | **Beta-alanina** | **Sí**, pero solo **tomada a diario durante semanas**, no por una toma | 4–6 g/día | ~2 g de media; solo 1 de 57 llegaba a 4 g |
-| **Citrulina (malato)** | Efecto pequeño e inconsistente | 6–8 g de citrulina malato | ~4 g de media; solo un 37 % llegaba a 6 g |
+| **Citrulina (malato)** | Poco, y no siempre | 6–8 g de citrulina malato | ~4 g de media; solo un 37 % llegaba a 6 g |
 | **Creatina** | **Sí**, pero da igual cuándo la tomes; lo que cuenta es tomarla cada día | 3–5 g/día | A menudo menos de 3 g |
 | **Nitratos (remolacha)** | Sí en resistencia, sobre todo en personas poco entrenadas | 6–8 mmol (≈350–500 mg de nitrato) | Raro a esa dosis |
-| **Tirosina, taurina, arginina** | Evidencia débil | — | Habituales como relleno |
+| **Tirosina, taurina, arginina** | Poco claro | — | Habituales como relleno |
 | **Niacina (vitamina B3)** | No mejora el rendimiento. Da el "picor" y enrojecimiento que algunos confunden con efecto | — | Frecuente |
 
 *Las cifras de "lo que suelen llevar" son del análisis de 100 pre-entrenos de [Jagim et al. (2019)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6413194).*
@@ -32,10 +32,10 @@ Un pre-entreno es una **mezcla**: casi siempre cafeína, beta-alanina y citrulin
 ## Qué mirar en la etiqueta
 
 1. **Cantidades de cada ingrediente.** "Mezcla patentada 8 g" no te dice cuánto hay de nada. Si una marca no te dice la dosis, asume que es baja.
-2. **Cafeína por toma.** Para la mayoría, 150–300 mg es suficiente. Más de 400 mg al día (sumando café y bebidas) supera lo que la EFSA considera seguro para adultos.
+2. **Cafeína por toma.** Para la mayoría, 150–300 mg es suficiente. No pases de 400 mg al día, sumando café y bebidas: es lo que la autoridad europea (EFSA) considera seguro para adultos.
 3. **Beta-alanina ≥ 3,2 g y citrulina malato ≥ 6 g**, si quieres que esos ingredientes cuenten. Si no llegan, no pagues por ellos.
 4. **Sin estimulantes no autorizados:** DMAA, DMHA (2-aminoisoheptano), efedrina, sinefrina en dosis altas o "extractos" con nombres raros. Si compites, busca un sello antidopaje (Informed Sport o similar).
-5. **Horario.** La cafeína tarda unos 60 minutos en llegar al pico y dura horas. Un pre-entreno a las 20:00 puede arruinarte el sueño.
+5. **Horario.** La cafeína tarda alrededor de una hora en hacer todo su efecto y dura horas. Un pre-entreno a las 20:00 puede arruinarte el sueño.
 
 ## La alternativa barata
 

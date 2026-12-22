@@ -37,7 +37,7 @@ Si la cifra viene "sobre materia seca" o "s.m.s.", está calculada sin contar la
 
 ## 2. Busca aminoácidos sueltos en los ingredientes
 
-La proteína de la etiqueta no se mide directamente. El [reglamento europeo](https://legislation.gov.uk/eur/2011/1169/annex/I/data.htm) la define como el nitrógeno total multiplicado por 6,25. Por eso, cualquier ingrediente con nitrógeno sube la cifra, aunque no sea proteína de suero.
+La proteína de la etiqueta no se mide directamente. Se mide el nitrógeno del polvo y se multiplica por 6,25, como marca el [reglamento europeo](https://legislation.gov.uk/eur/2011/1169/annex/I/data.htm). Por eso, cualquier ingrediente con nitrógeno sube la cifra, aunque no sea suero.
 
 Añadir aminoácidos baratos para subirla se conoce como ***amino spiking***. Algunos ejemplos son la **glicina, la taurina, la glutamina y la creatina**, los que citaba una [demanda de 2014 contra una marca de whey en Estados Unidos](https://pmc.ncbi.nlm.nih.gov/articles/PMC8151012).
 
@@ -47,7 +47,7 @@ Lo que esperas ver en una whey sencilla es suero de leche, aroma, cacao si es de
 
 ## 3. Lee el aminograma
 
-El aminograma dice cuánto hay de cada aminoácido. La whey tiene un perfil propio: **mucha leucina y poca glicina**. Estos son valores por 100 g de polvo:
+El aminograma es una tabla que dice cuánto hay de cada aminoácido, las piezas que forman la proteína. La whey tiene un perfil propio: **mucha leucina y poca glicina**. Estos son valores por 100 g de polvo:
 
 | Muestra | Leucina | Glicina |
 |---|---|---|
@@ -55,7 +55,7 @@ El aminograma dice cuánto hay de cada aminoácido. La whey tiene un perfil prop
 | [Concentrado de HSN, lote de 2025](https://www.hsnstore.com/media/wysiwyg/analysis/aminos-wpc-hsn_1.pdf) | 8,55 g | 1,44 g |
 | [HSN Evowhey, lote de 2018](https://www.hsnstore.com/media/wysiwyg/analysis/Eurofins-evowhey-2-0-creme-brulee-aminos-hsn.pdf) | 9,20 g | 1,53 g |
 
-Si en tu aminograma la glicina se aleja mucho de 1,5 g, o la leucina baja bastante de 8 g con un 75–80 % de proteína, pregunta a la marca por qué.
+Compara tu bote con esa tabla. Si tiene mucha más glicina o bastante menos leucina, pregunta a la marca por qué.
 
 Dos límites que conviene saber:
 
@@ -64,7 +64,7 @@ Dos límites que conviene saber:
 
 ## 4. Comprueba de quién es el análisis y de cuándo
 
-Un análisis sirve si lo firma un laboratorio externo acreditado (ISO/IEC 17025), si corresponde a tu lote y si es reciente. El informe de Evowhey de la tabla es un buen ejemplo: el laboratorio es externo y acreditado, pero el lote es de 2018 y de un solo sabor. Demuestra que aquel lote era whey, no que lo sea el tuyo.
+Un análisis sirve si lo firma un laboratorio externo y acreditado, si corresponde a tu lote y si es reciente. El informe de Evowhey de la tabla es un buen ejemplo: el laboratorio es externo y acreditado, pero el lote es de 2018 y de un solo sabor. Demuestra que aquel lote era whey, no que lo sea el tuyo.
 
 Lo explicamos paso a paso en [cómo leer un certificado de análisis](/guias/como-leer-certificado-analisis-suplemento/).
 

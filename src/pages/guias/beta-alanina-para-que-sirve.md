@@ -7,19 +7,19 @@ estado: borrador para revisión
 fecha_datos: 2026-12-21
 ---
 
-La beta-alanina es uno de los pocos suplementos de rendimiento con **evidencia sólida**: está en el grupo A del Instituto Australiano del Deporte y tiene su propia postura oficial de la [ISSN (2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4501114/). Pero sirve para algo muy concreto, y casi nadie la toma como en los estudios.
+La beta-alanina es uno de los pocos suplementos que **funcionan de verdad**. Lo dicen el Instituto Australiano del Deporte, que la pone en su grupo A, y la sociedad internacional de nutrición deportiva ([ISSN, 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4501114/)). Pero sirve para algo muy concreto, y casi nadie la toma como en los estudios.
 
 > **Resumen rápido**
 > - Sirve para **esfuerzos muy intensos de 1 a 4 minutos**: series largas, sprints de 400–800 m, remo, deportes de combate, CrossFit.
 > - Para fuerza máxima (series de 1–5 repeticiones) o para correr un maratón, el efecto es mínimo.
 > - Funciona **acumulándose**: 4–6 g al día durante al menos 2–4 semanas. Una toma antes de entrenar no hace nada por sí sola.
-> - El **hormigueo** (parestesia) es inofensivo y se evita repartiendo la dosis.
+> - El **hormigueo** es inofensivo y se evita repartiendo la dosis.
 
 ## Qué hace
 
-La beta-alanina se combina en el músculo con la histidina para formar **carnosina**. La carnosina amortigua la acidez que se acumula en los esfuerzos muy intensos, que es parte de lo que te obliga a parar. Más carnosina, un poco más de aguante en ese tipo de esfuerzo.
+Cuando aprietas mucho, el músculo se vuelve ácido, y eso es parte de lo que te obliga a parar. Tu cuerpo usa la beta-alanina para fabricar **carnosina**, que frena esa acidez. Con más carnosina aguantas un poco más.
 
-Según la ISSN, 4–6 g al día aumentan la carnosina muscular **hasta un 64 % en 4 semanas** y hasta un 80 % en 10 semanas.
+Según la ISSN, 4–6 g al día aumentan la carnosina del músculo **hasta un 64 % en 4 semanas** y hasta un 80 % en 10 semanas.
 
 ## Dosis
 
@@ -31,9 +31,9 @@ Según la ISSN, 4–6 g al día aumentan la carnosina muscular **hasta un 64 % e
 | Cuándo | Da igual la hora. Con comida se absorbe algo mejor |
 | Si la dejas | La carnosina tarda semanas en volver a su nivel inicial |
 
-## El hormigueo (parestesia)
+## Por qué pica
 
-Con tomas de más de 800 mg puedes notar picor u hormigueo en la cara, el cuello y las manos durante unos 30–60 minutos. **No es peligroso** ni es señal de que "esté funcionando". Para evitarlo: tomas más pequeñas a lo largo del día o versiones de liberación lenta.
+Con tomas de más de 800 mg puedes notar picor u hormigueo en la cara, el cuello y las manos durante unos 30–60 minutos. Se llama parestesia. **No es peligroso**, y tampoco es señal de que esté funcionando. Para evitarlo, toma menos cantidad cada vez o elige una versión de liberación lenta.
 
 ## ¿Para quién tiene sentido?
 

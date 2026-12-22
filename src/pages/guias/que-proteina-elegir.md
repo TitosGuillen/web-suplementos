@@ -4,8 +4,8 @@ alt: /en/guides/which-protein-powder/
 title: "Qué proteína en polvo elegir: concentrado, aislado, hidrolizado, caseína o vegetal"
 description: "Buscas proteína en una tienda y salen cien opciones. Te explicamos qué cambia entre cada tipo, cuándo merece la pena pagar más y qué mirar en la etiqueta."
 slug: que-proteina-elegir
-estado: borrador para revisión
-fecha_datos: 2026-12-21
+estado: publicado
+fecha_datos: 2026-12-22
 ---
 
 Entras en una tienda online, buscas "proteína" y te salen whey, isolate, clear, caseína, soja, guisante, "mezcla premium"… solo en una marca puede haber más de diez. La buena noticia: **para la mayoría de la gente la elección se reduce a dos preguntas**.
