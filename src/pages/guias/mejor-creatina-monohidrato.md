@@ -11,9 +11,20 @@ fecha_datos: 2026-12-22
 La mejor creatina para casi todo el mundo es un **monohidrato sin sabor, en bote de 500 g o 1 kg y de una marca que publique análisis**. La molécula es la misma en todas. Lo que cambia es el precio, el origen y lo que la marca te deja comprobar.
 
 > **En resumen** *(precios de octubre a diciembre de 2026; mira la fecha de cada uno en la [comparativa](/comparador/creatina/))*
-> - **Mejor nota calidad/precio:** HSN monohidrato 200 mesh de 1 kg (84/100), a 13,90 €/kg el 23 de octubre. Publica un análisis de metales pesados.
+> - **Mejor nota calidad/precio:** HSN monohidrato 200 mesh de 1 kg (84/100), a 13,90 €/kg el 20 de diciembre. Publica un análisis de metales pesados.
 > - **Creapure® más barata:** Masmusculo Creapure de 1 kg (64/100), a 51,57 €/kg.
 > - **Lo que evitaríamos:** botes de 150–300 g a más de 100 €/kg y mezclas con poca creatina.
+
+## Tier list: todas las creatinas, de mejor a peor
+
+La S es lo mejor y la D, lo que dejaríamos en la tienda. Sale de los datos de nuestro [comparador](/comparador/creatina/), así que se actualiza con él.
+
+<div data-tierlist="creatina"></div>
+
+Dos cosas para leerla bien:
+
+- **Una nota media no significa que sea mala.** De casi ninguna marca hemos podido ver análisis, y eso resta puntos.
+- **Entre dos creatinas del mismo escalón, elige por precio.** Unos pocos puntos de diferencia no se notan.
 
 ## Cuánto deberías pagar
 

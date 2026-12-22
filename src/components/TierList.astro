@@ -1,0 +1,68 @@
+---
+// Tier list de una categoría, generada con los datos y las notas del comparador.
+// En una guía .md: escribe <div data-tierlist="creatina"></div> donde deba aparecer (lo sustituye Article.astro).
+import { productos, puntuar, eurosPorKgActivo, type Categoria } from '../data/productos';
+
+interface Props { categoria: Categoria }
+const { categoria } = Astro.props;
+
+const escalones = [
+  { letra: 'S', min: 70, texto: 'Creatina sola y a muy buen precio. Las que además publican análisis van primero.' },
+  { letra: 'A', min: 60, texto: 'Creapure® sin sabor, o genérica sin sabor a buen precio.' },
+  { letra: 'B', min: 50, texto: 'La creatina es la misma, pero pagas más por kilo y no hemos visto análisis publicados.' },
+  { letra: 'C', min: 40, texto: 'Con sabor: una parte del bote no es creatina. Se salvan por el precio o por usar Creapure®.' },
+  { letra: 'D', min: 0, texto: 'Con sabor y más caras, o mezclas con poca creatina.' },
+];
+const lista = productos
+  .filter((p) => p.categoria === categoria)
+  .map((p) => ({ ...p, nota: puntuar(p).total, eurKg: eurosPorKgActivo(p) }))
+  .sort((a, b) => b.nota - a.nota || a.eurKg - b.eurKg);
+const grupos = escalones
+  .map((e, i) => ({ ...e, rango: !i ? `${e.min} puntos o más` : e.min ? `De ${e.min} a ${escalones[i - 1].min - 1} puntos` : `Menos de ${escalones[i - 1].min} puntos`, items: lista.filter((p) => p.nota >= e.min && p.nota < (escalones[i - 1]?.min ?? Infinity)) }))
+  .filter((g) => g.items.length);
+const eur = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const peso = (g: number) => (g >= 1000 ? `${(g / 1000).toLocaleString('es-ES')} kg` : `${g} g`);
+---
+<div class="tiers">
+  <p class="small">{lista.length} productos. El número grande es la nota sobre 100: 75 % calidad y 25 % precio.</p>
+  {grupos.map((g) => (
+    <section class={`tier tier-${g.letra.toLowerCase()}`} aria-label={`Escalón ${g.letra}`}>
+      <div class="letra" aria-hidden="true">{g.letra}</div>
+      <div class="cuerpo">
+        <p class="motivo"><strong>{g.rango}.</strong> {g.texto}</p>
+        <ul>
+          {g.items.map((p) => (
+            <li>
+              <span class="quien"><strong>{p.marca}</strong> {p.nombre}<small>{peso(p.formatoG)} · {eur(p.eurKg)} €/kg de creatina</small></span>
+              <span class="puntos">{p.nota}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+</div>
+<style>
+  .tiers { margin: 1.5rem 0 2rem; display: grid; gap: .7rem; }
+  .tiers > p { margin: 0; }
+  .tier { display: grid; grid-template-columns: 4rem 1fr; background: var(--card); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+  .letra { display: grid; justify-items: center; align-content: start; padding-top: .8rem; background: var(--tono); color: var(--ink); font-family: var(--font-head); font-weight: 800; font-size: 2.2rem; line-height: 1; }
+  .tier-s { --tono: #3ddc97; }
+  .tier-a { --tono: #7fd8c8; }
+  .tier-b { --tono: #ffc857; }
+  .tier-c { --tono: #ffa06b; }
+  .tier-d { --tono: #f58a80; }
+  .cuerpo { padding: .8rem 1rem; min-width: 0; }
+  .motivo { margin: 0 0 .5rem; font-size: .92rem; }
+  .tier ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.4rem; }
+  .tier li { display: flex; justify-content: space-between; align-items: center; gap: .6rem; margin: 0; padding: .45rem 0; border-top: 1px solid var(--line); font-size: .88rem; line-height: 1.35; }
+  .quien { min-width: 0; overflow-wrap: anywhere; }
+  .quien small { display: block; color: var(--muted); }
+  .puntos { flex: none; font-family: var(--font-head); font-weight: 700; font-size: 1.2rem; color: var(--forest); }
+  @media (max-width: 640px) {
+    .tier { grid-template-columns: 2.6rem 1fr; }
+    .letra { font-size: 1.6rem; }
+    .cuerpo { padding: .7rem .8rem; }
+    .tier ul { grid-template-columns: 1fr; }
+  }
+</style>
