@@ -3,7 +3,7 @@ layout: ../../layouts/Article.astro
 alt: /en/guides/how-to-choose-omega-3/
 title: "Omega-3: cómo elegir un buen suplemento (EPA+DHA real, oxidación y precio)"
 description: "Para qué sirve el omega-3, cuánto necesitas, por qué '1000 mg de aceite de pescado' no significa 1000 mg de omega-3 y cómo saber si está oxidado."
-estado: borrador para revisión
+estado: publicado
 fecha_datos: 2026-12-21
 ---
 
