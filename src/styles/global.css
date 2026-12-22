@@ -87,6 +87,9 @@ main { padding-bottom: 4rem; }
 .c-creatina { background: var(--mint-soft); } .c-creatina .tag, .tag.c-creatina { background: var(--mint-soft); color: var(--accent); }
 .c-proteina { background: var(--coral-soft); } .tag.c-proteina { background: var(--coral-soft); color: #c2410c; }
 .c-analisis { background: var(--sun-soft); } .tag.c-analisis { background: var(--sun-soft); color: #92600a; }
+.c-omega { background: #e6f1fb; } .tag.c-omega { background: #e6f1fb; color: #1d5f99; }
+.c-quemagrasas { background: var(--coral-soft); } .tag.c-quemagrasas { background: var(--coral-soft); color: #c2410c; }
+.c-amino { background: #efeafd; } .tag.c-amino { background: #efeafd; color: #5b3fc4; }
 .c-herramienta { background: #e8efff; } .tag.c-herramienta { background: #e8efff; color: #3446a8; }
 
 .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; margin-top: 1.5rem; }
