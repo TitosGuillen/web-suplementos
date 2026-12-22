@@ -23,7 +23,7 @@ Calidad sobre 100:
 
 | Criterio | Puntos | Si no lo sabemos |
 |---|---|---|
-| Composición: monohidrato como único ingrediente (con sabor o edulcorantes: 18) | 35 | — |
+| Composición: monohidrato como único ingrediente (con sabor o edulcorantes: 18; mezclas en las que la creatina es menos del 60 % del polvo: 5) | 35 | — |
 | Etiqueta y dosis por toma claras | 15 | — |
 | Materia prima de origen conocido, p. ej. Creapure® (monohidrato genérico: 8) | 20 | — |
 | Análisis de laboratorio externo por lote publicados | 20 | 6 |
