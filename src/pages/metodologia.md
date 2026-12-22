@@ -6,8 +6,6 @@ estado: publicado
 alt: /en/methodology/
 ---
 
-# Cómo puntuamos los suplementos
-
 Cada producto recibe una nota sobre 100: **75 % calidad y 25 % precio**. La calidad sale de la **ficha técnica** (cuánto principio activo lleva, qué más lleva: azúcares, edulcorantes, aditivos) y de **datos comprobables**: análisis de laboratorio, origen de la materia prima y certificaciones. Si un dato no está publicado o aún no lo hemos verificado, recibe una puntuación parcial y se marca como "por verificar": no suma como un dato confirmado, pero tampoco hunde un producto que por etiqueta es correcto.
 
 ## Principios

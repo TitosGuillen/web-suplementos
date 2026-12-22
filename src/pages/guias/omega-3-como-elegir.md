@@ -6,8 +6,6 @@ estado: borrador para revisión
 fecha_datos: 2026-12-21
 ---
 
-# Omega-3: cómo elegir un buen suplemento
-
 El omega-3 es de los suplementos más vendidos y de los que peor se entienden en la etiqueta. La clave está en dos siglas, **EPA y DHA**, y en una pregunta que casi nadie se hace: **¿está oxidado?**
 
 > **Resumen rápido**

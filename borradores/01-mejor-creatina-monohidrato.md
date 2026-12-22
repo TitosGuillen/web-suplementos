@@ -1,5 +1,5 @@
 ---
-title: "Mejor creatina monohidrato 2026: comparativa con método publicado (por un químico)"
+title: "Mejor creatina monohidrato 2026: comparativa con método publicado"
 description: "Comparamos creatinas monohidrato vendidas en España por precio real por kilo, origen de la materia prima, certificados de análisis y certificaciones."
 slug: mejor-creatina-monohidrato
 estado: borrador para revisión
@@ -31,7 +31,7 @@ Cada creatina recibe una nota sobre 100. Publicamos el método para que puedas c
 
 **La puntuación no depende de si ganamos comisión con la marca.**
 
-## Lo que un químico mira en una creatina
+## Qué mirar en una creatina
 
 ### Pureza e impurezas de síntesis
 

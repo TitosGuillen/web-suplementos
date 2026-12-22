@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icono from '../../components/Icono.astro';
+import Calculadoras from '../../components/Calculadoras.astro';
+---
+<Base alt="/en/calculators/" title="Calculadoras de suplementos: proteína real, creatina y proteína diaria" description="Calcula el precio por kilo de proteína real de tu whey, cuánto te dura un bote de creatina y cuánta proteína necesitas al día.">
+  <header class="page-head">
+    <div class="wrap">
+      <div style="flex:1">
+        <h1>Calculadoras</h1>
+        <p>Las cuentas que las marcas no ponen en la etiqueta. Todo se calcula en tu navegador: no guardamos nada.</p>
+      </div>
+      <Icono name="calculadora" size={120} />
+    </div>
+  </header>
+
+  <div class="wrap">
+    <Calculadoras />
+    <p>Cada una en su página: <a href="/calculadoras/precio-proteina/">precio de la proteína real</a> · <a href="/calculadoras/creatina/">dosis de creatina</a> · <a href="/calculadoras/proteina-diaria/">proteína al día</a>.</p>
+
+    <aside class="cta-box narrow" style="margin-top:2.5rem">
+      <Icono name="comparador" size={64} />
+      <div><h3>¿Quieres ver todos los precios ya calculados?</h3><p>El comparador ordena cada producto por € por kg real.</p></div>
+      <a class="btn btn-primary" href="/comparador/">Abrir comparador</a>
+    </aside>
+  </div>
+</Base>

@@ -6,8 +6,6 @@ estado: borrador para revisión
 fecha_datos: 2026-12-21
 ---
 
-# Beta-alanina: para qué sirve y cuánto tomar
-
 La beta-alanina es uno de los pocos suplementos de rendimiento con **evidencia sólida**: está en el grupo A del Instituto Australiano del Deporte y tiene su propia postura oficial de la [ISSN (2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4501114/). Pero sirve para algo muy concreto, y casi nadie la toma como en los estudios.
 
 > **Resumen rápido**

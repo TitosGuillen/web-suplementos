@@ -7,8 +7,6 @@ estado: borrador para revisión
 fecha_datos: 2026-12-21
 ---
 
-# Mejor proteína whey calidad/precio: compara el gramo de proteína, no el kilo de polvo
-
 Casi todas las comparativas ordenan las proteínas por **precio por kilo**. Es un error: no compras polvo, compras **proteína**. Un bote al 70 % y otro al 80 % de proteína pueden costar lo mismo por kilo y, sin embargo, en el primero pagas un 14 % más por cada gramo útil.
 
 > **Resumen rápido** *(datos de diciembre 2026, revisa el precio actual)*

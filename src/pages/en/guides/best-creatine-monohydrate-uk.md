@@ -8,8 +8,6 @@ estado: borrador para revisión
 fecha_datos: 2026-12-21
 ---
 
-# Best creatine monohydrate UK 2026
-
 Creatine monohydrate is probably the supplement with the most scientific evidence behind it. It is also **a single molecule**: there are no "secret formulas". So the differences between brands come down to three things: **how pure it is, where it comes from and how much you pay per gram**.
 
 Across UK shops in November and December 2026 we found creatine monohydrate from **£15.98/kg** to **£100/kg**. That is **more than six times the price for the same molecule**.

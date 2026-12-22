@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import { ui, type Lang } from '../i18n';
+import { paginasComparador } from '../data/comparativas';
 
 interface Props {
   title: string;
@@ -9,14 +10,31 @@ interface Props {
   noindex?: boolean;
   lang?: Lang;
   alt?: string; // URL de la misma página en el otro idioma
+  migas?: [string, string][]; // ruta de navegación [nombre, URL], de la portada a esta página
+  articulo?: { titulo: string; fecha?: string | Date };
 }
 
-const { title, lang = 'es', alt, noindex = false } = Astro.props;
+const { title, lang = 'es', alt, noindex = false, migas, articulo } = Astro.props;
 const t = ui[lang];
 const description = Astro.props.description ?? t.defaultDesc;
-const fullTitle = title.includes('Etiqueta Clara') ? title : `${title} | Etiqueta Clara`;
+// Google corta los títulos hacia los 60 caracteres: la marca solo se añade si cabe.
+const conMarca = `${title} | Etiqueta Clara`;
+const fullTitle = title.includes('Etiqueta Clara') || conMarca.length > 60 ? title : conMarca;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
+const abs = (u: string) => new URL(u, Astro.site).href;
+// hreflang: cada idioma se declara a sí mismo y al otro; el español es la versión por defecto.
+const urls = alt ? { [lang]: abs(path), [lang === 'en' ? 'es' : 'en']: abs(alt) } : null;
+
+// Datos estructurados (schema.org) para Google
+const org = { '@type': 'Organization', name: 'Etiqueta Clara', url: abs('/') };
+const jsonld: object[] = [];
+if (path === t.home) jsonld.push({ '@type': 'WebSite', name: 'Etiqueta Clara', url: abs(t.home), inLanguage: t.locale, publisher: org });
+if (migas) jsonld.push({ '@type': 'BreadcrumbList', itemListElement: migas.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(url) })) });
+if (articulo) jsonld.push({
+  '@type': 'Article', headline: articulo.titulo, description, inLanguage: t.locale, mainEntityOfPage: canonical.href, image: abs('/og.png'), author: org, publisher: org,
+  ...(articulo.fecha ? { dateModified: new Date(articulo.fecha).toISOString().slice(0, 10) } : {}),
+});
 ---
 <!doctype html>
 <html lang={lang}>
@@ -28,13 +46,18 @@ const path = Astro.url.pathname;
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#0b3b33" />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'es_ES'} />
-    {alt && <link rel="alternate" hreflang={lang === 'en' ? 'es' : 'en'} href={new URL(alt, Astro.site)} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Etiqueta Clara" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {urls && Object.entries(urls).map(([l, href]) => <link rel="alternate" hreflang={l} href={href} />)}
+    {urls && <link rel="alternate" hreflang="x-default" href={urls.es} />}
     <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    {jsonld.length > 0 && <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonld }).replace(/</g, '\\u003c')} />}
   </head>
   <body>
     <header class="site-header">
@@ -62,6 +85,7 @@ const path = Astro.url.pathname;
           <div>
             <h4>{t.footerTools}</h4>
             <a href={t.nav.comp[0]}>{t.nav.comp[1]}</a>
+            {lang === 'es' && paginasComparador.map((p) => <a href={`/comparador/${p.slug}/`}>{p.corto}</a>)}
             <a href={t.nav.calc[0]}>{t.nav.calc[1]}</a>
             <a href={t.nav.guias[0]}>{t.nav.guias[1]}</a>
           </div>

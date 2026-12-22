@@ -7,8 +7,6 @@ description: "Etiqueta Clara's public method for scoring supplements: lab tests,
 estado: publicado
 ---
 
-# How we score supplements
-
 Every product gets a score out of 100: **75 % quality and 25 % price**. Quality comes from the **label** (how much active ingredient it contains, and what else: sugars, sweeteners, additives) and from **checkable data**: lab tests, raw-material origin and certifications. If a piece of data is not published or we have not verified it yet, it gets partial credit and is flagged "to verify": it does not count like confirmed data, but it does not sink a product whose label is sound either.
 
 ## Principles

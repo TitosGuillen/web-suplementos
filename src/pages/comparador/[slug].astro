@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icono from '../../components/Icono.astro';
+import { categorias } from '../../data/productos';
+import { paginasComparador, productosDe, versus, type PaginaComparador } from '../../data/comparativas';
+import { categoriaDe } from '../../lib/categoria';
+import { tComp } from '../../i18n';
+
+export function getStaticPaths() {
+  return paginasComparador.map((pag) => ({ params: { slug: pag.slug }, props: { pag } }));
+}
+const { pag } = Astro.props as { pag: PaginaComparador };
+const lista = productosDe(pag);
+const c = categorias[pag.categoria];
+const escala = c.escala ?? 1;
+const fmt = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const eur = (n: number) => `${fmt(n)} €`;
+const fecha = (f: string, month: 'short' | 'long' = 'short') => new Date(f).toLocaleDateString('es-ES', { day: 'numeric', month, year: 'numeric' });
+const ultima = lista.map((p) => p.fechaPrecio).sort().at(-1)!;
+const tamano = (p: (typeof lista)[number]) => p.capsulas ? `${p.capsulas} cáps.` : p.formatoG >= 1000 ? `${(p.formatoG / 1000).toLocaleString('es-ES')} kg` : `${p.formatoG} g`;
+const mejor = lista[0];
+const barato = [...lista].sort((a, b) => a.eurKg - b.eurKg)[0];
+const calidad = [...lista].sort((a, b) => b.calidad - a.calidad || a.eurKg - b.eurKg)[0];
+const caro = [...lista].sort((a, b) => b.eurKg - a.eurKg)[0];
+const url = `/comparador/${pag.slug}/`;
+const otras = paginasComparador.filter((p) => p.slug !== pag.slug);
+const vs = pag.slug === 'proteina' ? versus.filter((v) => v.publicado) : [];
+---
+<Base title={pag.title} description={pag.description} migas={[['Inicio', '/'], ['Comparador', '/comparador/'], [pag.h1, url]]}>
+  <header class="page-head">
+    <div class="wrap">
+      <div style="flex:1">
+        <div class="crumbs"><a href="/">Inicio</a> / <a href="/comparador/">Comparador</a></div>
+        <h1>{pag.h1}</h1>
+        <p>{pag.intro}</p>
+        <div class="meta-row">
+          <span class="chip">{lista.length} productos</span>
+          <span class="chip">Última revisión de precios: {fecha(ultima, 'long')}</span>
+        </div>
+      </div>
+      <Icono name={categoriaDe(pag.categoria).icono} size={120} />
+    </div>
+  </header>
+
+  <div class="article wrap">
+    <blockquote>
+      <p><strong>Mejor nota calidad/precio:</strong> {mejor.marca} {mejor.nombre} ({mejor.total}/100, {fmt(mejor.eurKg / escala)} {c.unidad}, precio del {fecha(mejor.fechaPrecio)}).</p>
+      <p><strong>Más barato:</strong> {barato.marca} {barato.nombre} ({fmt(barato.eurKg / escala)} {c.unidad}, precio del {fecha(barato.fechaPrecio)}).</p>
+      <p><strong>Mejor calidad sin contar el precio:</strong> {calidad.marca} {calidad.nombre} ({calidad.calidad}/100).</p>
+      <p>Entre el más barato y el más caro de la lista hay {(caro.eurKg / barato.eurKg).toLocaleString('es-ES', { maximumFractionDigits: 1 })} veces de diferencia.</p>
+    </blockquote>
+
+    <table>
+      <thead>
+        <tr><th>Producto</th><th>Nota</th><th>Calidad</th><th>{c.unidad}</th>{pag.categoria === 'proteina' && <th>Proteína</th>}<th>Envase</th><th>Tienda y fecha</th></tr>
+      </thead>
+      <tbody>
+        {lista.map((p) => (
+          <tr>
+            <td>
+              <strong>{p.marca} {p.nombre}</strong><br />
+              <span class="small">{p.fuente ? tComp.es.fuentes[p.fuente] : p.tipo}{p.terceros ? ` · ${p.terceros}` : ''}{p.pendientes ? ` · ${p.pendientes} ${p.pendientes > 1 ? 'datos' : 'dato'} por verificar` : ''}</span>
+            </td>
+            <td><strong>{p.total}</strong></td>
+            <td>{p.calidad}</td>
+            <td><strong>{fmt(p.eurKg / escala)}</strong></td>
+            {pag.categoria === 'proteina' && <td>{p.pctActivo ? `${p.pctActivo} %` : '–'}</td>}
+            <td>{tamano(p)} · {eur(p.precio)}</td>
+            <td>{p.url ? <a href={p.url} target="_blank" rel="nofollow sponsored noopener">{p.tienda}</a> : p.tienda}<br /><span class="small">{fecha(p.fechaPrecio)}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="small">Los precios cambian a diario: revisa el precio final en la tienda. Algunos enlaces pueden ser de afiliado y nunca cambian el orden.</p>
+    <p><a class="btn btn-dark" href={`/comparador/?${pag.params}`}>Filtrar por tienda o marca en el comparador</a></p>
+
+    <h2>Cómo leer la tabla</h2>
+    <ul>{pag.claves.map((k) => <li set:html={k} />)}</ul>
+    {pag.calculadora && <p><a href={pag.calculadora[0]}>{pag.calculadora[1]} →</a></p>}
+
+    {vs.length > 0 && <><h2>Marca contra marca</h2><ul>{vs.map((v) => <li><a href={`/comparativas/${v.slug}/`}>{v.nombreA} o {v.nombreB}</a></li>)}</ul></>}
+
+    <h2>Otras comparativas</h2>
+    <ul>{otras.map((p) => <li><a href={`/comparador/${p.slug}/`}>{p.h1}</a></li>)}</ul>
+  </div>
+</Base>

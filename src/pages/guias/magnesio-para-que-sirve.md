@@ -6,8 +6,6 @@ estado: borrador para revisión
 fecha_datos: 2026-12-21
 ---
 
-# Magnesio: para qué sirve y qué forma elegir
-
 El magnesio participa en cientos de reacciones del cuerpo, incluida la contracción muscular. Por eso se vende para casi todo: calambres, sueño, estrés, recuperación. La realidad es más sencilla: **sirve si te falta**.
 
 > **Resumen rápido**

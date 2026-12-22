@@ -12,8 +12,11 @@ const esGuia = Astro.url.pathname.startsWith('/guias/') || Astro.url.pathname.st
 const locale = en ? 'en-GB' : 'es-ES';
 const cat = categoriaDe(Astro.url.pathname);
 const titulo = frontmatter.title.split(':')[0];
+const migas: [string, string][] | undefined = !esGuia ? undefined
+  : en ? [['Home', '/en/'], ['Guides', '/en/guides/'], [titulo, Astro.url.pathname]]
+  : [['Inicio', '/'], ['Guías', '/guias/'], [titulo, Astro.url.pathname]];
 ---
-<Base title={frontmatter.title} description={frontmatter.description} noindex={borrador} lang={lang} alt={frontmatter.alt}>
+<Base title={frontmatter.title} description={frontmatter.description} noindex={borrador} lang={lang} alt={frontmatter.alt} migas={migas} articulo={esGuia ? { titulo: frontmatter.title, fecha } : undefined}>
   <header class="page-head">
     <div class="wrap">
       <div style="flex:1">

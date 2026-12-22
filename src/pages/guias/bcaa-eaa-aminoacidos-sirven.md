@@ -6,8 +6,6 @@ estado: borrador para revisión
 fecha_datos: 2026-12-21
 ---
 
-# BCAA, EAA y otros aminoácidos: ¿sirven si ya tomas proteína?
-
 Los botes de aminoácidos de colores llenan las estanterías de cualquier tienda de suplementos. La mayoría de la gente que los toma **ya come proteína suficiente**, y ahí está el problema: lo que aportan, ya lo tenían.
 
 > **Resumen rápido**

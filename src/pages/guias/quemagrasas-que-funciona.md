@@ -6,8 +6,6 @@ estado: borrador para revisión
 fecha_datos: 2026-12-21
 ---
 
-# Quemagrasas: qué llevan de verdad y qué efecto tienen
-
 "Quemagrasas" no es un tipo de suplemento: es una **etiqueta comercial**. Debajo hay mezclas de estimulantes, extractos de plantas y compuestos con nombres llamativos. La pregunta útil no es "¿funciona el quemagrasas X?", sino **"¿qué lleva, cuánto lleva y qué dicen los estudios de cada ingrediente?"**.
 
 > **Resumen rápido**
