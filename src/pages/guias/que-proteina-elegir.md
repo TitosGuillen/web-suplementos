@@ -23,6 +23,7 @@ Todo lo demás (sabor, textura, si se digiere más rápido o más lento) es secu
 | **Hidrolizado / "clear"** | 80–90 g | Si no te gustan los batidos lácteos: se toma como un refresco | unos 100 € |
 | **Caseína micelar** | 77–82 g | Se digiere lento; útil antes de dormir o si pasas muchas horas sin comer | desde unos 20 € (en oferta) |
 | **Vegetal (guisante, soja, arroz, haba…)** | 70–83 g | Veganos o alergia a la leche. Mejor si es mezcla de varias fuentes | desde unos 34 € |
+| **Huevo (albúmina)** | 77–80 g | Sin lactosa ni proteína de leche, de origen animal | unos 29 € (en oferta) |
 | **Mezclas "económicas"** | 55–77 g | Revisa la etiqueta: a veces son más azúcar que proteína | variable |
 
 Los precios cambian a diario: consulta el [comparador de proteínas](/comparador/?cat=proteina) para ver los actuales, con fecha.
@@ -62,6 +63,12 @@ Guisante, soja, arroz, haba, cáñamo… Funcionan bien si tomas un poco más de
 Qué mirar: proteína por 100 g (las buenas pasan de 70 g) y que diga de qué fuentes sale y en qué proporción.
 
 [Ver proteínas vegetales en el comparador](/comparador/?cat=proteina&tipo=vegetal)
+
+## Proteína de huevo
+
+Es albúmina (la clara) deshidratada. Tiene un perfil de aminoácidos excelente y no lleva lactosa, así que es una buena alternativa si la leche te sienta mal pero no quieres proteína vegetal. Su textura es algo más espumosa.
+
+[Ver proteína de huevo en el comparador](/comparador/?cat=proteina&tipo=huevo)
 
 ## Las trampas de etiqueta más habituales
 
