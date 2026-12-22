@@ -8,7 +8,7 @@ const { categoria } = Astro.props;
 
 const escalones = [
   { letra: 'S', min: 70, texto: 'Creatina sola y a muy buen precio. Las que además publican análisis van primero.' },
-  { letra: 'A', min: 60, texto: 'Creapure® sin sabor, o genérica sin sabor a buen precio.' },
+  { letra: 'A', min: 60, texto: 'Sin sabor y con algo a favor: es Creapure®, tiene buen precio o lleva un sello antidopaje.' },
   { letra: 'B', min: 50, texto: 'La creatina es la misma, pero pagas más por kilo y no hemos visto análisis publicados.' },
   { letra: 'C', min: 40, texto: 'Con sabor: una parte del bote no es creatina. Se salvan por el precio o por usar Creapure®.' },
   { letra: 'D', min: 0, texto: 'Con sabor y más caras, o mezclas con poca creatina.' },
@@ -20,11 +20,13 @@ const lista = productos
 const grupos = escalones
   .map((e, i) => ({ ...e, rango: !i ? `${e.min} puntos o más` : e.min ? `De ${e.min} a ${escalones[i - 1].min - 1} puntos` : `Menos de ${escalones[i - 1].min} puntos`, items: lista.filter((p) => p.nota >= e.min && p.nota < (escalones[i - 1]?.min ?? Infinity)) }))
   .filter((g) => g.items.length);
+const sinAnalisis = lista.filter((p) => p.coa !== true).length;
 const eur = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const peso = (g: number) => (g >= 1000 ? `${(g / 1000).toLocaleString('es-ES')} kg` : `${g} g`);
 ---
 <div class="tiers">
   <p class="small">{lista.length} productos. El número grande es la nota sobre 100: 75 % calidad y 25 % precio.</p>
+  {sinAnalisis > 0 && <p class="aviso"><strong>Notas provisionales.</strong> En {sinAnalisis} de los {lista.length} no hemos podido comprobar un análisis de laboratorio por lote. Reciben solo una parte de esos puntos, y su nota puede cambiar cuando lo verifiquemos.</p>}
   {grupos.map((g) => (
     <section class={`tier tier-${g.letra.toLowerCase()}`} aria-label={`Escalón ${g.letra}`}>
       <div class="letra" aria-hidden="true">{g.letra}</div>
@@ -45,6 +47,7 @@ const peso = (g: number) => (g >= 1000 ? `${(g / 1000).toLocaleString('es-ES')} 
 <style>
   .tiers { margin: 1.5rem 0 2rem; display: grid; gap: .7rem; }
   .tiers > p { margin: 0; }
+  .tiers > .aviso { background: var(--sun-soft); border-radius: 10px; padding: .7rem .9rem; font-size: .9rem; }
   .tier { display: grid; grid-template-columns: 4rem 1fr; background: var(--card); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
   .letra { display: grid; justify-items: center; align-content: start; padding-top: .8rem; background: var(--tono); color: var(--ink); font-family: var(--font-head); font-weight: 800; font-size: 2.2rem; line-height: 1; }
   .tier-s { --tono: #3ddc97; }
