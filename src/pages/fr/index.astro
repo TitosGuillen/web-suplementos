@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import HeroArt from '../../components/HeroArt.astro';
+import Icono from '../../components/Icono.astro';
+import GuiaCard from '../../components/GuiaCard.astro';
+import { productosFR } from '../../data/productos-fr';
+import { eurosPorKgActivo } from '../../data/productos';
+
+const guias = Object.values(import.meta.glob('./guides/*.md', { eager: true }));
+const creatinas = productosFR.filter((p) => p.categoria === 'creatina').map(eurosPorKgActivo);
+const veces = Math.round(Math.max(...creatinas) / Math.min(...creatinas));
+---
+<Base lang="fr" title="Etiqueta Clara : comparateur de prix et de qualité des compléments" noindex>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="pill">Prix et qualité, avec une méthode publiée</span>
+        <h1>Ce qu’il y a <em>vraiment</em> dans votre complément</h1>
+        <p class="lead">Nous comparons la créatine, les protéines et d’autres compléments selon le <strong>prix réel au gramme</strong>, les <strong>certificats d’analyse</strong> et les <strong>certifications</strong>. La méthode est publique et les commissions ne changent jamais la note.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="/fr/comparateur/">Comparer les prix →</a>
+          <a class="btn btn-ghost" href="/fr/calculateurs/">Utiliser les calculateurs</a>
+        </div>
+      </div>
+      <HeroArt />
+    </div>
+  </section>
+
+  <div class="wrap">
+    <p class="draft" style="margin-top:1.5rem">Version française en cours de relecture : pas encore publiée.</p>
+    <div class="stats">
+      <div class="stat"><strong>{productosFR.length}</strong><span>produits vendus en France dans notre base de prix</span></div>
+      <div class="stat"><strong>×{veces}</strong><span>d’écart de prix entre des créatines à la molécule identique</span></div>
+      <div class="stat"><strong>100 %</strong><span>de nos critères de notation, publiés</span></div>
+    </div>
+
+    <div class="section-head"><div><h2>Outils gratuits</h2><p>Les calculs que les marques ne font pas pour vous.</p></div></div>
+    <div class="tools">
+      <a class="tool c-creatina" href="/fr/comparateur/">
+        <Icono name="comparador" size={72} />
+        <div><h3>Comparateur de prix</h3><p>Chaque produit classé par qualité et par € au kg de principe actif.</p></div>
+      </a>
+      <a class="tool c-herramienta" href="/fr/calculateurs/">
+        <Icono name="calculadora" size={72} />
+        <div><h3>Calculateurs</h3><p>Prix réel des protéines, dose de créatine et protéines par jour.</p></div>
+      </a>
+      <a class="tool c-amino" href="/fr/complements/">
+        <Icono name="aminoacidos" size={72} />
+        <div><h3>À quoi sert chaque complément</h3><p>Ce que fait chacun, la dose et ce que dit la science : de la créatine aux brûleurs de graisse.</p></div>
+      </a>
+    </div>
+
+    <div class="section-head">
+      <div><h2>Guides</h2><p>Expliqués avec des données, pas avec des promesses marketing.</p></div>
+      <a href="/fr/guides/">Tout voir →</a>
+    </div>
+    <div class="cards">{guias.map((g: any) => <GuiaCard guia={g} />)}</div>
+
+    <div class="section-head"><div><h2>Pourquoi Etiqueta Clara</h2></div></div>
+    <div class="features">
+      <div class="feature"><Icono name="matraz" size={48} /><h3>Méthode publiée</h3><p>Chaque note est vérifiable. <a href="/fr/methodologie/">Comment nous notons</a>.</p></div>
+      <div class="feature"><Icono name="comparador" size={48} /><h3>Prix réel au gramme</h3><p>Pas au kilo de poudre, mais au gramme de principe actif.</p></div>
+      <div class="feature"><Icono name="analisis" size={48} /><h3>Analyses expliquées</h3><p>Pureté, métaux lourds, aminogrammes : ce qu’ils veulent dire.</p></div>
+    </div>
+  </div>
+</Base>

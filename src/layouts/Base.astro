@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
-import { ui, type Lang } from '../i18n';
+import { ui, langs, type Lang } from '../i18n';
+import { equivalentes, idiomasBorrador } from '../data/traducciones';
 import { paginasComparador } from '../data/comparativas';
 
 interface Props {
@@ -9,7 +10,7 @@ interface Props {
   description?: string;
   noindex?: boolean;
   lang?: Lang;
-  alt?: string; // URL de la misma página en el otro idioma
+  alt?: string; // URL de la misma página en el otro idioma (es ↔ en); para más idiomas, src/data/traducciones.ts
   migas?: [string, string][]; // ruta de navegación [nombre, URL], de la portada a esta página
   articulo?: { titulo: string; fecha?: string | Date };
 }
@@ -23,8 +24,14 @@ const fullTitle = title.includes('Etiqueta Clara') || conMarca.length > 60 ? tit
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
 const abs = (u: string) => new URL(u, Astro.site).href;
-// hreflang: cada idioma se declara a sí mismo y al otro; el español es la versión por defecto.
-const urls = alt ? { [lang]: abs(path), [lang === 'en' ? 'es' : 'en']: abs(alt) } : null;
+// hreflang: cada idioma se declara a sí mismo y a los demás; el español es la versión por defecto.
+// Fuente: la tabla de equivalentes (si la página está en ella) o, si no, `alt` (es ↔ en).
+const grupo = equivalentes.find((g) => Object.values(g).includes(path) || (alt && Object.values(g).includes(alt)));
+const rutas: Partial<Record<Lang, string>> = grupo ? { ...grupo, [lang]: path } : alt ? { [lang]: path, [lang === 'es' ? 'en' : 'es']: alt } : {};
+for (const l of idiomasBorrador) if (l !== lang && !idiomasBorrador.includes(lang)) delete rutas[l];
+const urls = Object.keys(rutas).length > 1 ? Object.fromEntries(Object.entries(rutas).map(([l, u]) => [l, abs(u!)])) : null;
+// Selector de idioma: la misma página si existe; si no, la portada (el francés solo si hay versión).
+const otros = langs.filter((l) => l !== lang).map((l) => [l, rutas[l] ?? (l === 'fr' ? undefined : ui[l].home)] as const).filter(([, h]) => h) as [Lang, string][];
 
 // Datos estructurados (schema.org) para Google
 const org = { '@type': 'Organization', name: 'Etiqueta Clara', url: abs('/') };
@@ -50,12 +57,12 @@ if (articulo) jsonld.push({
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'es_ES'} />
+    <meta property="og:locale" content={ui[lang].locale.replace('-', '_')} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Etiqueta Clara" />
     <meta name="twitter:card" content="summary_large_image" />
     {urls && Object.entries(urls).map(([l, href]) => <link rel="alternate" hreflang={l} href={href} />)}
-    {urls && <link rel="alternate" hreflang="x-default" href={urls.es} />}
+    {urls?.es && <link rel="alternate" hreflang="x-default" href={urls.es} />}
     <meta property="og:image" content={new URL('/og.png', Astro.site)} />
     {jsonld.length > 0 && <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonld }).replace(/</g, '\\u003c')} />}
   </head>
@@ -68,7 +75,7 @@ if (articulo) jsonld.push({
           <a href={t.nav.calc[0]}>{t.nav.calc[1]}</a>
           <a href={t.nav.metodo[0]}>{t.nav.metodo[1]}</a>
           <a class="cta" href={t.nav.comp[0]} aria-current={path.startsWith(t.nav.comp[0]) ? 'page' : undefined}>{t.nav.comp[1]}</a>
-          <a class="lang" href={alt ?? t.otherLang[0]} hreflang={lang === 'en' ? 'es' : 'en'}>{lang === 'en' ? 'ES' : 'EN'}</a>
+          {otros.map(([l, h]) => <a class="lang" href={h} hreflang={l} lang={l}>{l.toUpperCase()}</a>)}
         </nav>
       </div>
     </header>
@@ -92,7 +99,8 @@ if (articulo) jsonld.push({
           <div>
             <h4>{t.footerTransp}</h4>
             {t.footerLinks.map(([href, label]) => <a href={href}>{label}</a>)}
-            <a href={t.otherLang[0]}>{t.otherLang[1]}</a>
+            {lang !== 'es' && <a href="/">Español</a>}
+            {lang !== 'en' && <a href="/en/">English</a>}
           </div>
         </div>
         <p class="legal">{t.legal}</p>
