@@ -105,8 +105,8 @@ export interface Versus {
 export const versus: Versus[] = [
   {
     slug: 'evowhey-vs-evobasic', a: 'hsn-evowhey-2kg', b: 'hsn-evobasic-2kg', nombreA: 'Evowhey', nombreB: 'Evobasic', publicado: false,
-    elegirA: 'quieres más proteína por batido y que un laboratorio externo respalde el aminograma.',
-    elegirB: 'buscas pagar lo menos posible por cada gramo de proteína y te basta con el aminograma que declara la marca.',
+    elegirA: 'prefieres más proteína en cada batido y no te importa pagar algo más por ella.',
+    elegirB: 'buscas pagar lo menos posible por cada gramo de proteína.',
   },
   {
     slug: 'evowhey-vs-evolate', a: 'hsn-evowhey-2kg', b: 'hsn-evolate-500g', nombreA: 'Evowhey', nombreB: 'Evolate 2.0', publicado: false,
@@ -115,7 +115,7 @@ export const versus: Versus[] = [
   },
   {
     slug: 'evowhey-vs-impact-whey', a: 'hsn-evowhey-2kg', b: 'myprotein-impact-900g', nombreA: 'HSN Evowhey', nombreB: 'Myprotein Impact Whey', publicado: false,
-    elegirA: 'te importan el precio por gramo de proteína y el aminograma de un laboratorio externo.',
+    elegirA: 'te importa sobre todo el precio por gramo de proteína.',
     elegirB: 'valoras el sello Informed Choice o la encuentras en una oferta que iguale el precio por kg de proteína.',
   },
 ];
