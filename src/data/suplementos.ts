@@ -62,7 +62,7 @@ export const suplementos: Suplemento[] = [
   { id: 'proteina', nombre: 'Proteína en polvo', alias: 'whey, caseína, vegetal', grupo: 'Proteína y músculo', evidencia: 'solida',
     queEs: 'Proteína de leche (suero o caseína) o vegetal (guisante, soja, arroz) en polvo. Es comida, no un suplemento "especial".',
     paraQue: 'Llegar a tu proteína diaria de forma cómoda y barata. Útil si no llegas solo con la comida.',
-    dosis: 'Total diario (comida + suplemento): 1,4–2 g por kg de peso si entrenas. 20–40 g por toma.', ojo: 'Mira el % de proteína real y si lleva aminoácidos añadidos.', guia: '/guias/mejor-proteina-whey-calidad-precio/' },
+    dosis: 'Total diario (comida + suplemento): 1,4–2 g por kg de peso si entrenas. 20–40 g por toma.', ojo: 'Mira el % de proteína real y si lleva aminoácidos añadidos.', guia: '/guias/que-proteina-elegir/' },
   { id: 'bcaa', nombre: 'BCAA', alias: 'leucina, isoleucina, valina', grupo: 'Proteína y músculo', evidencia: 'debil',
     queEs: '3 de los 9 aminoácidos esenciales.',
     paraQue: 'Se venden para ganar músculo y recuperar, pero solos no construyen músculo: faltan los otros 6 esenciales.',

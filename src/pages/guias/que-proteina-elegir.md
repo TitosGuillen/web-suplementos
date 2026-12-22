@@ -10,7 +10,7 @@ fecha_datos: 2026-12-21
 Entras en una tienda online, buscas "proteína" y te salen whey, isolate, clear, caseína, soja, guisante, "mezcla premium"… solo en una marca puede haber más de diez. La buena noticia: **para la mayoría de la gente la elección se reduce a dos preguntas**.
 
 1. **¿Tomas lácteos sin problema?** Si sí, empieza por proteína de suero (whey). Si no, aislado de suero (casi sin lactosa) o proteína vegetal.
-2. **¿Qué pagas por cada kilo de proteína real?** No por kilo de polvo. Un bote barato con un 57 % de proteína puede salir más caro que uno al 82 %.
+2. **¿Qué pagas por cada kilo de proteína real?** No por kilo de polvo. Un bote barato con un 57 % de proteína puede salir más caro que uno al 80 %.
 
 Todo lo demás (sabor, textura, si se digiere más rápido o más lento) es secundario.
 
@@ -18,12 +18,12 @@ Todo lo demás (sabor, textura, si se digiere más rápido o más lento) es secu
 
 | Tipo | Proteína por 100 g | Para quién | €/kg de proteína (comparador) |
 |---|---|---|---|
-| **Concentrado de suero (WPC)** | 70–82 g | La opción por defecto: buena, barata y versátil | desde unos 30 € |
-| **Aislado de suero (WPI)** | 80–93 g | Si te sienta mal la lactosa o quieres menos grasa e hidratos | desde unos 41 € |
+| **Concentrado de suero (WPC)** | 67–75 g | La opción por defecto: buena, barata y versátil | desde unos 32 € |
+| **Aislado de suero (WPI)** | 74–88 g | Si te sienta mal la lactosa o quieres menos grasa e hidratos | desde unos 42 € |
 | **Hidrolizado / "clear"** | 80–90 g | Si no te gustan los batidos lácteos: se toma como un refresco | unos 100 € |
-| **Caseína micelar** | 77–82 g | Se digiere lento; útil antes de dormir o si pasas muchas horas sin comer | desde unos 20 € (en oferta) |
+| **Caseína micelar** | 77–78 g | Se digiere lento; útil antes de dormir o si pasas muchas horas sin comer | desde unos 21 € (en oferta) |
 | **Vegetal (guisante, soja, arroz, haba…)** | 70–83 g | Veganos o alergia a la leche. Mejor si es mezcla de varias fuentes | desde unos 34 € |
-| **Huevo (albúmina)** | 77–80 g | Sin lactosa ni proteína de leche, de origen animal | unos 29 € (en oferta) |
+| **Huevo (albúmina)** | unos 73 g | Sin lactosa ni proteína de leche, de origen animal | unos 31 € (en oferta) |
 | **Mezclas "económicas"** | 55–77 g | Revisa la etiqueta: a veces son más azúcar que proteína | variable |
 
 Los precios cambian a diario: consulta el [comparador de proteínas](/comparador/?cat=proteina) para ver los actuales, con fecha.
@@ -32,13 +32,13 @@ Los precios cambian a diario: consulta el [comparador de proteínas](/comparador
 
 Es la proteína del suero de la leche, filtrada. Lleva algo de lactosa (unos 4–6 g de azúcares por 100 g) y algo de grasa. Para ganar músculo funciona igual que las opciones caras: lo que importa es **cuánta proteína total tomas al día**, no el tipo.
 
-Qué mirar: **al menos 75 g de proteína por 100 g** y aminograma publicado. Ojo con los nombres: hay productos que se llaman "80" y su tabla da 73 g.
+Qué mirar: **cerca de 75 g de proteína por 100 g o más** y aminograma publicado. Ojo con los nombres: hay productos que se llaman "80" y su tabla da 73 g.
 
 [Ver concentrados en el comparador](/comparador/?cat=proteina&tipo=concentrado)
 
 ## Aislado de suero: menos lactosa, más pureza
 
-Se filtra más, así que tiene más proteína (85–93 g por 100 g) y casi nada de lactosa ni grasa. Merece la pena si la lactosa te da molestias o si cuentas cada gramo de hidratos. Si no es tu caso, pagas más por lo mismo.
+Se filtra más, así que tiene más proteína (casi siempre más de 80 g por 100 g) y casi nada de lactosa ni grasa. Merece la pena si la lactosa te da molestias o si cuentas cada gramo de hidratos. Si no es tu caso, pagas más por lo mismo.
 
 Truco: varias marcas venden aislado **sin sabor**, solo con lecitina. Es lo más limpio que hay y se puede mezclar con avena, yogur o café.
 
@@ -79,7 +79,7 @@ Es albúmina (la clara) deshidratada. Tiene un perfil de aminoácidos excelente 
 
 ## Nuestra recomendación rápida
 
-- **Empiezas y toleras la lactosa:** concentrado de suero con más de 75 % de proteína y aminograma publicado.
+- **Empiezas y toleras la lactosa:** concentrado de suero con un 75 % de proteína y aminograma publicado.
 - **Te sienta mal la lactosa:** aislado de suero, mejor sin sabor si lo mezclas con otras cosas.
 - **Eres vegano:** mezcla vegetal (guisante + arroz o + soja) con más de 70 % de proteína.
 - **Odias los batidos:** clear whey, asumiendo que pagas más.

@@ -268,6 +268,6 @@ export interface InfoCategoria {
 
 export const categorias: Record<Categoria, InfoCategoria> = {
   creatina: { nombre: 'Creatina', unidad: '€/kg de creatina', guia: '/guias/mejor-creatina-monohidrato/' },
-  proteina: { nombre: 'Proteína', unidad: '€/kg de proteína real', guia: '/guias/mejor-proteina-whey-calidad-precio/' },
+  proteina: { nombre: 'Proteína', unidad: '€/kg de proteína real', guia: '/guias/que-proteina-elegir/' },
   omega3: { nombre: 'Omega-3', unidad: '€/g de EPA+DHA', guia: '/guias/omega-3-como-elegir/', escala: 1000, dosis: { kg: 0.001 * 30, texto: 'al mes (1 g de EPA+DHA al día)' } },
 };

@@ -38,7 +38,7 @@ Los EAA sí aportan los 9 esenciales y pueden estimular la síntesis muscular. C
 | Aminoácidos esenciales | ~11–12 g | ~4–5 g (solo 3 de 9) | ~15 g |
 | Leucina | ~2,5–3 g | ~2,5 g | ~3–4 g |
 | Proteína completa | Sí | No | No (solo los esenciales) |
-| Ejemplo de precio por toma | ~0,76 € ([HSN Evobasic](/comparador/?cat=proteina), 2 kg) | depende de la oferta | ~0,50 € (HSN EAA sin sabor, 1 kg a 33,47 €) |
+| Ejemplo de precio por toma | ~0,80 € ([HSN Evobasic](/comparador/?cat=proteina), 2 kg) | depende de la oferta | ~0,50 € (HSN EAA sin sabor, 1 kg a 33,47 €) |
 
 *Precios de HSN consultados el 20–21/12/2026; cambian a menudo.*
 
@@ -46,7 +46,7 @@ En gramos de aminoácidos esenciales, un EAA en polvo barato puede salir incluso
 
 ## Aminoácidos "añadidos" en la proteína: cuidado
 
-Algunas proteínas en polvo llevan **glutamina, glicina, taurina o BCAA añadidos**. En la etiqueta, esos aminoácidos libres cuentan como "proteína", aunque no sean proteína completa. Es una forma de inflar el porcentaje de proteína a bajo coste (*amino spiking*). Por eso en nuestro comparador la whey sin aminoácidos añadidos puntúa más. [Cómo elegir una whey](/guias/mejor-proteina-whey-calidad-precio/).
+Algunas proteínas en polvo llevan **glutamina, glicina, taurina o BCAA añadidos**. En la etiqueta, esos aminoácidos libres cuentan como "proteína", aunque no sean proteína completa. Es una forma de inflar el porcentaje de proteína a bajo coste (*amino spiking*). Por eso en nuestro comparador la whey sin aminoácidos añadidos puntúa más. [Cómo saber si una proteína es buena](/guias/como-saber-si-una-proteina-es-buena/).
 
 ## Otros aminoácidos y derivados: qué dice la evidencia
 

@@ -46,7 +46,7 @@ La vitamina C tiene una alegación autorizada en la UE: **contribuye a la formac
 ## ¿Quién debería tomarlo?
 
 - **Puede tener sentido:** si tienes molestias articulares con el ejercicio o estás rehabilitando una tendinopatía (junto con los ejercicios que te paute un fisioterapeuta).
-- **No lo necesitas para ganar músculo:** para eso, la [proteína whey](/guias/mejor-proteina-whey-calidad-precio/) es mejor y suele ser más barata por gramo de proteína útil.
+- **No lo necesitas para ganar músculo:** para eso, la [proteína whey](/guias/que-proteina-elegir/) es mejor y suele ser más barata por gramo de proteína útil.
 
 ---
 
