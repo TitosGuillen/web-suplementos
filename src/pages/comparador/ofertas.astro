@@ -1,0 +1,85 @@
+---
+// Bajadas de precio (del histórico) y mejores precios actuales por categoría. Se regenera con cada revisión de precios.
+import Base from '../../layouts/Base.astro';
+import Icono from '../../components/Icono.astro';
+import { productos, categorias, eurosPorKgActivo, puntuar, type Categoria } from '../../data/productos';
+import { cambioPrecio } from '../../lib/historial';
+
+const fmt = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fecha = (f: string, month: 'short' | 'long' = 'short') => new Date(f).toLocaleDateString('es-ES', { day: 'numeric', month, year: 'numeric' });
+const datos = productos.map((p) => ({ ...p, eurKg: eurosPorKgActivo(p), ...puntuar(p), cambio: cambioPrecio(p.id, p.precio) }));
+const bajadas = datos.filter((p) => p.cambio && p.cambio.pct < 0).sort((a, b) => a.cambio!.pct - b.cambio!.pct);
+const subidas = datos.filter((p) => p.cambio && p.cambio.pct > 0).sort((a, b) => b.cambio!.pct - a.cambio!.pct);
+const ultima = productos.map((p) => p.fechaPrecio).sort().at(-1)!;
+const cats = Object.keys(categorias) as Categoria[];
+const mejores = cats.map((c) => {
+  const l = datos.filter((p) => p.categoria === c);
+  return {
+    c, info: categorias[c],
+    barato: [...l].sort((a, b) => a.eurKg - b.eurKg)[0],
+    mejor: [...l].sort((a, b) => b.total - a.total || a.eurKg - b.eurKg)[0],
+  };
+});
+const nombre = (p: (typeof datos)[number]) => `${p.marca} ${p.nombre}`;
+---
+<Base title="Bajadas de precio en suplementos: ofertas de creatina, proteína y más" description="Los suplementos del comparador que han bajado de precio desde la revisión anterior y los mejores precios de hoy por categoría, con la fecha de cada precio." migas={[['Inicio', '/'], ['Comparador', '/comparador/'], ['Bajadas de precio', '/comparador/ofertas/']]}>
+  <header class="page-head">
+    <div class="wrap">
+      <div style="flex:1">
+        <div class="crumbs"><a href="/">Inicio</a> / <a href="/comparador/">Comparador</a></div>
+        <h1>Bajadas de precio y mejores ofertas</h1>
+        <p>Qué ha bajado desde la última vez que miramos su precio y cuál es hoy la mejor compra de cada suplemento. Comparamos siempre por cantidad real de principio activo, no por bote.</p>
+        <div class="meta-row">
+          <span class="chip">Última revisión de precios: {fecha(ultima, 'long')}</span>
+        </div>
+      </div>
+      <Icono name="comparador" size={120} />
+    </div>
+  </header>
+
+  <div class="article wrap">
+    <h2>Han bajado de precio</h2>
+    {bajadas.length ? (
+      <table>
+        <thead><tr><th>Producto</th><th>Ahora</th><th>Antes</th><th>Bajada</th><th>Nota</th></tr></thead>
+        <tbody>
+          {bajadas.map((p) => (
+            <tr>
+              <td><strong>{nombre(p)}</strong><br /><span class="small">{p.url ? <a href={p.url} target="_blank" rel="nofollow sponsored noopener">{p.tienda}</a> : p.tienda} · {categorias[p.categoria].nombre}</span></td>
+              <td><strong>{fmt(p.precio)} €</strong><br /><span class="small">{fecha(p.fechaPrecio)}</span></td>
+              <td>{fmt(p.cambio!.antes)} €<br /><span class="small">{fecha(p.cambio!.fechaAntes)}</span></td>
+              <td><strong>−{Math.abs(p.cambio!.pct).toLocaleString('es-ES')} %</strong>{p.cambio!.minimo && <><br /><span class="small">Precio más bajo registrado</span></>}</td>
+              <td>{p.total}/100</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    ) : <p>Ningún producto ha bajado de precio desde la revisión anterior.</p>}
+
+    <h2>La mejor compra de hoy en cada suplemento</h2>
+    <table>
+      <thead><tr><th>Suplemento</th><th>Mejor nota calidad/precio</th><th>Más barato por cantidad real</th></tr></thead>
+      <tbody>
+        {mejores.map(({ c, info, barato, mejor }) => (
+          <tr>
+            <td><a href={`/comparador/?cat=${c}`}><strong>{info.nombre}</strong></a></td>
+            <td>{nombre(mejor)}<br /><span class="small">{mejor.total}/100 · {fmt(mejor.precio)} € en {mejor.tienda}</span></td>
+            <td>{nombre(barato)}<br /><span class="small">{fmt(barato.eurKg / (info.escala ?? 1))} {info.unidad} · {fmt(barato.precio)} € en {barato.tienda}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    {subidas.length > 0 && (
+      <>
+        <h2>Han subido de precio</h2>
+        <ul>
+          {subidas.map((p) => <li><strong>{nombre(p)}</strong> ({p.tienda}): {fmt(p.cambio!.antes)} € → {fmt(p.precio)} € (+{p.cambio!.pct.toLocaleString('es-ES')} %)</li>)}
+        </ul>
+      </>
+    )}
+
+    <p class="small">Guardamos cada precio con su fecha y lo comparamos con el anterior que teníamos registrado. Los precios cambian a diario: revisa siempre el precio final en la tienda. Algunos enlaces pueden ser de afiliado y nunca cambian el orden.</p>
+    <p><a class="btn btn-dark" href="/comparador/">Ir al comparador completo</a></p>
+  </div>
+</Base>

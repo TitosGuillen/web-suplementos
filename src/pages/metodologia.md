@@ -64,6 +64,51 @@ Calidad sobre 100:
 
 El precio se calcula por **gramo de EPA+DHA**, no por cápsula ni por gramo de aceite. [Cómo elegir un omega-3](/guias/omega-3-como-elegir/).
 
+### Vitamina D
+
+Calidad sobre 100:
+
+| Criterio | Puntos | Si no lo sabemos |
+|---|---|---|
+| Forma: D3 (colecalciferol) → 25; D2 → 10 | 25 | — |
+| Dosis por unidad: 25–100 µg → 20; 10–24 µg → 15; más de 100 µg (por encima del máximo diario tolerable de la EFSA) → 8 | 20 | — |
+| Disuelta en aceite (perlas) → 15; en polvo → 8 | 15 | 8 |
+| Ingredientes: sin edulcorantes ni aditivos de más → 15; con edulcorante → 9; muchos aditivos → 4 | 15 | 8 |
+| Origen declarado (lanolina o liquen) | 10 | 5 |
+| Análisis de contenido publicado o certificación de terceros | 15 | 5 |
+
+El precio se calcula por **miligramo de vitamina D** (1 mg = 1.000 µg = 40.000 UI). [Cuánta vitamina D tomar](/guias/vitamina-d-cuanta-tomar/).
+
+### Magnesio
+
+Calidad sobre 100:
+
+| Criterio | Puntos | Si no lo sabemos |
+|---|---|---|
+| Forma: bisglicinato, citrato o malato → 30; mezcla con óxido → 18; óxido o carbonato → 10 | 30 | — |
+| Toma diaria de la etiqueta de 250 mg o menos (máximo tolerable para suplementos, EFSA) → 15; más → 7 | 15 | — |
+| Magnesio elemental por unidad: ≥120 mg → 15; 80–119 → 10; menos → 5 | 15 | — |
+| Ingredientes: sin edulcorantes ni aditivos de más → 15; con edulcorante → 9; muchos aditivos → 4 | 15 | 8 |
+| Análisis publicado | 15 | 5 |
+| Certificación de terceros | 10 | 0 |
+
+El precio se calcula por **gramo de magnesio elemental**, no por gramo de sal (un bisglicinato solo lleva un 10–14 % de magnesio). [Para qué sirve el magnesio](/guias/magnesio-para-que-sirve/).
+
+### Colágeno
+
+Calidad sobre 100:
+
+| Criterio | Puntos | Si no lo sabemos |
+|---|---|---|
+| Colágeno por 100 g: ≥90 g → 30; 75–89 → 22; 60–74 → 15; menos → 8 | 30 | — |
+| Edulcorantes, aromas y aditivos: ninguno → 20; con edulcorante → 12; muchos aditivos → 5 | 20 | 10 |
+| Animal de origen declarado (bovino, porcino, pescado) | 10 | 5 |
+| Péptidos con estudios propios (Peptan®, Fortigel®, Verisol®) → 10; sin marca → 4 | 10 | — |
+| Contaminantes publicados (metales pesados) | 15 | 5 |
+| Certificación de terceros | 15 | 0 |
+
+El precio se calcula por **kg de colágeno real**, descontando el magnesio, la vitamina C, los aromas y el resto del polvo. [¿Sirve el colágeno?](/guias/colageno-sirve-para-articulaciones/).
+
 ### Precio
 
 Los puntos de precio (25 % de la nota) van completos al producto más barato por kg de principio activo y bajan en proporción para el resto.
