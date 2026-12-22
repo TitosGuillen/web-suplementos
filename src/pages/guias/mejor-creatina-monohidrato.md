@@ -4,7 +4,7 @@ title: "Mejor creatina monohidrato 2026: cuál comprar y cuánto pagar"
 description: "Qué creatina monohidrato comprar en España según su precio por kilo, el origen y los análisis publicados, cuándo compensa Creapure® y qué botes evitar."
 slug: mejor-creatina-monohidrato
 alt: /en/guides/best-creatine-monohydrate-uk/
-estado: borrador para revisión
+estado: publicado
 fecha_datos: 2026-12-22
 ---
 
@@ -12,7 +12,7 @@ La mejor creatina para casi todo el mundo es un **monohidrato sin sabor, en bote
 
 > **En resumen** *(precios de octubre a diciembre de 2026; mira la fecha de cada uno en la [comparativa](/comparador/creatina/))*
 > - **Mejor nota calidad/precio:** HSN monohidrato 200 mesh de 1 kg (84/100), a 13,90 €/kg el 20 de diciembre. Publica un análisis de metales pesados.
-> - **Creapure® más barata:** Masmusculo Creapure de 1 kg (64/100), a 51,57 €/kg.
+> - **Creapure® más barata:** HSN Excell de 500 g (64/100), a 49,98 €/kg en oferta en Atida | Mifarma el 22 de diciembre. Sin oferta, Masmusculo Creapure de 1 kg (64/100), a 51,57 €/kg.
 > - **Lo que evitaríamos:** botes de 150–300 g a más de 100 €/kg y mezclas con poca creatina.
 
 ## Tier list: todas las creatinas, de mejor a peor
@@ -23,7 +23,7 @@ La S es lo mejor y la D, lo que dejaríamos en la tienda. Sale de los datos de n
 
 Dos cosas para leerla bien:
 
-- **Una nota media no significa que sea mala.** De casi ninguna marca hemos podido ver análisis, y eso resta puntos.
+- **Las notas son provisionales.** De casi ninguna marca hemos podido comprobar los análisis de cada lote, y eso resta puntos. Si los publican, su nota subirá. Una nota media no significa que la creatina sea mala.
 - **Entre dos creatinas del mismo escalón, elige por precio.** Unos pocos puntos de diferencia no se notan.
 
 ## Cuánto deberías pagar
@@ -62,11 +62,11 @@ De momento no hemos encontrado ninguna que publique las dos en nuestra comparati
 
 [Creapure®](https://www.alzchem.com/en/brands/creapure/) es creatina monohidrato fabricada en Alemania por Alzchem. Te da un fabricante conocido, no una molécula distinta ni más eficaz.
 
-Compensa si la marca genérica que miras no publica ningún análisis, o si prefieres pagar unos 6 € más al mes por saber de dónde viene. Si la eliges, compara el precio: entre las [creatinas Creapure®](/comparador/creatina-creapure/) hay más del doble de diferencia por kilo.
+Compensa si la marca genérica que miras no publica ningún análisis, o si prefieres pagar entre 5 y 6 € más al mes por saber de dónde viene. Si la eliges, compara el precio: entre las [creatinas Creapure®](/comparador/creatina-creapure/) hay más del doble de diferencia por kilo.
 
 ### 4. Un sello antidopaje, solo si compites
 
-Si pasas controles, busca una certificación como **Informed Sport** para el lote que compras. Todavía no hemos podido verificar ese sello en ninguna de las creatinas de nuestra comparativa. Si lo necesitas, comprueba el producto y el lote en la web del certificador.
+Si pasas controles, busca una certificación como **Informed Sport** para el lote que compras. En nuestra comparativa, Sports Research de 500 g indica Informed Sport, y Optimum Nutrition de 600 g, Informed Choice. No hemos comprobado sus lotes: busca el tuyo en la web del certificador antes de tomarla.
 
 ## Lo que no merece pagar más
 
