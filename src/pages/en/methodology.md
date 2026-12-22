@@ -24,7 +24,7 @@ Quality out of 100:
 
 | Criterion | Points | If unknown |
 |---|---|---|
-| Composition: monohydrate as the only ingredient (flavoured or sweetened: 18) | 35 | — |
+| Composition: monohydrate as the only ingredient (flavoured or sweetened: 18; blends where creatine is under 60 % of the powder: 5) | 35 | — |
 | Clear label and dose per serving | 15 | — |
 | Known raw-material origin, e.g. Creapure® (generic monohydrate: 8) | 20 | — |
 | Published per-batch tests from an external lab | 20 | 6 |
