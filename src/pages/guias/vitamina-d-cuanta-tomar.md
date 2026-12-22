@@ -6,8 +6,6 @@ estado: borrador para revisión
 fecha_datos: 2026-12-21
 ---
 
-# Vitamina D: quién la necesita y cuánta tomar
-
 La vitamina D es, en realidad, casi una hormona: la fabrica tu piel con el sol. Por eso es de los pocos suplementos que **mucha gente sí necesita** en algún momento, sobre todo en invierno. Y también uno de los pocos con los que te puedes pasar.
 
 > **Resumen rápido**

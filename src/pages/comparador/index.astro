@@ -1,10 +1,15 @@
 ---
-import Base from '../layouts/Base.astro';
-import Comparador from '../components/Comparador.astro';
-import { productos, categorias } from '../data/productos';
+import Base from '../../layouts/Base.astro';
+import Comparador from '../../components/Comparador.astro';
+import { productos, categorias } from '../../data/productos';
+import { paginasComparador } from '../../data/comparativas';
 ---
 <Base alt="/en/compare/" title="Comparador de precios de suplementos: € por kg real" description="Compara creatina, proteína y omega-3 por calidad y por lo que de verdad pagas: euros por kilo de principio activo. Base de datos con fecha de cada precio y método público.">
   <Comparador lang="es" items={productos} moneda="€" categorias={categorias} metodo="/metodologia/">
+    <h2>Comparativas por tipo</h2>
+    <ul>
+      {paginasComparador.map((p) => <li><a href={`/comparador/${p.slug}/`}>{p.h1}</a></li>)}
+    </ul>
     <div class="panel narrow" style="margin-top:2.5rem">
         <h2 style="margin-top:0">Cómo funciona este comparador</h2>
         <ul>

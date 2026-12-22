@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icono from '../../components/Icono.astro';
+import Calculadoras from '../../components/Calculadoras.astro';
+import { paginasCalculadora } from '../../data/calculadoras';
+
+
+export function getStaticPaths() {
+  return paginasCalculadora.map((pag) => ({ params: { slug: pag.slug }, props: { pag } }));
+}
+const { pag } = Astro.props as { pag: (typeof paginasCalculadora)[number] };
+---
+<Base title={pag.title} description={pag.description} migas={[['Inicio', '/'], ['Calculadoras', '/calculadoras/'], [pag.h1, `/calculadoras/${pag.slug}/`]]}>
+  <header class="page-head">
+    <div class="wrap">
+      <div style="flex:1">
+        <div class="crumbs"><a href="/">Inicio</a> / <a href="/calculadoras/">Calculadoras</a></div>
+        <h1>{pag.h1}</h1>
+        <p>{pag.intro}</p>
+      </div>
+      <Icono name={pag.icono} size={120} />
+    </div>
+  </header>
+  <div class="wrap narrow">
+    <Calculadoras solo={pag.solo} />
+    {pag.texto.map((t) => <p>{t}</p>)}
+    <p><a class="btn btn-dark" href={pag.enlace[0]}>{pag.enlace[1]}</a></p>
+    <p>Otras calculadoras: {paginasCalculadora.filter((p) => p.slug !== pag.slug).map((p, i) => <>{i > 0 && ' · '}<a href={`/calculadoras/${p.slug}/`}>{p.h1}</a></>)}</p>
+  </div>
+</Base>

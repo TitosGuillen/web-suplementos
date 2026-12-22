@@ -6,8 +6,6 @@ estado: borrador para revisión
 fecha_datos: 2026-12-21
 ---
 
-# Colágeno: ¿sirve para las articulaciones y los tendones?
-
 El colágeno es la proteína que forma tendones, ligamentos, cartílago, hueso y piel. La idea de tomarlo para "reparar" las articulaciones suena demasiado directa para ser cierta: lo que comes se digiere en aminoácidos y péptidos, no viaja entero a la rodilla. Aun así, hay algo de evidencia de que **puede ayudar**, en ciertas condiciones.
 
 > **Resumen rápido**

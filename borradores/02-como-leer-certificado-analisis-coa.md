@@ -1,5 +1,5 @@
 ---
-title: "Cómo leer el certificado de análisis (CoA) de un suplemento: guía de un químico"
+title: "Cómo leer el certificado de análisis (CoA) de un suplemento: guía paso a paso"
 description: "Qué es un CoA, cómo saber si es fiable y qué mirar en pureza, metales pesados y microbiología antes de comprar creatina, proteína u otro suplemento."
 slug: como-leer-certificado-analisis-suplemento
 estado: borrador para revisión
@@ -8,7 +8,7 @@ fecha: 2026-12-21
 
 # Cómo leer el certificado de análisis (CoA) de un suplemento
 
-Muchas marcas presumen de "calidad farmacéutica" o de "99,9 % de pureza". La única forma de comprobarlo sin pagar un laboratorio es leer su **certificado de análisis** (CoA, por *Certificate of Analysis*). Es un documento técnico y a menudo está pensado para que no lo entiendas. Aquí explico, como químico analítico, qué tiene que llevar, qué mirar y qué señales indican que no vale nada.
+Muchas marcas presumen de "calidad farmacéutica" o de "99,9 % de pureza". La única forma de comprobarlo sin pagar un laboratorio es leer su **certificado de análisis** (CoA, por *Certificate of Analysis*). Es un documento técnico y a menudo está pensado para que no lo entiendas. Aquí explicamos qué tiene que llevar, qué mirar y qué señales indican que no vale nada.
 
 > **En 30 segundos:** un CoA fiable lo emite un **laboratorio identificado y acreditado (ISO/IEC 17025)**, corresponde al **mismo lote** que tienes en la mano, es **reciente**, y cada resultado viene con su **especificación y método**. Si falta cualquiera de esas cuatro cosas, desconfía.
 

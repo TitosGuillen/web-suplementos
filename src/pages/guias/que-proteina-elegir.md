@@ -7,8 +7,6 @@ estado: borrador para revisión
 fecha_datos: 2026-12-21
 ---
 
-# Qué proteína en polvo elegir sin perderte entre cien botes
-
 Entras en una tienda online, buscas "proteína" y te salen whey, isolate, clear, caseína, soja, guisante, "mezcla premium"… solo en una marca puede haber más de diez. La buena noticia: **para la mayoría de la gente la elección se reduce a dos preguntas**.
 
 1. **¿Tomas lácteos sin problema?** Si sí, empieza por proteína de suero (whey). Si no, aislado de suero (casi sin lactosa) o proteína vegetal.

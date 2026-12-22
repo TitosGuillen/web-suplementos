@@ -5,8 +5,6 @@ description: "Aviso legal y condiciones de uso de Etiqueta Clara."
 estado: publicado
 ---
 
-# Aviso legal
-
 *Pendiente de completar con los datos del titular antes de activar enlaces de afiliado.*
 
 El contenido de Etiqueta Clara es informativo y no constituye consejo médico ni nutricional. Consulta a un profesional sanitario antes de tomar cualquier suplemento, especialmente si tienes una condición médica, estás embarazada o tomas medicación.

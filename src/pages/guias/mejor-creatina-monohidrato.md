@@ -1,13 +1,12 @@
 ---
 layout: ../../layouts/Article.astro
-title: "Mejor creatina monohidrato 2026: comparativa con método publicado (por un químico)"
+title: "Mejor creatina monohidrato 2026: comparativa con método publicado"
 description: "Comparamos creatinas monohidrato vendidas en España por precio real por kilo, origen de la materia prima, certificados de análisis y certificaciones."
 slug: mejor-creatina-monohidrato
+alt: /en/guides/best-creatine-monohydrate-uk/
 estado: borrador para revisión
 fecha_datos: 2026-12-21
 ---
-
-# Mejor creatina monohidrato 2026: lo que dice la química (y el precio por kilo)
 
 La creatina monohidrato es probablemente el suplemento con más evidencia científica detrás. También es **una única molécula**: no hay "fórmulas secretas". Así que las diferencias entre marcas se reducen a tres cosas: **qué pureza tiene, de dónde viene y cuánto pagas por gramo**.
 
@@ -32,7 +31,7 @@ Cada creatina recibe una nota sobre 100. Publicamos el método para que puedas c
 
 **La puntuación no depende de si ganamos comisión con la marca.**
 
-## Lo que un químico mira en una creatina
+## Qué mirar en una creatina
 
 ### Pureza e impurezas de síntesis
 

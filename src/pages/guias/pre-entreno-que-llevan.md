@@ -6,8 +6,6 @@ estado: borrador para revisión
 fecha_datos: 2026-12-21
 ---
 
-# Pre-entreno: qué llevan y qué funciona
-
 Un pre-entreno es una **mezcla**: casi siempre cafeína, beta-alanina y citrulina, más una lista de extras. Su efecto depende de dos cosas que el bote no siempre te deja ver: **qué ingredientes lleva y en qué cantidad**.
 
 > **Resumen rápido**

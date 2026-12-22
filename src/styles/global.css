@@ -113,7 +113,6 @@ main { padding-bottom: 4rem; }
 
 /* Artículos */
 .article { padding-top: 2rem; }
-.article > h1:first-of-type { display: none; }
 .article table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9rem; margin: 1.5rem 0; display: block; overflow-x: auto; background: var(--card); border-radius: 12px; box-shadow: var(--shadow); }
 .article th, .article td { border-bottom: 1px solid var(--line); padding: .65rem .75rem; text-align: left; vertical-align: top; }
 .article th { background: var(--forest); color: #fff; font-weight: 600; white-space: nowrap; }
