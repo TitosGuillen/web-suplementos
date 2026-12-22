@@ -1,0 +1,102 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icono from '../../components/Icono.astro';
+import { suplementos as suplementosEs, niveles as nivelesEs, type Grupo } from '../../data/suplementos';
+import { suplementosEn, nivelesEn, gruposEn } from '../../data/suplementos-en';
+
+const falta = suplementosEs.filter((s) => !suplementosEn[s.id]).map((s) => s.id);
+if (falta.length) throw new Error(`Missing English text for: ${falta.join(', ')}`);
+const suplementos = suplementosEs.map((s) => ({ ...s, ...suplementosEn[s.id], guia: suplementosEn[s.id].guia }));
+const niveles = Object.fromEntries(Object.entries(nivelesEs).map(([k, n]) => [k, { ...n, ...nivelesEn[k as keyof typeof nivelesEn] }])) as typeof nivelesEs;
+const grupos = [...new Set(suplementos.map((s) => s.grupo))] as Grupo[];
+---
+<Base title="What each supplement is and what it does (with evidence level)" description="Creatine, caffeine, omega-3, BCAAs, fat burners, collagen, vitamin D… What each supplement is, what studies say it does, the dose used and what to watch out for." lang="en" alt="/suplementos/" noindex>
+  <header class="page-head">
+    <div class="wrap">
+      <div style="flex:1">
+        <h1>What each supplement is</h1>
+        <p>What each one does according to the studies, the dose used and what to watch out for. Ranked by what the science supports, not by what sells.</p>
+        <div class="meta-row">
+          <span class="chip">{suplementos.length} supplements</span>
+          <span class="chip">Sources: AIS, ISSN, EFSA</span>
+        </div>
+      </div>
+      <Icono name="matraz" size={120} />
+    </div>
+  </header>
+
+  <div class="wrap">
+    <p class="draft" style="margin-top:1.5rem">Draft under review: not published.</p>
+
+    <section class="panel">
+      <div class="filters">
+        <input type="search" id="q-sup" placeholder="Search: omega-3, BCAA, caffeine…" aria-label="Search supplements" style="flex:1;min-width:200px" />
+        <select id="ev-sup" aria-label="Evidence level">
+          <option value="">All evidence levels</option>
+          {Object.entries(niveles).map(([k, n]) => <option value={k}>{n.nombre}</option>)}
+        </select>
+      </div>
+      <div class="badges" style="margin-top:.8rem">
+        {Object.entries(niveles).map(([, n]) => <span class:list={['badge', n.clase]} title={n.texto}>{n.nombre}</span>)}
+      </div>
+    </section>
+
+    {grupos.map((g) => (
+      <section class="sup-grupo" data-grupo={g}>
+        <h2>{gruposEn[g]}</h2>
+        <div class="sup-lista">
+          {suplementos.filter((s) => s.grupo === g).map((s) => (
+            <article class="sup" id={s.id} data-ev={s.evidencia} data-txt={`${s.nombre} ${s.alias ?? ''} ${s.queEs} ${s.paraQue}`.toLowerCase()}>
+              <div class="sup-head">
+                <h3>{s.nombre}</h3>
+                <span class:list={['badge', niveles[s.evidencia].clase]}>{niveles[s.evidencia].nombre}</span>
+              </div>
+              {s.alias && <div class="sub">Also: {s.alias}</div>}
+              <p><strong>What it is:</strong> {s.queEs}</p>
+              <p><strong>What it does:</strong> {s.paraQue}</p>
+              {s.dosis && <p><strong>Dose:</strong> {s.dosis}</p>}
+              {s.ojo && <p><strong>Watch out:</strong> {s.ojo}</p>}
+              {s.guia && <a href={s.guia}>Read the guide →</a>}
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <div class="panel narrow" style="margin:2.5rem auto">
+      <h2 style="margin-top:0">How we grade the evidence</h2>
+      <ul>
+        {Object.entries(niveles).map(([, n]) => <li><strong>{n.nombre}:</strong> {n.texto}</li>)}
+      </ul>
+      <p>We rely mainly on the <a href="https://www.ais.gov.au/nutrition/supplements" rel="noopener" target="_blank">Australian Institute of Sport supplement framework</a> (groups A–D), the position stands of the <a href="https://jissn.biomedcentral.com/" rel="noopener" target="_blank">International Society of Sports Nutrition</a>, and the scientific opinions and authorised health claims of <a href="https://www.efsa.europa.eu/en" rel="noopener" target="_blank">EFSA</a>, which the UK kept after Brexit. Doses are those used in studies, not personal advice.</p>
+      <p class="small">For information only. It does not replace advice from a health professional, especially if you are pregnant, take medication or have a medical condition.</p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .sup-grupo h2 { margin: 2.2rem 0 1rem; }
+  .sup-lista { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .sup { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.1rem 1.2rem; scroll-margin-top: 90px; }
+  .sup-head { display: flex; gap: .6rem; align-items: flex-start; justify-content: space-between; }
+  .sup h3 { margin: 0 0 .3rem; font-size: 1.1rem; }
+  .sup p { margin: .45rem 0; font-size: .93rem; }
+  .sup .badge { white-space: nowrap; }
+  .sup:target { outline: 3px solid var(--accent); }
+</style>
+
+<script>
+  const q = document.getElementById('q-sup') as HTMLInputElement;
+  const ev = document.getElementById('ev-sup') as HTMLSelectElement;
+  function filtrar() {
+    const t = q.value.trim().toLowerCase();
+    document.querySelectorAll<HTMLElement>('.sup').forEach((el) => {
+      el.hidden = (!!t && !el.dataset.txt!.includes(t)) || (!!ev.value && el.dataset.ev !== ev.value);
+    });
+    document.querySelectorAll<HTMLElement>('.sup-grupo').forEach((g) => {
+      g.hidden = !g.querySelector('.sup:not([hidden])');
+    });
+  }
+  q.addEventListener('input', filtrar);
+  ev.addEventListener('input', filtrar);
+</script>
