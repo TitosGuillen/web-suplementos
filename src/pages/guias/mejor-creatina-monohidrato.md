@@ -38,14 +38,14 @@ En las mezclas tipo "cell" o "celular" la diferencia es mayor. Hay un bote en el
 
 ### 2. Que haya análisis de pureza y de contaminantes
 
-La creatina se fabrica por síntesis química y puede arrastrar restos como **creatinina**, **diciandiamida (DCD)** o **dihidrotriazina (DHT)**. En un [estudio de 2011 con 33 creatinas del mercado](https://brinkzone.com/?p=7965), el 44 % tenía más de 100 mg/kg de creatinina y cerca del 15 % tenía DHT detectable.
+La creatina se fabrica en un laboratorio y pueden quedar restos, como **creatinina**, **diciandiamida (DCD)** o **dihidrotriazina (DHT)**. En un [estudio de 2011 con 33 creatinas del mercado](https://brinkzone.com/?p=7965), el 44 % tenía más de 100 mg/kg de creatinina y cerca del 15 % tenía DHT detectable.
 
 Lo ideal es que la marca publique dos cosas:
 
-- **Pureza por HPLC**, con la cantidad de creatina y de esas impurezas.
+- **Pureza**, con la cantidad de creatina y de esos restos. El método habitual se llama HPLC.
 - **Metales pesados**, con laboratorio, lote y fecha.
 
-De momento no hemos encontrado ninguna que publique las dos en nuestra comparativa. La genérica de HSN, por ejemplo, enseña un [análisis de metales de Eurofins de abril de 2026](https://www.hsnstore.com/media/wysiwyg/analysis/contam-metals-mono-creatine-200mesh-hsn_1.pdf), con plomo, cadmio y mercurio por debajo del límite de cuantificación. No hemos encontrado su análisis de pureza. Aquí tienes [cómo leer uno de estos informes](/guias/como-leer-certificado-analisis-suplemento/).
+De momento no hemos encontrado ninguna que publique las dos en nuestra comparativa. La genérica de HSN, por ejemplo, enseña un [análisis de metales de Eurofins de abril de 2026](https://www.hsnstore.com/media/wysiwyg/analysis/contam-metals-mono-creatine-200mesh-hsn_1.pdf), con plomo, cadmio y mercurio tan bajos que el laboratorio no llega a medirlos. No hemos encontrado su análisis de pureza. Aquí tienes [cómo leer uno de estos informes](/guias/como-leer-certificado-analisis-suplemento/).
 
 ### 3. El origen: cuándo compensa Creapure®
 
@@ -60,7 +60,7 @@ Si pasas controles, busca una certificación como **Informed Sport** para el lot
 ## Lo que no merece pagar más
 
 - **"Micronizada", "200 mesh" o "500 mesh".** Es el tamaño del grano. Se mezcla mejor, pero una [revisión de 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8912867) no encontró pruebas de que se absorba más.
-- **HCl, éster etílico y otras formas "avanzadas".** Según esa misma revisión, el monohidrato es la única forma con pruebas sólidas de eficacia y seguridad, y ya se absorbe casi al 100 %. El éster etílico se convierte en creatinina.
+- **HCl, éster etílico y otras formas "avanzadas".** Según esa misma revisión, el monohidrato es la única forma con pruebas sólidas de que funciona y es segura. Además, ya se absorbe casi entera. El éster etílico se convierte en creatinina.
 - **Cápsulas.** Son cómodas, pero más caras: la Creapure® de Decathlon cuesta unos 104 €/kg en cápsulas y 73 €/kg en polvo.
 
 ## Preguntas frecuentes

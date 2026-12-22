@@ -7,23 +7,23 @@ estado: borrador para revisión
 fecha_datos: 2026-12-21
 ---
 
-La vitamina D es, en realidad, casi una hormona: la fabrica tu piel con el sol. Por eso es de los pocos suplementos que **mucha gente sí necesita** en algún momento, sobre todo en invierno. Y también uno de los pocos con los que te puedes pasar.
+La vitamina D la fabrica tu piel con el sol. Por eso **mucha gente sí la necesita** en algún momento, sobre todo en invierno. Pero cuidado: es de los pocos suplementos con los que te puedes pasar.
 
 > **Resumen rápido**
 > - Útil si tienes **niveles bajos**: frecuente en invierno, con poca exposición al sol, piel oscura, edad avanzada o si trabajas en interior.
-> - La forma de saberlo es un **análisis de sangre** (25-hidroxivitamina D).
-> - La EFSA fija la **ingesta adecuada en 15 µg (600 UI) al día** y el **máximo seguro en 100 µg (4.000 UI) al día** para adultos ([EFSA, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10407748)).
+> - La forma de saberlo es un **análisis de sangre**. En el informe aparece como "25-hidroxivitamina D".
+> - Un adulto necesita unos **15 µg (600 UI) al día** y no debería pasar de **100 µg (4.000 UI)**, según la EFSA, la autoridad europea de seguridad alimentaria ([EFSA, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10407748)).
 > - **1 µg = 40 UI.** Mira siempre cuántos µg hay por dosis, no el tamaño del bote.
 
 ## Para qué sirve
 
-La UE tiene alegaciones autorizadas para la vitamina D: contribuye a la **absorción del calcio**, al mantenimiento de **huesos, dientes y función muscular** normales y al **funcionamiento normal del sistema inmunitario**.
+Ayuda a **absorber el calcio** y a mantener normales los **huesos, los dientes, los músculos y las defensas**. Son efectos reconocidos por la UE.
 
-En deporte, el Instituto Australiano del Deporte la clasifica como **suplemento médico** (grupo A): sirve para **corregir un déficit** diagnosticado. Si tus niveles ya son buenos, tomar más **no mejora** el rendimiento.
+¿Y para entrenar? Sirve para **corregir una falta** de vitamina D. Si tus niveles ya son buenos, tomar más **no te hace rendir más**. Así la clasifica el Instituto Australiano del Deporte.
 
 ## ¿Quién suele tener niveles bajos?
 
-- En invierno, al norte de unos 35–40° de latitud (la mayor parte de España, Francia y Reino Unido), el sol de mediodía apenas permite fabricarla entre noviembre y febrero.
+- Casi todos, en invierno. Entre noviembre y febrero, en la mayor parte de España el sol apenas da para fabricarla.
 - Personas que pasan el día en interior, cubren la piel o usan siempre protector.
 - Piel oscura, mayores de 65 años y personas con obesidad.
 - Deportistas de pabellón o que entrenan de noche.
@@ -38,18 +38,18 @@ En deporte, el Instituto Australiano del Deporte la clasifica como **suplemento 
 | 100 µg | 4.000 UI (máximo diario seguro según la EFSA) |
 
 - **D3 (colecalciferol)** sube los niveles en sangre algo mejor que la **D2 (ergocalciferol)**. La D3 suele venir de lanolina (lana de oveja); hay D3 vegana de liquen.
-- **En aceite o con una comida con grasa**: es una vitamina liposoluble y se absorbe mejor así.
-- **Ojo a las dosis "de choque"** semanales o mensuales: existen, pero deben ser pautadas por un médico.
+- **En aceite o con una comida con grasa**: se absorbe mejor así.
+- **Ojo a las dosis "de choque"** semanales o mensuales: solo si te las manda un médico.
 
 ## Cuánto tomar
 
-- **Sin análisis y en invierno:** una dosis de mantenimiento de **10–25 µg (400–1.000 UI) al día** es prudente para la mayoría de adultos.
-- **Con déficit confirmado:** la dosis la decide el médico según tu nivel.
-- **No pases de 100 µg (4.000 UI) al día** de forma continuada sin supervisión. El exceso se acumula y puede subir el calcio en sangre (hipercalcemia).
+- **Sin análisis y en invierno:** **10–25 µg (400–1.000 UI) al día** es una dosis prudente para la mayoría de adultos.
+- **Si el análisis sale bajo:** la dosis la decide el médico según tu nivel.
+- **No pases de 100 µg (4.000 UI) al día** de forma continuada sin supervisión. El exceso se acumula y puede subirte demasiado el calcio en sangre.
 
 ## Vitamina D + K2, ¿hace falta?
 
-Muchos productos la combinan con vitamina K2. Tiene sentido biológico (la K2 participa en el destino del calcio), pero **no hay evidencia sólida** de que la combinación sea necesaria a dosis normales de vitamina D.
+Muchos productos la combinan con vitamina K2. La idea tiene lógica, porque la K2 también interviene en el uso del calcio. Pero **no hay pruebas sólidas** de que la necesites con dosis normales de vitamina D.
 
 ---
 

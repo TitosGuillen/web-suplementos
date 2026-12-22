@@ -5,6 +5,11 @@ import { categoriaDe } from '../lib/categoria';
 
 const { frontmatter } = Astro.props;
 const borrador = frontmatter.estado && frontmatter.estado !== 'publicado';
+// Una guía publicada no enlaza a su traducción mientras esta sea un borrador (noindex).
+const paginas = import.meta.glob<{ url?: string; frontmatter: Record<string, any> }>('../pages/**/*.md', { eager: true });
+const traduccion = Object.values(paginas).find((p) => p.url && `${p.url.replace(/\/$/, '')}/` === frontmatter.alt);
+const estadoTraduccion = traduccion?.frontmatter.estado;
+const alt = !borrador && estadoTraduccion && estadoTraduccion !== 'publicado' ? undefined : frontmatter.alt;
 const fecha = frontmatter.fecha_datos ?? frontmatter.fecha;
 const lang = frontmatter.lang ?? 'es';
 const en = lang === 'en';
@@ -16,7 +21,7 @@ const migas: [string, string][] | undefined = !esGuia ? undefined
   : en ? [['Home', '/en/'], ['Guides', '/en/guides/'], [titulo, Astro.url.pathname]]
   : [['Inicio', '/'], ['Guías', '/guias/'], [titulo, Astro.url.pathname]];
 ---
-<Base title={frontmatter.title} description={frontmatter.description} noindex={borrador} lang={lang} alt={frontmatter.alt} migas={migas} articulo={esGuia ? { titulo: frontmatter.title, fecha } : undefined}>
+<Base title={frontmatter.title} description={frontmatter.description} noindex={borrador} lang={lang} alt={alt} migas={migas} articulo={esGuia ? { titulo: frontmatter.title, fecha } : undefined}>
   <header class="page-head">
     <div class="wrap">
       <div style="flex:1">
