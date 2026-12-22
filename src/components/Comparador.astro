@@ -1,6 +1,7 @@
 ---
 import Icono from './Icono.astro';
 import { eurosPorKgActivo, puntuar, type Producto, type InfoCategoria } from '../data/productos';
+import { cambioPrecio } from '../lib/historial';
 import { tComp, ui, type Lang } from '../i18n';
 
 interface Props {
@@ -13,7 +14,7 @@ interface Props {
 const { lang, items, moneda, categorias, metodo } = Astro.props;
 const t = tComp[lang];
 const locale = ui[lang].locale;
-const datos = items.map((p) => ({ ...p, eurKg: eurosPorKgActivo(p), ...puntuar(p, items) }));
+const datos = items.map((p) => ({ ...p, eurKg: eurosPorKgActivo(p), ...puntuar(p, items), cambio: lang === 'es' ? cambioPrecio(p.id, p.precio) : null }));
 const fuentes = [...new Set(items.map((p) => p.fuente).filter(Boolean))] as string[];
 const tiendas = [...new Set(items.map((p) => p.tienda))].sort();
 const ultima = items.map((p) => p.fechaPrecio).sort().at(-1)!;
@@ -70,7 +71,7 @@ const fmt = (n: number) => n.toLocaleString(locale, { minimumFractionDigits: 2, 
 
 <script type="application/json" id="datos" set:html={JSON.stringify({ datos, categorias, t, locale, moneda })}></script>
 <script>
-  type P = { id: string; nombre: string; marca: string; categoria: string; tipo: string; tienda: string; url?: string; formatoG: number; precio: number; pctActivo: number | null; creapure?: boolean; coa: boolean | null; terceros?: string; fechaPrecio: string; nota?: string; eurKg: number; calidad: number; total: number; pendientes: number; edulcorantes?: string[] | null; azucaresG?: number; aditivos?: string; ingredientes?: string; sinAminoAnadidos?: boolean | null; fuente?: string; capsulas?: number; epaMg?: number; dhaMg?: number; forma?: string; ugD?: number; formaD?: string; enAceite?: boolean | null; mgMg?: number; formaMg?: string; unidadesDia?: number; peptidoMarca?: string };
+  type P = { id: string; nombre: string; marca: string; categoria: string; tipo: string; tienda: string; url?: string; formatoG: number; precio: number; pctActivo: number | null; creapure?: boolean; coa: boolean | null; terceros?: string; fechaPrecio: string; nota?: string; eurKg: number; calidad: number; total: number; pendientes: number; edulcorantes?: string[] | null; azucaresG?: number; aditivos?: string; ingredientes?: string; sinAminoAnadidos?: boolean | null; fuente?: string; capsulas?: number; epaMg?: number; dhaMg?: number; forma?: string; ugD?: number; formaD?: string; enAceite?: boolean | null; mgMg?: number; formaMg?: string; unidadesDia?: number; peptidoMarca?: string; cambio: { antes: number; fechaAntes: string; pct: number; minimo: boolean } | null };
   const { datos, categorias, t, locale, moneda } = JSON.parse(document.getElementById('datos')!.textContent!) as { datos: P[]; categorias: Record<string, { nombre: string; unidad: string; guia?: string; escala?: number; dosis?: { kg: number; texto: string } }>; t: any; locale: string; moneda: string };
   const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
   const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
@@ -102,6 +103,8 @@ const fmt = (n: number) => n.toLocaleString(locale, { minimumFractionDigits: 2, 
     document.getElementById('lista')!.innerHTML = lista.map((p, i) => {
       const dosis = c.dosis ? `${money(p.eurKg * c.dosis.kg)} ${esc(c.dosis.texto)}` : cat === 'creatina' ? `${money(p.eurKg * 0.005 * 30)} ${t.alMes}` : `${money(p.eurKg * 0.025)} ${t.porBatido}`;
       const badges = [
+        p.cambio && p.cambio.pct < 0 ? `<span class="badge ok">↓ ${Math.abs(p.cambio.pct).toLocaleString(locale)} % (${t.antes ?? 'antes'} ${money(p.cambio.antes)})</span>` : '',
+        p.cambio?.minimo ? `<span class="badge ok">${t.minimo ?? 'mínimo'}</span>` : '',
         p.creapure ? '<span class="badge star">★ Creapure®</span>' : '',
         p.coa === true ? `<span class="badge ok">${t.analisisOk}</span>` : p.coa === false ? `<span class="badge no">${t.analisisNo}</span>` : `<span class="badge">${t.analisisPend}</span>`,
         p.fuente ? `<span class="badge star">${esc(t.fuentes[p.fuente] ?? p.fuente)}</span>` : '',
