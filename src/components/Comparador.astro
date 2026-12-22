@@ -70,7 +70,7 @@ const fmt = (n: number) => n.toLocaleString(locale, { minimumFractionDigits: 2, 
 
 <script type="application/json" id="datos" set:html={JSON.stringify({ datos, categorias, t, locale, moneda })}></script>
 <script>
-  type P = { id: string; nombre: string; marca: string; categoria: string; tipo: string; tienda: string; url?: string; formatoG: number; precio: number; pctActivo: number | null; creapure?: boolean; coa: boolean | null; terceros?: string; fechaPrecio: string; nota?: string; eurKg: number; calidad: number; total: number; pendientes: number; edulcorantes?: string[] | null; azucaresG?: number; aditivos?: string; ingredientes?: string; sinAminoAnadidos?: boolean | null; fuente?: string; capsulas?: number; epaMg?: number; dhaMg?: number; forma?: string };
+  type P = { id: string; nombre: string; marca: string; categoria: string; tipo: string; tienda: string; url?: string; formatoG: number; precio: number; pctActivo: number | null; creapure?: boolean; coa: boolean | null; terceros?: string; fechaPrecio: string; nota?: string; eurKg: number; calidad: number; total: number; pendientes: number; edulcorantes?: string[] | null; azucaresG?: number; aditivos?: string; ingredientes?: string; sinAminoAnadidos?: boolean | null; fuente?: string; capsulas?: number; epaMg?: number; dhaMg?: number; forma?: string; ugD?: number; formaD?: string; enAceite?: boolean | null; mgMg?: number; formaMg?: string; unidadesDia?: number; peptidoMarca?: string };
   const { datos, categorias, t, locale, moneda } = JSON.parse(document.getElementById('datos')!.textContent!) as { datos: P[]; categorias: Record<string, { nombre: string; unidad: string; guia?: string; escala?: number; dosis?: { kg: number; texto: string } }>; t: any; locale: string; moneda: string };
   const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
   const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
@@ -97,7 +97,7 @@ const fmt = (n: number) => n.toLocaleString(locale, { minimumFractionDigits: 2, 
     const min = Math.min(...lista.map((p) => p.eurKg));
     const c = categorias[cat];
     document.getElementById('resumen')!.innerHTML = lista.length
-      ? `${lista.length} ${t.productos} · ${t.ordenados} ${esc(t.orden[orden].toLowerCase())}${c.guia ? ` · <a href="${c.guia}">${t.leerGuia} ${esc(c.nombre.toLowerCase())}</a>` : ''}`
+      ? `${lista.length} ${t.productos} · ${t.ordenados} ${esc(t.orden[orden].toLowerCase())}${c.guia ? ` · <a href="${c.guia}">${t.leerGuia} ${esc(c.nombre.charAt(0).toLowerCase() + c.nombre.slice(1))}</a>` : ''}`
       : t.ninguno;
     document.getElementById('lista')!.innerHTML = lista.map((p, i) => {
       const dosis = c.dosis ? `${money(p.eurKg * c.dosis.kg)} ${esc(c.dosis.texto)}` : cat === 'creatina' ? `${money(p.eurKg * 0.005 * 30)} ${t.alMes}` : `${money(p.eurKg * 0.025)} ${t.porBatido}`;
@@ -105,7 +105,12 @@ const fmt = (n: number) => n.toLocaleString(locale, { minimumFractionDigits: 2, 
         p.creapure ? '<span class="badge star">★ Creapure®</span>' : '',
         p.coa === true ? `<span class="badge ok">${t.analisisOk}</span>` : p.coa === false ? `<span class="badge no">${t.analisisNo}</span>` : `<span class="badge">${t.analisisPend}</span>`,
         p.fuente ? `<span class="badge star">${esc(t.fuentes[p.fuente] ?? p.fuente)}</span>` : '',
-        p.pctActivo ? `<span class="badge">${p.pctActivo} % ${t.proteina}</span>` : '',
+        p.pctActivo ? `<span class="badge">${p.pctActivo} % ${cat === 'colageno' ? (t.colageno ?? t.proteina) : t.proteina}</span>` : '',
+        p.ugD != null ? `<span class="badge">${p.ugD.toLocaleString(locale)} µg ${esc(p.formaD ?? 'D')}/${t.capsula} (${(p.ugD * 40).toLocaleString(locale)} UI)</span>` : '',
+        p.enAceite ? `<span class="badge ok">${t.enAceite ?? 'oil'}</span>` : '',
+        p.mgMg != null ? `<span class="badge">${p.mgMg.toLocaleString(locale)} mg Mg/${t.capsula}</span>` : '',
+        p.formaMg ? `<span class="badge${p.formaMg === 'bisglicinato' || p.formaMg === 'citrato' || p.formaMg === 'malato' ? ' ok' : ''}">${esc(p.formaMg)}</span>` : '',
+        p.peptidoMarca ? `<span class="badge star">${esc(p.peptidoMarca)}</span>` : '',
         p.epaMg != null ? `<span class="badge">${(p.epaMg + (p.dhaMg ?? 0)).toLocaleString(locale)} mg EPA+DHA/${t.capsula}</span>` : '',
         p.forma ? `<span class="badge ok">${esc(p.forma)}</span>` : '',
         p.terceros ? `<span class="badge">${esc(p.terceros)}</span>` : '',

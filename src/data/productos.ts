@@ -6,7 +6,7 @@
 // - Campos de calidad: true = verificado que sí, false = verificado que no, null/ausente = pendiente de revisar.
 //   Lo que aún no hemos podido verificar recibe una puntuación parcial neutra (ver /metodologia/).
 
-export type Categoria = 'creatina' | 'proteina' | 'omega3';
+export type Categoria = 'creatina' | 'proteina' | 'omega3' | 'vitaminaD' | 'magnesio' | 'colageno';
 /** Tipo de proteína: concentrado de suero, aislado, hidrolizado (incl. "clear"), caseína, mezcla de suero/leche o vegetal. */
 export type Fuente = 'concentrado' | 'aislado' | 'hidrolizado' | 'caseina' | 'mezcla' | 'vegetal' | 'huevo';
 
@@ -45,6 +45,16 @@ export interface Producto {
   epaMg?: number;                    // mg de EPA por cápsula
   dhaMg?: number;                    // mg de DHA por cápsula
   forma?: 'TG' | 'rTG' | 'EE';       // triglicérido, triglicérido reesterificado o éster etílico
+  // Vitamina D (capsulas = unidades del bote; origenDeclarado = lanolina o liquen declarados)
+  ugD?: number;                      // µg de vitamina D por unidad
+  formaD?: 'D3' | 'D2';
+  enAceite?: boolean | null;         // disuelta en aceite (perlas) frente a polvo en cápsula o comprimido
+  // Magnesio (capsulas = unidades del bote)
+  mgMg?: number;                     // mg de magnesio elemental por unidad
+  formaMg?: 'bisglicinato' | 'citrato' | 'malato' | 'mezcla con óxido' | 'óxido' | 'carbonato';
+  unidadesDia?: number;              // unidades de la toma diaria que indica la etiqueta
+  // Colágeno (pctActivo = g de colágeno por 100 g; origenDeclarado = animal de origen declarado)
+  peptidoMarca?: string;             // péptidos con estudios propios: Peptan®, Fortigel®, Verisol®…
 }
 
 const DEC_CREA = 'https://www.decathlon.es/es/salud-y-bienestar/creatina';
@@ -56,6 +66,14 @@ const crea = (p: Omit<Producto, 'categoria' | 'pctActivo'> & { pctActivo?: numbe
 const whey = (p: Omit<Producto, 'categoria'>): Producto => ({ categoria: 'proteina', ...p });
 const omega = (p: Omit<Producto, 'categoria' | 'pctActivo' | 'formatoG'> & { capsulas: number; epaMg: number; dhaMg: number }): Producto =>
   ({ categoria: 'omega3', pctActivo: null, formatoG: (p.capsulas * (p.epaMg + p.dhaMg)) / 1000, ...p });
+// Vitamina D: formatoG = gramos de vitamina D del bote. Magnesio: gramos de magnesio elemental del bote.
+const vitd = (p: Omit<Producto, 'categoria' | 'pctActivo' | 'formatoG'> & { capsulas: number; ugD: number }): Producto =>
+  ({ categoria: 'vitaminaD', pctActivo: null, formatoG: (p.capsulas * p.ugD) / 1e6, ...p });
+const magnesio = (p: Omit<Producto, 'categoria' | 'pctActivo' | 'formatoG'> & { capsulas: number; mgMg: number }): Producto =>
+  ({ categoria: 'magnesio', pctActivo: null, formatoG: (p.capsulas * p.mgMg) / 1000, ...p });
+const colageno = (p: Omit<Producto, 'categoria'>): Producto => ({ categoria: 'colageno', ...p });
+const IHERB_D = 'https://es.iherb.com/c/vitamin-d';
+const NAT_CREA = 'https://www.naturitas.es/c/suplementos/deporte/creatina';
 const DEC_OMEGA = 'https://www.decathlon.es/es/salud-y-bienestar/suplemento-omega-3-y-acidos-grasos';
 
 export const productos: Producto[] = [
@@ -153,9 +171,56 @@ export const productos: Producto[] = [
   whey({ id: 'biotech-pure-whey-2270g', fuente: 'mezcla', nombre: '100% Pure Whey', marca: 'BioTechUSA', tipo: 'Concentrado + aislado', tienda: 'Nutritienda', url: 'https://www.nutritienda.com/es/biotech-usa/pure-whey-100-2270g', formatoG: 2270, precio: 74.9, pctActivo: 80, fechaPrecio: '2026-12-22', coa: null, origenDeclarado: false, sinAminoAnadidos: null, contaminantes: null, etiquetaClara: true, azucaresG: 5.8, nota: 'Sin stock al consultar. Proteína y azúcares del sabor fresa (Open Food Facts); falta la lista de ingredientes.' }),
   whey({ id: 'weider-premium-whey-500g', fuente: 'mezcla', nombre: 'Premium Whey', marca: 'Weider', tipo: 'Concentrado + aislado', tienda: 'Nutritienda', url: 'https://www.nutritienda.com/es/weider/premium-whey', formatoG: 500, precio: 26.59, pctActivo: 78, fechaPrecio: '2026-12-22', coa: null, origenDeclarado: false, sinAminoAnadidos: false, contaminantes: null, etiquetaClara: true, edulcorantes: ['acesulfamo K', 'sucralosa', 'glucósidos de esteviol'], azucaresG: 4.8, aditivos: 'pocos', ingredientes: 'Concentrado de suero (66 %), aislado de suero (20 %), L-glutamina (6,7 %), cacao, aroma, lecitina de soja, edulcorantes, vitamina B6 (chocolate-turrón)', nota: 'Sin stock al consultar. Un 6,7 % es glutamina añadida, que cuenta como proteína en la etiqueta.' }),
   whey({ id: 'nutrisport-whey-gold-2kg', fuente: 'concentrado', nombre: 'Whey Gold Protein', marca: 'Nutrisport', tipo: 'Concentrado (WPC, Lacprodan®)', tienda: 'Nutritienda', url: 'https://www.nutritienda.com/es/nutrisport/whey-gold-protein-2000g', formatoG: 2000, precio: 62, pctActivo: 75, fechaPrecio: '2026-12-22', coa: null, origenDeclarado: true, sinAminoAnadidos: null, contaminantes: null, etiquetaClara: true, edulcorantes: ['sucralosa'], aditivos: 'pocos', ingredientes: 'Concentrado de suero Lacprodan® (Arla), aromas, sucralosa, enzimas DigeZyme®', nota: 'Proteína del sabor chocolate (75 g/100 g); la tienda no publica la tabla completa.' }),
+  // ── Ampliación 22/12/2026: tiendas de Awin (iHerb, Naturitas, Atida | Mifarma, Nordic Oil) y Life Extension
+  crea({ id: 'sportsresearch-creatina-500g', nombre: 'Creatine Monohydrate', marca: 'Sports Research', tipo: 'Monohidrato micronizado', tienda: 'iHerb', url: 'https://es.iherb.com/pr/sports-research-creatine-monohydrate-unflavored-10-58-oz-300-g/134762', formatoG: 500, precio: 38.05, fechaPrecio: '2026-12-22', creapure: false, coa: null, terceros: 'Informed Sport', etiquetaClara: true, edulcorantes: [], ingredientes: 'Creatina monohidrato micronizada', nota: 'El formato de 300 g (24,85 €) estaba agotado al consultar.' }),
+  crea({ id: 'on-micronized-600g-iherb', nombre: 'Micronized Creatine Powder (sin sabor)', marca: 'Optimum Nutrition', tipo: 'Monohidrato micronizado', tienda: 'iHerb', url: 'https://es.iherb.com/pr/optimum-nutrition-micronized-creatine-powder-unflavored-1-32-lb-600-g/68616', formatoG: 600, precio: 38.98, fechaPrecio: '2026-12-22', creapure: false, coa: null, terceros: 'Informed Choice', etiquetaClara: true, edulcorantes: [], ingredientes: 'Creatina monohidrato' }),
+  crea({ id: 'animal-creatina-300g', nombre: '100% Pure Creatine Monohydrate', marca: 'Animal', tipo: 'Monohidrato', tienda: 'iHerb', url: 'https://es.iherb.com/pr/animal-100-pure-creatine-monohydrate-powder-unflavored-10-58-oz-300-g/115397', formatoG: 300, precio: 24.26, fechaPrecio: '2026-12-22', creapure: false, coa: null, etiquetaClara: true, edulcorantes: [], ingredientes: 'Creatina monohidrato' }),
+  crea({ id: 'muscletech-platinum-400g', nombre: 'Platinum 100% Creatine', marca: 'MuscleTech', tipo: 'Monohidrato micronizado', tienda: 'iHerb', url: 'https://es.iherb.com/pr/muscletech-platinum-100-creatine-monohydrate-unflavored-14-11-oz-400-g/74271', formatoG: 400, precio: 32.49, fechaPrecio: '2026-12-22', creapure: false, coa: null, etiquetaClara: true, edulcorantes: [], ingredientes: 'Creatina monohidrato micronizada', nota: 'Dice que se analiza por HPLC, pero no publica el análisis ni quién lo hace.' }),
+  crea({ id: '226ers-creapure-300g', nombre: 'Creatina Creapure®', marca: '226ERS', tipo: 'Monohidrato Creapure®', tienda: 'Naturitas', url: 'https://www.naturitas.es/p/suplementos/deporte/creatina/creatina-creapure-300-g-de-polvo-226ers', formatoG: 300, precio: 31.5, fechaPrecio: '2026-12-22', creapure: true, coa: null, etiquetaClara: true, edulcorantes: [], ingredientes: 'Creatina monohidrato Creapure®' }),
+  crea({ id: 'ecolac-creapure-500g', nombre: 'Creatina Creapure®', marca: 'Ecolac', tipo: 'Monohidrato Creapure®', tienda: 'Naturitas', url: 'https://www.naturitas.es/p/suplementos/deporte/creatina/creatina-creapure-500-g-de-polvo-ecolac', formatoG: 500, precio: 30.35, fechaPrecio: '2026-12-22', creapure: true, coa: null, etiquetaClara: true, edulcorantes: [], ingredientes: 'Creatina monohidrato Creapure®' }),
+  crea({ id: 'vitobest-creapure-500g', nombre: 'Creatina Monohidrato Creapure® 100 %', marca: 'Vitobest', tipo: 'Monohidrato Creapure®', tienda: 'Naturitas', url: 'https://www.naturitas.es/p/suplementos/deporte/creatina/creatina-monohidrato-creapure-r-100-500-g-de-polvo-vitobest', formatoG: 500, precio: 37.26, fechaPrecio: '2026-12-22', creapure: true, coa: null, etiquetaClara: true, edulcorantes: [], ingredientes: 'Creatina monohidrato Creapure®' }),
+  crea({ id: 'naturitas-creatina-500g', nombre: 'Creatina monohidrato', marca: 'Naturitas Essentials', tipo: 'Monohidrato', tienda: 'Naturitas', url: 'https://www.naturitas.es/p/suplementos/deporte/creatina/creatina-monohidrato-500-g-de-polvo-naturitas-essentials', formatoG: 500, precio: 23.99, fechaPrecio: '2026-12-22', creapure: false, coa: null, etiquetaClara: true, edulcorantes: [], ingredientes: 'Creatina monohidrato' }),
+  crea({ id: 'zenement-creatina-500g', nombre: 'Creatina monohidrato micronizada', marca: 'Zenement', tipo: 'Monohidrato micronizado', tienda: 'Naturitas', url: 'https://www.naturitas.es/p/suplementos/deporte/creatina/creatina-monohidrato-micronizada-500-g-de-polvo-zenement', formatoG: 500, precio: 14.97, fechaPrecio: '2026-12-22', creapure: false, coa: null, etiquetaClara: true, edulcorantes: [], ingredientes: 'Creatina monohidrato micronizada' }),
+  crea({ id: 'hsn-creatina-1kg-atida', nombre: 'Creatina monohidrato en polvo', marca: 'HSN', tipo: 'Monohidrato 200 mesh', tienda: 'Atida | Mifarma', url: 'https://www.atida.com/es-es/hsn-creatina-monohidrato-polvo-1-kg', formatoG: 1000, precio: 18.99, fechaPrecio: '2026-12-22', creapure: false, coa: true, etiquetaClara: true, edulcorantes: [], ingredientes: 'Creatina monohidrato', nota: 'El mismo producto de HSN vendido por Atida | Mifarma. HSN publica análisis de metales pesados por lote.' }),
+  crea({ id: 'hsn-excell-500g-atida', nombre: 'Creatina Excell (100 % Creapure®)', marca: 'HSN', tipo: 'Monohidrato Creapure®', tienda: 'Atida | Mifarma', url: 'https://www.atida.com/es-es/hsn-creatina-excell-100-creapure-polvo-500-gr', formatoG: 500, precio: 24.99, fechaPrecio: '2026-12-22', creapure: true, coa: null, etiquetaClara: true, edulcorantes: [], ingredientes: 'Creatina monohidrato Creapure®', nota: 'Precio de oferta (antes 40,90 €).' }),
+  whey({ id: 'now-whey-isolate-544g', fuente: 'aislado', nombre: 'Sports Whey Protein Isolate (sin sabor)', marca: 'NOW Foods', tipo: 'Aislado (WPI) sin sabor', tienda: 'iHerb', url: 'https://es.iherb.com/pr/now-foods-sports-whey-protein-isolate-unflavored-1-2-lbs-544-g/37837', formatoG: 544, precio: 57.25, pctActivo: 89, fechaPrecio: '2026-12-22', coa: null, aminograma: 'declarado', origenDeclarado: false, sinAminoAnadidos: true, contaminantes: null, etiquetaClara: true, terceros: 'Informed Sport', edulcorantes: [], azucaresG: 0, aditivos: 'pocos', ingredientes: 'Aislado de suero, lecitina de girasol (<1 %)', nota: '25 g de proteína por cacito de 28 g. Caro por kilo en este formato pequeño.' }),
+  whey({ id: 'nutricost-isolate-907g', fuente: 'aislado', nombre: 'Whey Protein Isolate (sin sabor)', marca: 'Nutricost', tipo: 'Aislado (WPI) sin sabor', tienda: 'iHerb', url: 'https://es.iherb.com/pr/nutricost-whey-protein-isolate-unflavored-2-lb-907-g/140221', formatoG: 907, precio: 84.43, pctActivo: 86, fechaPrecio: '2026-12-22', coa: null, origenDeclarado: false, sinAminoAnadidos: true, contaminantes: null, etiquetaClara: true, edulcorantes: [], azucaresG: 3, aditivos: 'pocos', ingredientes: 'Aislado de suero, lecitina de girasol', nota: '30 g de proteína por ración (unos 35 g: 907 g en 26 raciones). La ficha de iHerb tiene erratas en el tamaño de la ración.' }),
+  omega({ id: 'cgn-omega800-90', nombre: 'Omega 800 (KD-Pür®)', marca: 'California Gold Nutrition', tipo: 'Aceite de pescado concentrado, triglicérido', tienda: 'iHerb', url: 'https://es.iherb.com/pr/california-gold-nutrition-omega-800-ultra-concentrated-omega-3-fish-oil-kd-pur-triglyceride-form-90-fish-gelatin-softgels-1-000-mg-per-softgel/85180', capsulas: 90, epaMg: 480, dhaMg: 320, forma: 'TG', precio: 27.97, fechaPrecio: '2026-12-22', coa: null, contaminantes: null, terceros: 'IFOS (aceite KD-Pür®)', origenDeclarado: true, nota: 'Aceite KD-Pür® concentrado en Alemania (sardina, anchoa, caballa). La certificación IFOS es del aceite de partida; no publica TOTOX del lote.' }),
+  omega({ id: 'cgn-vivomega-90', nombre: 'Omega-3 Fish Oil (VivoMega™)', marca: 'California Gold Nutrition', tipo: 'Aceite de pescado concentrado, triglicérido', tienda: 'iHerb', url: 'https://es.iherb.com/pr/california-gold-nutrition-omega-3-fish-oil-vivomega-triglyceride-1-000-mg-90-fish-gelatin-softgels/111467', capsulas: 90, epaMg: 400, dhaMg: 200, forma: 'TG', precio: 24.22, fechaPrecio: '2026-12-22', coa: null, contaminantes: null, origenDeclarado: true, nota: 'Concentrado VivoMega™. No publica oxidación ni contaminantes.' }),
+  omega({ id: 'nordicnaturals-ultimate2x-120', nombre: 'Ultimate Omega 2X (limón)', marca: 'Nordic Naturals', tipo: 'Aceite de pescado concentrado, triglicérido reesterificado', tienda: 'iHerb', url: 'https://es.iherb.com/pr/nordic-naturals-ultimate-omega-2x-lemon-120-soft-gels-1-075-mg-per-softgel/73701', capsulas: 120, epaMg: 562, dhaMg: 437, forma: 'rTG', precio: 97.28, fechaPrecio: '2026-12-22', coa: null, contaminantes: null, origenDeclarado: true, nota: 'Anchoa y sardina salvajes, sello Friend of the Sea (pesca sostenible). Dice que lo analizan terceros, pero no publica los resultados en la ficha.' }),
+  omega({ id: 'nordicoil-algas-90', nombre: 'Cápsulas de Omega 3 (algas)', marca: 'Nordic Oil', tipo: 'Aceite de algas (Schizochytrium), vegano', tienda: 'Nordic Oil', url: 'https://nordicoil.es/products/capsulas-de-omega-3', capsulas: 90, epaMg: 70, dhaMg: 210, forma: 'TG', precio: 14, fechaPrecio: '2026-12-22', coa: null, contaminantes: null, origenDeclarado: true, nota: 'Vegano: aceite de algas, sobre todo DHA. Dice "analizadas en laboratorio" pero no publica los resultados.' }),
+  omega({ id: 'lifeextension-superomega3-120', nombre: 'Super Omega-3 EPA/DHA', marca: 'Life Extension', tipo: 'Aceite de pescado', tienda: 'Nutritienda', url: 'https://www.nutritienda.com/es/life-extension/super-omega-3-epadha-120-perlas', capsulas: 120, epaMg: 175, dhaMg: 125, precio: 41.4, fechaPrecio: '2026-12-22', coa: null, contaminantes: null, origenDeclarado: null, nota: 'EPA y DHA por perla deducidos de la dosis diaria. Lleva también extractos de sésamo y oliva. No indica la forma química.' }),
+  omega({ id: 'hsn-ultra-omega3-tg-120-atida', nombre: 'Ultra Omega-3 TG (IFOS) 1000 mg', marca: 'HSN', tipo: 'Aceite de pescado concentrado, triglicérido', tienda: 'Atida | Mifarma', url: 'https://www.atida.com/es-es/hsn-ultra-omega-3-tg-ifos-1000mg-120-perlas', capsulas: 120, epaMg: 350, dhaMg: 250, forma: 'TG', precio: 14.99, fechaPrecio: '2026-12-22', coa: true, contaminantes: true, terceros: 'IFOS', origenDeclarado: false, nota: 'El mismo producto de HSN vendido por Atida | Mifarma. Precio de oferta (antes 24,90 €).' }),
+
+  // ── Vitamina D (formatoG = gramos de vitamina D del bote, calculado)
+  vitd({ id: 'naturitas-d3-4000-120', nombre: 'Vitamina D3 4000 UI', marca: 'Naturitas Essentials', tipo: 'D3 en aceite de girasol (perlas)', tienda: 'Naturitas', url: 'https://www.naturitas.es/p/suplementos/vitaminas/vitamina-d/vitamina-d3/vitamina-d3-4000-ui-120-perlas-naturitas-essentials', capsulas: 120, ugD: 100, formaD: 'D3', enAceite: true, precio: 17.95, fechaPrecio: '2026-12-22', coa: null, origenDeclarado: false, aditivos: 'pocos', edulcorantes: [], ingredientes: 'Aceite de girasol, gelatina bovina, glicerina, colecalciferol', nota: '100 µg por perla es el máximo diario tolerable para adultos (EFSA): no es para tomar varias.' }),
+  vitd({ id: 'solgar-d3-1000-100', nombre: 'Vitamina D3 1000 UI', marca: 'Solgar', tipo: 'D3 en aceite de cártamo (perlas)', tienda: 'Naturitas', url: 'https://www.naturitas.es/p/suplementos/vitaminas/vitamina-d/vitamina-d3/vitamina-d3-1000-iu-100-perlas-de-25g-solgar', capsulas: 100, ugD: 25, formaD: 'D3', enAceite: true, precio: 13.03, fechaPrecio: '2026-12-22', coa: null, origenDeclarado: false, aditivos: 'pocos', edulcorantes: [], ingredientes: 'Aceite de cártamo, gelatina bovina, glicerina vegetal, colecalciferol' }),
+  vitd({ id: 'solgar-d3-2200-100', nombre: 'Vitamin D3 55 µg (2200 UI)', marca: 'Solgar', tipo: 'D3 en cápsula vegetal (polvo)', tienda: 'iHerb', url: 'https://es.iherb.com/pr/solgar-vitamin-d3-cholecalciferol-55-mcg-2-200-iu-100-vegetable-capsules/36033', capsulas: 100, ugD: 55, formaD: 'D3', enAceite: false, precio: 13.14, fechaPrecio: '2026-12-22', coa: null, origenDeclarado: false, aditivos: 'pocos', edulcorantes: [], ingredientes: 'Celulosa microcristalina, cápsula de celulosa, estearato de magnesio, colecalciferol' }),
+  vitd({ id: 'sourcenaturals-d3-5000-240', nombre: 'Vitamin D-3 5000 UI', marca: 'Source Naturals', tipo: 'D3 en cápsula (polvo)', tienda: 'iHerb', url: 'https://es.iherb.com/pr/source-naturals-vitamin-d-3-5-000-iu-125-mcg-240-capsules/22870', capsulas: 240, ugD: 125, formaD: 'D3', enAceite: false, precio: 20.16, fechaPrecio: '2026-12-22', coa: null, origenDeclarado: false, aditivos: 'pocos', edulcorantes: [], ingredientes: 'Maltodextrina, gelatina, estearato de magnesio, sílice, colecalciferol', nota: '125 µg por cápsula supera el máximo diario tolerable para adultos (100 µg, EFSA). Con suscripción baja a 17,14 €.' }),
+  vitd({ id: 'cgn-d3-2000-360', nombre: 'Vitamina D3 2000 UI', marca: 'California Gold Nutrition', tipo: 'D3 en perla de gelatina de pescado', tienda: 'iHerb', url: IHERB_D, capsulas: 360, ugD: 50, formaD: 'D3', enAceite: null, precio: 11.18, fechaPrecio: '2026-12-22', coa: null, origenDeclarado: null, nota: 'Precio del listado de iHerb; falta revisar su ficha (ingredientes y aceite).' }),
+  vitd({ id: 'now-d3-2000-120', nombre: 'Vitamina D3 2000 UI', marca: 'NOW Foods', tipo: 'D3 en perlas', tienda: 'iHerb', url: IHERB_D, capsulas: 120, ugD: 50, formaD: 'D3', enAceite: null, precio: 4.63, fechaPrecio: '2026-12-22', coa: null, origenDeclarado: null, nota: 'Precio del listado de iHerb; falta revisar su ficha (ingredientes y aceite).' }),
+  vitd({ id: 'doctorsbest-d3-2000-180', nombre: 'Vitamina D3 2000 UI', marca: "Doctor's Best", tipo: 'D3 en perlas', tienda: 'iHerb', url: IHERB_D, capsulas: 180, ugD: 50, formaD: 'D3', enAceite: null, precio: 6.02, fechaPrecio: '2026-12-22', coa: null, origenDeclarado: null, nota: 'Precio del listado de iHerb; falta revisar su ficha (ingredientes y aceite).' }),
+  vitd({ id: 'bonusan-d3-3000-60', nombre: 'Vitamina D3 3000 UI', marca: 'Bonusan', tipo: 'D3 en cápsulas', tienda: 'Naturitas', url: 'https://www.naturitas.es/p/suplementos/vitaminas/vitamina-d/vitamina-d3/vitamina-d3-3000-ui-60-capsulas-de-75g-bonusan', capsulas: 60, ugD: 75, formaD: 'D3', enAceite: null, precio: 14.57, fechaPrecio: '2026-12-22', coa: null, origenDeclarado: null, nota: 'Precio del listado de Naturitas; falta revisar su ficha.' }),
+
+  // ── Magnesio (formatoG = gramos de magnesio elemental del bote, calculado)
+  magnesio({ id: 'naturitas-citrato-mg-120', nombre: 'Citrato de magnesio', marca: 'Naturitas Essentials', tipo: 'Citrato, comprimidos', tienda: 'Naturitas', url: 'https://www.naturitas.es/p/suplementos/minerales-y-oligoelementos/magnesio/citrato-de-magnesio/citrato-de-magnesio-120-comprimidos-naturitas-essentials', capsulas: 120, mgMg: 150, formaMg: 'citrato', unidadesDia: 1, precio: 17.95, fechaPrecio: '2026-12-22', coa: null, aditivos: 'pocos', edulcorantes: [], ingredientes: 'Citrato de magnesio, celulosa microcristalina, sales magnésicas de ácidos grasos, hidroxipropilcelulosa' }),
+  magnesio({ id: 'naturitas-bisglicinato-plus-120', nombre: 'Magnesio bisglicinato plus', marca: 'Naturitas Essentials', tipo: 'Bisglicinato + taurina, cápsulas', tienda: 'Naturitas', url: 'https://www.naturitas.es/p/suplementos/minerales-y-oligoelementos/magnesio/bisglicinato-de-magnesio/magnesio-bisglicinato-plus-120-capsulas-naturitas-essentials', capsulas: 120, mgMg: 125, formaMg: 'bisglicinato', unidadesDia: 2, precio: 21.95, fechaPrecio: '2026-12-21', coa: null, aditivos: 'pocos', edulcorantes: [], ingredientes: 'Bisglicinato de magnesio, cápsula de HPMC, taurina (60 mg/día), sales magnésicas de ácidos grasos, dióxido de silicio' }),
+  magnesio({ id: 'solaray-bisglicinato-120', nombre: 'Bisglycinato Magnesio', marca: 'Solaray', tipo: 'Bisglicinato + BioPerine®, cápsulas', tienda: 'Naturitas', url: 'https://www.naturitas.es/p/suplementos/minerales-y-oligoelementos/magnesio/magnesio-en-pastillas/bisglycinato-magnesio-120-capsulas-vegetales-solaray', capsulas: 120, mgMg: 87.5, formaMg: 'bisglicinato', unidadesDia: 3, precio: 23.28, fechaPrecio: '2026-12-10', coa: null, aditivos: 'pocos', edulcorantes: [], ingredientes: 'Bisglicinato de magnesio, cápsula de HPMC, sales magnésicas de ácidos grasos, dióxido de silicio, celulosa, extracto de pimienta negra (BioPerine®)' }),
+  magnesio({ id: 'cgn-bisglicinato-240', nombre: 'Magnesium Bisglycinate (TRAACS®)', marca: 'California Gold Nutrition', tipo: 'Bisglicinato tamponado (con óxido), cápsulas', tienda: 'iHerb', url: 'https://es.iherb.com/pr/california-gold-nutrition-magnesium-bisglycinate-formulated-with-traacs-100-mg-240-veggie-capsules/103274', capsulas: 240, mgMg: 100, formaMg: 'mezcla con óxido', unidadesDia: 2, precio: 29.59, fechaPrecio: '2026-12-22', coa: null, aditivos: 'pocos', edulcorantes: [], ingredientes: 'Bisglicinato de magnesio quelado TRAACS® (Albion), óxido de magnesio, cápsula de HPMC, estearato de magnesio, celulosa, dióxido de silicio', nota: 'Con suscripción baja a 25,15 €. Parte del magnesio viene de óxido (quelato "tamponado").' }),
+  magnesio({ id: 'now-glicinato-180', nombre: 'Magnesium Glycinate', marca: 'NOW Foods', tipo: 'Bisglicinato (Albion), comprimidos', tienda: 'iHerb', url: 'https://es.iherb.com/pr/now-foods-magnesium-glycinate-180-tablets/88819', capsulas: 180, mgMg: 100, formaMg: 'bisglicinato', unidadesDia: 2, precio: 22.81, fechaPrecio: '2026-12-22', coa: null, aditivos: 'pocos', edulcorantes: [], ingredientes: 'Bisglicinato de magnesio, ácido cítrico, hidroxipropilcelulosa, ácido esteárico, dióxido de silicio, recubrimiento (HPMC, lecitina y aceite de girasol, citrato de trietilo)', nota: 'Con descuento en la cesta baja a 19,39 €.' }),
+  magnesio({ id: 'kal-bisglicinato-180', nombre: 'Chelated Magnesium Bisglycinate', marca: 'KAL', tipo: 'Bisglicinato, comprimidos', tienda: 'iHerb', url: 'https://es.iherb.com/pr/kal-chelated-magnesium-bisglycinate-180-tablets-105-mg-per-tablet/114458', capsulas: 180, mgMg: 105, formaMg: 'bisglicinato', unidadesDia: 3, precio: 14.56, fechaPrecio: '2026-12-22', coa: null, aditivos: 'pocos', edulcorantes: [], ingredientes: 'Bisglicinato de magnesio, celulosa, croscarmelosa sódica, ácido esteárico, goma arábiga, estearato de magnesio, sílice' }),
+
+  // ── Colágeno (pctActivo = g de colágeno por 100 g)
+  colageno({ id: 'sportsresearch-colageno-454g', nombre: 'Collagen Peptides (sin sabor)', marca: 'Sports Research', tipo: 'Péptidos de colágeno bovino I y III', tienda: 'iHerb', url: 'https://es.iherb.com/pr/sports-research-collagen-peptides-hydrolyzed-type-i-iii-collagen-unflavored-16-oz-454-g/71106', formatoG: 454, precio: 43.8, pctActivo: 100, fechaPrecio: '2026-12-22', coa: null, contaminantes: null, origenDeclarado: true, terceros: 'Informed Choice', etiquetaClara: true, edulcorantes: [], aditivos: 'pocos', ingredientes: 'Péptidos de colágeno bovino hidrolizado' }),
+  colageno({ id: 'cgn-colageno-marino-200g', nombre: 'Hydrolyzed Marine Collagen Peptides (sin sabor)', marca: 'California Gold Nutrition', tipo: 'Péptidos de colágeno marino', tienda: 'iHerb', url: 'https://es.iherb.com/pr/california-gold-nutrition-hydrolyzed-marine-collagen-peptides-unflavored-7-05-oz-200-g/102076', formatoG: 200, precio: 18.56, pctActivo: 100, fechaPrecio: '2026-12-22', coa: null, contaminantes: null, origenDeclarado: true, etiquetaClara: true, edulcorantes: [], aditivos: 'pocos', ingredientes: 'Péptidos de colágeno marino hidrolizado (pescado salvaje)', nota: 'El formato de 500 g sale a 44,73 €.' }),
+  colageno({ id: 'codeage-multi-colageno-567g', nombre: 'Multi Collagen Peptides (sin sabor)', marca: 'Codeage', tipo: 'Mezcla de colágenos (bovino, pollo, pescado, huevo)', tienda: 'iHerb', url: 'https://es.iherb.com/pr/codeage-hydrolyzed-multi-collagen-peptides-5-types-i-ii-iii-v-x-powder-unflavored-20-oz-567-g/104062', formatoG: 567, precio: 41.64, pctActivo: 100, fechaPrecio: '2026-12-22', coa: null, contaminantes: null, origenDeclarado: true, terceros: 'NSF Contents Certified', etiquetaClara: true, edulcorantes: [], aditivos: 'pocos', ingredientes: 'Colágeno bovino, caldo de huesos de pollo y de ternera, colágeno de pescado, membrana de cáscara de huevo' }),
+  colageno({ id: 'weider-collagen-300g', nombre: 'Collagen piel, cartílagos y huesos', marca: 'Weider', tipo: 'Péptidos de colágeno Peptan® con magnesio y vitamina C', tienda: 'Naturitas', url: 'https://www.naturitas.es/p/suplementos/colagenos-y-cartilagos/colageno/collagen-piel-cartilagos-y-huesos-300-g-de-polvo-weider', formatoG: 300, precio: 14.06, pctActivo: 95, fechaPrecio: '2026-12-22', coa: null, contaminantes: null, origenDeclarado: false, peptidoMarca: 'Peptan®', etiquetaClara: true, edulcorantes: ['glucósidos de esteviol'], aditivos: 'pocos', ingredientes: 'Péptidos de colágeno Peptan® (95 %), citrato de magnesio, L-ascorbato de calcio, ácido hialurónico, estevia' }),
+  colageno({ id: 'aml-colageno-mg-vitc-350g', nombre: 'Colágeno con magnesio y vitamina C (fresa)', marca: 'Ana María Lajusticia', tipo: 'Colágeno hidrolizado con magnesio y vitamina C', tienda: 'Naturitas', url: 'https://www.naturitas.es/p/suplementos/colagenos-y-cartilagos/colageno/colageno-con-magnesio/colageno-con-magnesio-y-vitamina-c-350-g-ana-maria-lajusticia', formatoG: 350, precio: 16.99, pctActivo: 69, fechaPrecio: '2026-12-19', coa: null, contaminantes: null, origenDeclarado: false, etiquetaClara: true, edulcorantes: ['glucósidos de esteviol'], aditivos: 'pocos', ingredientes: 'Colágeno hidrolizado, aroma de fresa, carbonato de magnesio, ácidos cítrico y tartárico, vitamina C, estevia, antiaglomerante', nota: '5,2 g de colágeno por toma de 7,5 g, con 227 mg de magnesio. No indica de qué animal procede.' }),
+  colageno({ id: 'forticoll-300g', nombre: 'Colágeno péptidos bioactivos', marca: 'Forticoll', tipo: 'Péptidos Fortigel® con calcio, magnesio y vitaminas', tienda: 'Naturitas', url: 'https://www.naturitas.es/p/suplementos/colagenos-y-cartilagos/colageno/colageno-peptidos-bioactivos-300-g-de-polvo-forticoll', formatoG: 300, precio: 19.06, pctActivo: 42, fechaPrecio: '2026-12-22', coa: null, contaminantes: null, origenDeclarado: false, peptidoMarca: 'Fortigel®', etiquetaClara: false, edulcorantes: [], aditivos: 'pocos', ingredientes: 'Péptidos de colágeno Fortigel®, carbonato de calcio, carbonato de magnesio, vitamina C, vitamina K2, ácido hialurónico, vitamina D3', nota: 'La ficha se contradice: la composición dice 9,9 g de colágeno por toma de 11 g y la tabla nutricional 4,6 g de proteína. Usamos la cifra más baja hasta aclararlo.' }),
 ];
 
-/** € por kg de lo que de verdad importa: proteína real en whey, producto en creatina, EPA+DHA en omega-3. */
+/** € por kg de lo que de verdad importa: proteína real en whey, producto en creatina, EPA+DHA en omega-3,
+ *  vitamina D o magnesio elemental en esas categorías y colágeno real en colágeno. */
 export function eurosPorKgActivo(p: Producto): number {
   const kg = p.formatoG / 1000;
   const factor = p.pctActivo ? p.pctActivo / 100 : 1;
@@ -232,6 +297,68 @@ function criteriosOmega3(p: Producto): Criterio[] {
   ];
 }
 
+const limpiezaSimple = (p: Producto, max: number): Criterio =>
+  p.aditivos == null && p.edulcorantes == null ? [Math.round(max / 2), max, true]
+  : p.aditivos === 'muchos' ? [Math.round(max / 4), max, false]
+  : p.edulcorantes?.length ? [Math.round(max * 0.6), max, false]
+  : [max, max, false];
+
+function criteriosVitaminaD(p: Producto): Criterio[] {
+  const ug = p.ugD ?? 0;
+  return [
+    // Forma: D3 (colecalciferol) sube y mantiene mejor el nivel en sangre que D2
+    [p.formaD === 'D3' ? 25 : 10, 25, false],
+    // Dosis por unidad: 25-100 µg cubre casi cualquier pauta sin pasar el máximo diario tolerable (100 µg, EFSA)
+    [ug > 100 ? 8 : ug >= 25 ? 20 : ug >= 10 ? 15 : 8, 20, false],
+    // Disuelta en aceite (perlas): se absorbe algo mejor que en polvo, sobre todo si no se toma con comida
+    p.enAceite === true ? [15, 15, false] : p.enAceite === false ? [8, 15, false] : [8, 15, true],
+    // Ingredientes sin añadidos innecesarios
+    limpiezaSimple(p, 15),
+    // Origen declarado (lanolina o liquen)
+    bool(p.origenDeclarado, 10, 5),
+    // Análisis de contenido publicado o certificación de terceros
+    p.terceros ? [15, 15, false] : bool(p.coa, 15, 5),
+  ];
+}
+
+function criteriosMagnesio(p: Producto): Criterio[] {
+  const f = p.formaMg;
+  const mg = p.mgMg ?? 0;
+  const dia = mg * (p.unidadesDia ?? 1);
+  return [
+    // Forma: sales orgánicas (bisglicinato, citrato, malato) se absorben mejor y sientan mejor que óxido o carbonato
+    [f === 'bisglicinato' || f === 'citrato' || f === 'malato' ? 30 : f === 'mezcla con óxido' ? 18 : 10, 30, false],
+    // Toma diaria de la etiqueta dentro del máximo tolerable para suplementos (250 mg, EFSA)
+    [dia <= 250 ? 15 : 7, 15, false],
+    // Magnesio por unidad: menos cápsulas para la misma dosis
+    [mg >= 120 ? 15 : mg >= 80 ? 10 : 5, 15, false],
+    // Ingredientes sin añadidos innecesarios
+    limpiezaSimple(p, 15),
+    // Análisis publicado
+    bool(p.coa, 15, 5),
+    // Certificación de terceros
+    [p.terceros ? 10 : 0, 10, false],
+  ];
+}
+
+function criteriosColageno(p: Producto): Criterio[] {
+  const pct = p.pctActivo ?? 0;
+  return [
+    // Colágeno por 100 g de polvo
+    [pct >= 90 ? 30 : pct >= 75 ? 22 : pct >= 60 ? 15 : 8, 30, false],
+    // Edulcorantes, aromas y aditivos
+    limpiezaSimple(p, 20),
+    // Animal de origen declarado (bovino, porcino, pescado)
+    bool(p.origenDeclarado, 10, 5),
+    // Péptidos con estudios propios (Peptan®, Fortigel®, Verisol®)
+    [p.peptidoMarca ? 10 : 4, 10, false],
+    // Contaminantes (metales pesados) publicados
+    bool(p.contaminantes, 15, 5),
+    // Certificación de terceros
+    [p.terceros ? 15 : 0, 15, false],
+  ];
+}
+
 /** Peso del precio en la nota total; el resto (75 %) es calidad. */
 const PESO_PRECIO = 0.25;
 
@@ -239,7 +366,13 @@ export interface Puntuacion { calidad: number; ptsPrecio: number; total: number;
 
 /** Calidad (0-100, sin precio), puntos de precio (0-100) y nota total (0-100: 75 % calidad + 25 % precio). */
 export function puntuar(p: Producto, todos: Producto[] = productos): Puntuacion {
-  const crit = p.categoria === 'creatina' ? criteriosCreatina(p) : p.categoria === 'omega3' ? criteriosOmega3(p) : criteriosWhey(p);
+  const crit =
+    p.categoria === 'creatina' ? criteriosCreatina(p)
+    : p.categoria === 'omega3' ? criteriosOmega3(p)
+    : p.categoria === 'vitaminaD' ? criteriosVitaminaD(p)
+    : p.categoria === 'magnesio' ? criteriosMagnesio(p)
+    : p.categoria === 'colageno' ? criteriosColageno(p)
+    : criteriosWhey(p);
   const max = crit.reduce((s, [, m]) => s + m, 0);
   const calidad = (crit.reduce((s, [pts]) => s + pts, 0) / max) * 100;
   const pendientes = crit.filter(([, , pend]) => pend).length;
@@ -267,4 +400,7 @@ export const categorias: Record<Categoria, InfoCategoria> = {
   creatina: { nombre: 'Creatina', unidad: '€/kg de creatina', guia: '/guias/mejor-creatina-monohidrato/' },
   proteina: { nombre: 'Proteína', unidad: '€/kg de proteína real', guia: '/guias/que-proteina-elegir/' },
   omega3: { nombre: 'Omega-3', unidad: '€/g de EPA+DHA', guia: '/guias/omega-3-como-elegir/', escala: 1000, dosis: { kg: 0.001 * 30, texto: 'al mes (1 g de EPA+DHA al día)' } },
+  vitaminaD: { nombre: 'Vitamina D', unidad: '€/mg de vitamina D', guia: '/guias/vitamina-d-cuanta-tomar/', escala: 1e6, dosis: { kg: 25e-9 * 30, texto: 'al mes (25 µg = 1.000 UI al día)' } },
+  magnesio: { nombre: 'Magnesio', unidad: '€/g de magnesio elemental', guia: '/guias/magnesio-para-que-sirve/', escala: 1000, dosis: { kg: 250e-6 * 30, texto: 'al mes (250 mg al día)' } },
+  colageno: { nombre: 'Colágeno', unidad: '€/kg de colágeno', guia: '/guias/colageno-sirve-para-articulaciones/', dosis: { kg: 0.01 * 30, texto: 'al mes (10 g al día)' } },
 };
