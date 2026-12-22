@@ -1,5 +1,6 @@
 ---
 layout: ../../layouts/Article.astro
+alt: /en/guides/vitamin-d-how-much/
 title: "Vitamina D: quién la necesita, cuánta tomar y cuándo es demasiado"
 description: "Para qué sirve la vitamina D, por qué tanta gente tiene niveles bajos en invierno, cómo leer la etiqueta (µg y UI), D3 o D2, y el límite máximo seguro según la EFSA."
 estado: borrador para revisión

@@ -1,5 +1,6 @@
 ---
 layout: ../../layouts/Article.astro
+alt: /en/guides/magnesium-what-is-it-for/
 title: "Magnesio: para qué sirve, qué forma elegir y cómo leer la etiqueta"
 description: "Citrato, bisglicinato, óxido… Qué forma de magnesio elegir, por qué los mg de la etiqueta engañan, si sirve para calambres, sueño o rendimiento, y el máximo diario en suplementos."
 estado: borrador para revisión

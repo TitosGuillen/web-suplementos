@@ -44,6 +44,8 @@ Quality out of 100:
 | No added free amino acids (they inflate label protein) | 10 | 5 |
 | Third-party certification (Informed Choice/Sport) | 5 | 0 |
 
+Protein is counted on the **product as sold**, as on most labels. If a brand states it on dry matter (excluding moisture), we subtract 5 % moisture, or use its lab analysis if it publishes one. A lab amino acid profile only counts as "external lab" if it is recent; if it comes from a batch several years old, we count it as declared.
+
 Approved sweeteners (sucralose, acesulfame K…) are safe at normal intakes; we score them lower only because many buyers want the simplest possible product.
 
 ### Price

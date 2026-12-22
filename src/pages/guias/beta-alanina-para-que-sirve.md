@@ -1,5 +1,6 @@
 ---
 layout: ../../layouts/Article.astro
+alt: /en/guides/beta-alanine-what-is-it-for/
 title: "Beta-alanina: para qué sirve, cuánto tomar y por qué pica"
 description: "La beta-alanina es de los pocos suplementos con evidencia sólida, pero solo para un tipo de esfuerzo. Qué hace, la dosis de los estudios, cuánto tarda en funcionar y qué es el hormigueo."
 estado: borrador para revisión

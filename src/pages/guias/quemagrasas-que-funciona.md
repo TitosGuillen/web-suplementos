@@ -1,5 +1,6 @@
 ---
 layout: ../../layouts/Article.astro
+alt: /en/guides/fat-burners-what-works/
 title: "Quemagrasas: qué llevan de verdad y qué efecto tienen (según los estudios)"
 description: "Cafeína, té verde, L-carnitina, CLA, garcinia, glucomanano… Repasamos cada ingrediente de los quemagrasas con la evidencia científica, las dosis seguras y qué mirar en la etiqueta."
 estado: borrador para revisión

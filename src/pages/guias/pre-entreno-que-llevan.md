@@ -1,5 +1,6 @@
 ---
 layout: ../../layouts/Article.astro
+alt: /en/guides/pre-workout-ingredients/
 title: "Pre-entreno: qué llevan, qué funciona y cómo saber si está bien dosificado"
 description: "Cafeína, beta-alanina, citrulina, creatina… Qué ingredientes de un pre-entreno tienen evidencia, qué dosis hacen falta y por qué la mayoría se quedan cortos o esconden las cantidades."
 estado: borrador para revisión
