@@ -80,6 +80,45 @@ export const paginasComparador: PaginaComparador[] = [
       '<strong>La nota</strong> es un 75 % calidad (concentración, oxidación, contaminantes, forma, origen y certificación) y un 25 % precio. <a href="/metodologia/">Ver el método completo</a>.',
     ],
   },
+  {
+    slug: 'vitamina-d', corto: 'Vitamina D: precio real', categoria: 'vitaminaD', params: 'cat=vitaminaD',
+    h1: 'Vitamina D: calidad y precio por dosis real',
+    title: 'Mejor vitamina D3 calidad/precio: comparativa',
+    description: 'Vitamina D3 vendida en España, ordenada por calidad y por lo que cuesta cada mg de vitamina D, no cada bote. Con µg y UI por unidad y la fecha de cada precio.',
+    intro: 'Un bote de 1.000 UI y otro de 4.000 UI no se comparan por el precio del envase. Aquí ves lo que cuesta la vitamina D que llevan y cuánta aporta cada perla o cápsula.',
+    claves: [
+      '<strong>1 µg = 40 UI.</strong> 25 µg son 1.000 UI. La columna "Por unidad" muestra las dos cifras.',
+      '<strong>Más dosis no es mejor.</strong> El máximo diario tolerable para adultos es de 100 µg (4.000 UI), según la <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10407748" rel="noopener" target="_blank">EFSA</a>. Una cápsula de 125 µg ya lo supera, y por eso puntúa menos.',
+      '<strong>€ por mg de vitamina D</strong> = precio ÷ (unidades × µg por unidad ÷ 1.000). Sale más bajo en las dosis altas: elige primero la dosis que necesitas y compara después.',
+      '<strong>La nota</strong> es un 75 % calidad (D3 o D2, dosis, si va en aceite, ingredientes, origen y análisis) y un 25 % precio. <a href="/metodologia/">Ver el método completo</a>.',
+    ],
+  },
+  {
+    slug: 'magnesio', corto: 'Magnesio: precio real', categoria: 'magnesio', params: 'cat=magnesio',
+    h1: 'Magnesio: calidad y precio por gramo real',
+    title: 'Mejor magnesio calidad/precio: citrato y bisglicinato',
+    description: 'Magnesio vendido en España (citrato y bisglicinato), ordenado por calidad y por lo que cuesta cada gramo de magnesio elemental. Precios con fecha y método público.',
+    intro: '"1.000 mg de citrato de magnesio" son solo unos 160 mg de magnesio. Aquí se compara el magnesio elemental, que es el que cuenta.',
+    claves: [
+      '<strong>Magnesio elemental:</strong> es el magnesio que hay de verdad en cada cápsula, sin contar la sustancia a la que va unido. Es la cifra de la columna "Por unidad".',
+      '<strong>€ por gramo de magnesio elemental</strong> = precio ÷ (unidades × mg de magnesio por unidad ÷ 1.000).',
+      '<strong>Máximo en suplementos:</strong> 250 mg al día para adultos, según la EFSA. Por encima puede ser laxante.',
+      '<strong>La nota</strong> es un 75 % calidad (forma, dosis diaria, magnesio por unidad, ingredientes y análisis) y un 25 % precio. <a href="/metodologia/">Ver el método completo</a>.',
+    ],
+  },
+  {
+    slug: 'colageno', corto: 'Colágeno: precio por kg', categoria: 'colageno', params: 'cat=colageno',
+    h1: 'Colágeno: calidad y precio por kilo real',
+    title: 'Mejor colágeno calidad/precio: € por kg de colágeno',
+    description: 'Colágeno en polvo vendido en España, ordenado por calidad y por lo que cuesta cada kg de colágeno real, sin contar aromas ni minerales. Precios con fecha.',
+    intro: 'Algunos botes son colágeno puro y otros llevan menos de la mitad. Aquí se comparan por lo que cuesta cada kilo de colágeno, no cada kilo de polvo.',
+    claves: [
+      '<strong>€ por kg de colágeno</strong> = precio ÷ kg del bote ÷ (% de colágeno ÷ 100).',
+      '<strong>Mira los gramos por toma.</strong> Los estudios en personas activas usan entre 5 y 15 g al día (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8521576" rel="noopener" target="_blank">Khatri et al., 2021</a>), y la mayoría los pagó la industria.',
+      '<strong>No sustituye a la proteína</strong> para ganar músculo: para eso, mira la <a href="/comparador/proteina/">comparativa de proteínas</a>.',
+      '<strong>La nota</strong> es un 75 % calidad (% de colágeno, ingredientes, origen, péptidos con estudios, contaminantes y certificación) y un 25 % precio. <a href="/metodologia/">Ver el método completo</a>.',
+    ],
+  },
 ];
 
 /** Productos de una página, de mejor a peor nota (a igual nota, primero el más barato). */
@@ -117,5 +156,25 @@ export const versus: Versus[] = [
     slug: 'evowhey-vs-impact-whey', a: 'hsn-evowhey-2kg', b: 'myprotein-impact-900g', nombreA: 'HSN Evowhey', nombreB: 'Myprotein Impact Whey', publicado: false,
     elegirA: 'te importa sobre todo el precio por gramo de proteína.',
     elegirB: 'valoras el sello Informed Choice o la encuentras en una oferta que iguale el precio por kg de proteína.',
+  },
+  {
+    slug: 'evobasic-vs-impact-whey', a: 'hsn-evobasic-2kg', b: 'myprotein-impact-900g', nombreA: 'HSN Evobasic', nombreB: 'Myprotein Impact Whey', publicado: false,
+    elegirA: 'buscas pagar lo menos posible por gramo de proteína y prefieres menos azúcares.',
+    elegirB: 'prefieres más proteína en cada batido o valoras el sello Informed Choice.',
+  },
+  {
+    slug: 'evowhey-vs-gold-standard', a: 'hsn-evowhey-2kg', b: 'on-gsw-2270g', nombreA: 'HSN Evowhey', nombreB: 'ON Gold Standard Whey', publicado: false,
+    elegirA: 'te importa sobre todo el precio por gramo de proteína.',
+    elegirB: 'prefieres una mezcla con aislado, con menos azúcares.',
+  },
+  {
+    slug: 'impact-whey-vs-gold-standard', a: 'myprotein-impact-900g', b: 'on-gsw-2270g', nombreA: 'Myprotein Impact Whey', nombreB: 'ON Gold Standard Whey', publicado: false,
+    elegirA: 'quieres un envase pequeño o valoras el sello Informed Choice.',
+    elegirB: 'te compensa comprar un envase grande y prefieres menos azúcares.',
+  },
+  {
+    slug: 'evolate-vs-gold-standard-isolate', a: 'hsn-evolate-500g', b: 'on-gs-isolate-930g', nombreA: 'HSN Evolate 2.0', nombreB: 'ON Gold Standard Isolate', publicado: false,
+    elegirA: 'valoras que publique el aminograma de laboratorio y el origen del suero.',
+    elegirB: 'buscas algo más de proteína por cada 100 g, aunque la diferencia es pequeña.',
   },
 ];
