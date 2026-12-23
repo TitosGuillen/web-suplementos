@@ -7,7 +7,10 @@ estado: publicado
 
 Etiqueta Clara es un proyecto independiente que nace de una frustración: casi todo lo que se publica sobre suplementos lo escriben tiendas o marcas, y cuando alguien dice que "ha analizado" un producto rara vez enseña los datos.
 
-Detrás hay gente con experiencia en laboratorio, acostumbrada a leer certificados de análisis, validar métodos y desconfiar de los números sin contexto. Usamos herramientas de inteligencia artificial para recopilar y ordenar información, y **cada dato y cada conclusión los revisa una persona** antes de publicarse.
+Usamos herramientas de inteligencia artificial para buscar, ordenar y comprobar la información. Así repartimos el trabajo:
+
+- **Guías:** una persona lee y aprueba cada guía antes de publicarla. Las que aún no ha revisado llevan el aviso de borrador.
+- **Precios y notas del comparador:** se recogen y se revisan con inteligencia artificial, no a mano uno por uno. Cada precio lleva su fecha, y lo que no hemos podido verificar aparece como pendiente.
 
 Lo que nos guía:
 

@@ -17,7 +17,11 @@ const fmt = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 2,
 const eur = (n: number) => `${fmt(n)} €`;
 const fecha = (f: string, month: 'short' | 'long' = 'short') => new Date(f).toLocaleDateString('es-ES', { day: 'numeric', month, year: 'numeric' });
 const ultima = lista.map((p) => p.fechaPrecio).sort().at(-1)!;
-const tamano = (p: (typeof lista)[number]) => p.capsulas ? `${p.capsulas} cáps.` : p.formatoG >= 1000 ? `${(p.formatoG / 1000).toLocaleString('es-ES')} kg` : `${p.formatoG} g`;
+const tamano = (p: (typeof lista)[number]) => p.capsulas ? `${p.capsulas} ${p.categoria === 'omega3' ? 'cáps.' : 'uds.'}` : p.formatoG >= 1000 ? `${(p.formatoG / 1000).toLocaleString('es-ES')} kg` : `${p.formatoG} g`;
+// Vitamina D y magnesio: cuánto aporta cada perla, cápsula o comprimido.
+const num = (n: number) => n.toLocaleString('es-ES');
+const porUnidad = (p: (typeof lista)[number]) => p.ugD ? `${num(p.ugD)} µg (${num(p.ugD * 40)} UI)` : p.mgMg ? `${num(p.mgMg)} mg` : null;
+const hayUnidad = lista.some((p) => porUnidad(p));
 const mejor = lista[0];
 const barato = [...lista].sort((a, b) => a.eurKg - b.eurKg)[0];
 const calidad = [...lista].sort((a, b) => b.calidad - a.calidad || a.eurKg - b.eurKg)[0];
@@ -44,7 +48,7 @@ const vs = pag.slug === 'proteina' ? versus.filter((v) => v.publicado) : [];
 
   <div class="article wrap">
     <blockquote>
-      <p><strong>Mejor nota calidad/precio:</strong> {mejor.marca} {mejor.nombre} ({mejor.total}/100, {fmt(mejor.eurKg / escala)} {c.unidad}, precio del {fecha(mejor.fechaPrecio)}).</p>
+      <p><strong>Mejor nota calidad/precio:</strong> {mejor.marca} {mejor.nombre} ({mejor.total}/100, {fmt(mejor.eurKg / escala)} {c.unidad}, precio del {fecha(mejor.fechaPrecio)}).{mejor.pendientes > 1 && ` Nota provisional: faltan ${mejor.pendientes} datos por verificar.`}</p>
       <p><strong>Más barato:</strong> {barato.marca} {barato.nombre} ({fmt(barato.eurKg / escala)} {c.unidad}, precio del {fecha(barato.fechaPrecio)}).</p>
       <p><strong>Mejor calidad sin contar el precio:</strong> {calidad.marca} {calidad.nombre} ({calidad.calidad}/100).</p>
       <p>Entre el más barato y el más caro de la lista hay {(caro.eurKg / barato.eurKg).toLocaleString('es-ES', { maximumFractionDigits: 1 })} veces de diferencia.</p>
@@ -52,7 +56,7 @@ const vs = pag.slug === 'proteina' ? versus.filter((v) => v.publicado) : [];
 
     <table>
       <thead>
-        <tr><th>Producto</th><th>Nota</th><th>Calidad</th><th>{c.unidad}</th>{pag.categoria === 'proteina' && <th>Proteína</th>}<th>Envase</th><th>Tienda y fecha</th></tr>
+        <tr><th>Producto</th><th>Nota</th><th>Calidad</th><th>{c.unidad}</th>{pag.categoria === 'proteina' && <th>Proteína</th>}{hayUnidad && <th>Por unidad</th>}<th>Envase</th><th>Tienda y fecha</th></tr>
       </thead>
       <tbody>
         {lista.map((p) => (
@@ -65,6 +69,7 @@ const vs = pag.slug === 'proteina' ? versus.filter((v) => v.publicado) : [];
             <td>{p.calidad}</td>
             <td><strong>{fmt(p.eurKg / escala)}</strong></td>
             {pag.categoria === 'proteina' && <td>{p.pctActivo ? `${p.pctActivo} %` : '–'}</td>}
+            {hayUnidad && <td>{porUnidad(p) ?? '–'}</td>}
             <td>{tamano(p)} · {eur(p.precio)}</td>
             <td>{p.url ? <a href={p.url} target="_blank" rel="nofollow sponsored noopener">{p.tienda}</a> : p.tienda}<br /><span class="small">{fecha(p.fechaPrecio)}</span></td>
           </tr>
