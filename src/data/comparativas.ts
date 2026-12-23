@@ -143,37 +143,37 @@ export interface Versus {
 
 export const versus: Versus[] = [
   {
-    slug: 'evowhey-vs-evobasic', a: 'hsn-evowhey-2kg', b: 'hsn-evobasic-2kg', nombreA: 'Evowhey', nombreB: 'Evobasic', publicado: false,
+    slug: 'evowhey-vs-evobasic', a: 'hsn-evowhey-2kg', b: 'hsn-evobasic-2kg', nombreA: 'Evowhey', nombreB: 'Evobasic', publicado: true,
     elegirA: 'prefieres más proteína en cada batido y no te importa pagar algo más por ella.',
     elegirB: 'buscas pagar lo menos posible por cada gramo de proteína.',
   },
   {
-    slug: 'evowhey-vs-evolate', a: 'hsn-evowhey-2kg', b: 'hsn-evolate-500g', nombreA: 'Evowhey', nombreB: 'Evolate 2.0', publicado: false,
+    slug: 'evowhey-vs-evolate', a: 'hsn-evowhey-2kg', b: 'hsn-evolate-500g', nombreA: 'Evowhey', nombreB: 'Evolate 2.0', publicado: true,
     elegirA: 'digieres bien los lácteos: es un concentrado y te sale más barato por gramo de proteína.',
     elegirB: 'prefieres un aislado, con más proteína y menos azúcares (la lactosa es un azúcar).',
   },
   {
-    slug: 'evowhey-vs-impact-whey', a: 'hsn-evowhey-2kg', b: 'myprotein-impact-900g', nombreA: 'HSN Evowhey', nombreB: 'Myprotein Impact Whey', publicado: false,
+    slug: 'evowhey-vs-impact-whey', a: 'hsn-evowhey-2kg', b: 'myprotein-impact-900g', nombreA: 'HSN Evowhey', nombreB: 'Myprotein Impact Whey', publicado: true,
     elegirA: 'te importa sobre todo el precio por gramo de proteína.',
     elegirB: 'valoras el sello Informed Choice o la encuentras en una oferta que iguale el precio por kg de proteína.',
   },
   {
-    slug: 'evobasic-vs-impact-whey', a: 'hsn-evobasic-2kg', b: 'myprotein-impact-900g', nombreA: 'HSN Evobasic', nombreB: 'Myprotein Impact Whey', publicado: false,
+    slug: 'evobasic-vs-impact-whey', a: 'hsn-evobasic-2kg', b: 'myprotein-impact-900g', nombreA: 'HSN Evobasic', nombreB: 'Myprotein Impact Whey', publicado: true,
     elegirA: 'buscas pagar lo menos posible por gramo de proteína y prefieres menos azúcares.',
     elegirB: 'prefieres más proteína en cada batido o valoras el sello Informed Choice.',
   },
   {
-    slug: 'evowhey-vs-gold-standard', a: 'hsn-evowhey-2kg', b: 'on-gsw-2270g', nombreA: 'HSN Evowhey', nombreB: 'ON Gold Standard Whey', publicado: false,
+    slug: 'evowhey-vs-gold-standard', a: 'hsn-evowhey-2kg', b: 'on-gsw-2270g', nombreA: 'HSN Evowhey', nombreB: 'ON Gold Standard Whey', publicado: true,
     elegirA: 'te importa sobre todo el precio por gramo de proteína.',
     elegirB: 'prefieres una mezcla con aislado, con menos azúcares.',
   },
   {
-    slug: 'impact-whey-vs-gold-standard', a: 'myprotein-impact-900g', b: 'on-gsw-2270g', nombreA: 'Myprotein Impact Whey', nombreB: 'ON Gold Standard Whey', publicado: false,
+    slug: 'impact-whey-vs-gold-standard', a: 'myprotein-impact-900g', b: 'on-gsw-2270g', nombreA: 'Myprotein Impact Whey', nombreB: 'ON Gold Standard Whey', publicado: true,
     elegirA: 'quieres un envase pequeño o valoras el sello Informed Choice.',
     elegirB: 'te compensa comprar un envase grande y prefieres menos azúcares.',
   },
   {
-    slug: 'evolate-vs-gold-standard-isolate', a: 'hsn-evolate-500g', b: 'on-gs-isolate-930g', nombreA: 'HSN Evolate 2.0', nombreB: 'ON Gold Standard Isolate', publicado: false,
+    slug: 'evolate-vs-gold-standard-isolate', a: 'hsn-evolate-500g', b: 'on-gs-isolate-930g', nombreA: 'HSN Evolate 2.0', nombreB: 'ON Gold Standard Isolate', publicado: true,
     elegirA: 'valoras que publique el aminograma de laboratorio y el origen del suero.',
     elegirB: 'buscas algo más de proteína por cada 100 g, aunque la diferencia es pequeña.',
   },
