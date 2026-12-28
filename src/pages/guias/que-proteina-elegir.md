@@ -19,10 +19,10 @@ Todo lo demás (sabor, textura, si se digiere más rápido o más lento) es secu
 
 | Tipo | Proteína por 100 g | Para quién | €/kg de proteína (comparador) |
 |---|---|---|---|
-| **Concentrado de suero (WPC)** | 67–75 g | La opción por defecto: buena, barata y versátil | desde unos 32 € |
+| **Concentrado de suero (WPC)** | 67–75 g | La opción por defecto: buena, barata y versátil | desde unos 30 € |
 | **Aislado de suero (WPI)** | 74–88 g | Si te sienta mal la lactosa o quieres menos grasa e hidratos | desde unos 42 € |
 | **Hidrolizado / "clear"** | 80–90 g | Si no te gustan los batidos lácteos: se toma como un refresco | unos 100 € |
-| **Caseína micelar** | 77–78 g | Se digiere lento; útil antes de dormir o si pasas muchas horas sin comer | desde unos 21 € (en oferta) |
+| **Caseína micelar** | 77–78 g | Se digiere lento; útil antes de dormir o si pasas muchas horas sin comer | desde unos 23 € (en oferta) |
 | **Vegetal (guisante, soja, arroz, haba…)** | 70–83 g | Veganos o alergia a la leche. Mejor si es mezcla de varias fuentes | desde unos 34 € |
 | **Huevo (albúmina)** | unos 73 g | Sin lactosa ni proteína de leche, de origen animal | unos 31 € (en oferta) |
 | **Mezclas "económicas"** | 55–77 g | Revisa la etiqueta: a veces son más azúcar que proteína | variable |

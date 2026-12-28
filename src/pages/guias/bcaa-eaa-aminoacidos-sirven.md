@@ -41,7 +41,7 @@ Los EAA sí llevan las 9 piezas. Compara lo que hay en cada toma:
 | Aminoácidos esenciales | ~11–12 g | ~4–5 g (solo 3 de 9) | ~15 g |
 | Leucina | ~2,5–3 g | ~2,5 g | ~3–4 g |
 | Proteína completa | Sí | No | No (solo los esenciales) |
-| Ejemplo de precio por toma | ~0,80 € ([HSN Evobasic](/comparador/?cat=proteina), 2 kg) | depende de la oferta | ~0,50 € (HSN EAA sin sabor, 1 kg a 33,47 €) |
+| Ejemplo de precio por toma | ~0,74 € ([HSN Evobasic](/comparador/?cat=proteina), 2 kg) | depende de la oferta | ~0,50 € (HSN EAA sin sabor, 1 kg a 33,47 €) |
 
 *Precios de HSN consultados el 20–21/12/2026; cambian a menudo.*
 

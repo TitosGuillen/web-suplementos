@@ -41,7 +41,7 @@ EAAs do provide all 9 essentials and can stimulate muscle protein synthesis. Com
 | Leucine | ~2.5–3 g | ~2.5 g | ~3–4 g |
 | Complete protein | Yes | No | No (essentials only) |
 
-As a price reference, in Spain in December 2026 a 25 g serving of a budget whey worked out at about €0.76 and a serving of an unflavoured EAA powder at about €0.50.
+As a price reference, in Spain in December 2026 a 25 g serving of a budget whey worked out at about €0.74 and a serving of an unflavoured EAA powder at about €0.50.
 
 Gram for gram of essential amino acids, a cheap EAA powder can even beat whey on price. But whey brings **the complete protein** (including the non-essential amino acids, which muscle also uses), mixes better and tastes better. If you already eat enough protein, neither adds anything. EAAs make sense in specific cases: if you can't tolerate dairy protein and don't want plant protein, or if you want something very light to sip during a long session.
 
