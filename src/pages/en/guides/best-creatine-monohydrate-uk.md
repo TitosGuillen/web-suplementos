@@ -43,9 +43,9 @@ Every creatine gets a score out of 100, using our [public methodology](/en/metho
 |---|---|---|---|---|---|
 | Myprotein Creatine Monohydrate | 1 kg | £15.98 | **15.98** | Not stated | Amazon UK |
 | 4Him & Her Creatine Monohydrate | 500 g | £8.99 | **17.98** | Not stated | Cheapest on PriceSpy |
-| Myprotein Creatine Monohydrate | 250 g | £6.85 | 27.40 | Not stated | Amazon UK |
-| Activlab Creatine Monohydrate | 300 g | £8.27 | 27.57 | Not stated | Cheapest on PriceSpy |
+| Myprotein Creatine Monohydrate | 250 g | £6.95 | 27.80 | Not stated | Amazon UK |
 | Olimp Creatine Monohydrate Powder | 250 g | £7.75 | 31.00 | Not stated | Cheapest on PriceSpy |
+| Activlab Creatine Monohydrate | 300 g | £9.59 | 31.97 | Not stated | Cheapest on PriceSpy |
 | Sci-MX Creatine Monohydrate | 250 g | £10.00 | 40.00 | Not stated | Sainsbury's |
 | Applied Nutrition Creatine | 250 g | £15.00 | 60.00 | Not stated | Tesco |
 | Myprotein Creapure® | 1 kg | £66.48 | 66.48 | Yes | Amazon UK |

@@ -45,7 +45,7 @@ El tamaño del bote y la marca pesan más en el precio que el origen de la creat
 
 Con sabor, una parte del bote son aromas, acidulantes y edulcorantes. Una de las que comparamos lleva 3 g de creatina en cada toma de 4,25 g, es decir, un 71 %.
 
-En las mezclas tipo "cell" o "celular" la diferencia es mayor. Hay un bote en el que solo el 20 % es creatina: por kilo de creatina sale a **217,60 €**.
+En las mezclas tipo "cell" o "celular" la diferencia es mayor. Hay un bote en el que solo el 20 % es creatina: por kilo de creatina sale a **229 €**.
 
 ### 2. Que haya análisis de pureza y de contaminantes
 
